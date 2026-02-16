@@ -20,6 +20,7 @@ Questions will be asked from the following:
 3. [**Drinking Water**](https://www.who.int/news-room/fact-sheets/detail/drinking-water) - World Health Organization (WHO)
 4. [**Water Scarcity in Agriculture: The Greatest Threat to Global Food Security**](https://utia.tennessee.edu/publications/wp-content/uploads/sites/269/2024/07/W1252.pdf) - University of Tennessee (PDF)
 5. [**The United Nations World Water Development Report 2024: Water for Prosperity and Peace**](https://globalwater.osu.edu/sites/default/files/2024-03/The%20United%20Nations%20World%20Water%20Development%20Report%202024-%20water%20for%20prosperity%20and%20peace.pdf) (PDF)
+   - *Only Executive Summary, Prologue, and Introduction*
 6. [**The United Nations World Water Development Report 2024: Facts, Figures, and Action Examples**](https://unesdoc.unesco.org/ark:/48223/pf0000388952) - UNESCO
 
 ## What's Fair Game
