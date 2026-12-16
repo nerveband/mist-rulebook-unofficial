@@ -121,7 +121,7 @@ Three minutes per team for the whole debate, used only between speeches.
 ## [Quiz Bowl](/rulebook/brackets/quiz-bowl/) Terms
 
 ### Bonus Question
-A question only the team that won the toss-up can answer. In 2027 it is worth one-third of the toss-up and a wrong answer has no penalty.
+A question only the team that won the toss-up can answer. In 2027 it is worth one-third of the toss-up in Rounds 1 and 2, and 50 points in the Current Events round. A wrong answer has no penalty.
 
 ### Toss-Up Question
 A buzzer question where teams buzz in to answer. Up to two teams can try it, and wrong answers carry a penalty.

@@ -17,10 +17,10 @@ Competitors look at how Muslim scientists have added to humanity's understanding
 4. [The Structure of Scientific Productivity in Islamic Civilization](https://yaqeeninstitute.org/read/paper/the-structure-of-scientific-productivity-in-islamic-civilization-orientalists-fables?tab=summary) - Yaqeen Institute
 5. [In Conversation with Hayat Sindi](https://www.youthstem2030.org/youth-stem-matters/read/in-conversation-with-hayat-sindi) - Youth STEM 2030
 6. [A conversation with BioNTech co-founders Ugur Sahin and Özlem Türeci](https://www.atlanticcouncil.org/event/a-conversation-with-ugur-sahin-and-ozlem-tureci/) - Atlantic Council
-7. [James Webb Telescope: Muslims in Space](https://yaqeeninstitute.org/watch/series/doubletake-with-yaqeen-podcast/james-webb-telescope-muslims-in-space-doubletake-podcast) - DoubleTake, Yaqeen Institute
+7. [James Webb Telescope: Muslims in Space](https://yaqeeninstitute.org/watch/series/doubletake-with-yaqeen-podcast/james-webb-telescope-muslims-in-space-doubletake-podcast) - DoubleTake (Yaqeen Institute podcast)
 
 :::note[Official packet]
-The full study packet (39 pages) is linked from the [official MIST rulebook page](https://www.getmistified.com/rulebook). It includes the source texts and transcripts. This page lists the sources and summarizes the scope. The packet is the authority.
+The full study packet (39 pages) is the [official Topic 3 PDF](https://www.getmistified.com/s/2027-MIST-Quiz-Bowl-Topic-3-Faith-and-Discovery_-Muslims-and-Science-Google-Docs.pdf), linked from the [MIST rulebook page](https://www.getmistified.com/rulebook). It has the source list and transcripts of the BioNTech conversation and the DoubleTake episode. The other sources are not in the packet, so read them at the links above. This page lists the sources and summarizes the scope. The packet is the authority.
 :::
 
 ## What counts

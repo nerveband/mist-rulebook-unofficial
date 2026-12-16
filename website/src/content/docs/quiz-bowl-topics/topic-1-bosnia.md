@@ -15,10 +15,10 @@ Students explore Bosnia's Islamic heritage, the historical forces that shaped it
 2. [Bosnian Genocide](https://www.history.com/articles/bosnian-genocide) - History
 3. [Decision to Intervene: How the War in Bosnia Ended](https://www.brookings.edu/articles/decision-to-intervene-how-the-war-in-bosnia-ended/) - Brookings Institution
 4. [Bosnia's forgotten war is still with us](https://www.atlanticcouncil.org/content-series/the-big-story/bosnias-forgotten-war-is-still-with-us/) - Atlantic Council
-5. Lessons From The Bosnian Genocide - Shaykh Dr. Yasir Qadhi (lecture, with transcript in the packet)
+5. [Lessons From The Bosnian Genocide](https://www.youtube.com/watch?v=Liq26UwRs3s) - Shaykh Dr. Yasir Qadhi (YouTube lecture, transcript in the packet)
 
 :::note[Official packet]
-The full study packet (15 pages) is linked from the [official MIST rulebook page](https://www.getmistified.com/rulebook). It includes the source texts, including the lecture transcript. This page lists the sources and summarizes the scope. The packet is the authority.
+The full study packet (15 pages) is the [official Topic 1 PDF](https://www.getmistified.com/s/2027-MIST-Quiz-Bowl-Topic-1-Between-Empires_-The-History-and-Heritage-of-Bosnia-Google-Docs.pdf), linked from the [MIST rulebook page](https://www.getmistified.com/rulebook). It has the source list and a transcript of the Yasir Qadhi lecture. The articles themselves are not in the packet, so read them at the links above. This page lists the sources and summarizes the scope. The packet is the authority.
 :::
 
 ## What counts

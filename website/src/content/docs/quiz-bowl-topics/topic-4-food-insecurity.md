@@ -19,8 +19,12 @@ Students examine the linked forces that shape food access, including poverty, co
 6. [Beyond 'food deserts': America needs a new approach to mapping food insecurity](https://www.brookings.edu/articles/beyond-food-deserts-america-needs-a-new-approach-to-mapping-food-insecurity/) - Brookings Institution
 
 :::note[Official packet]
-The packet is 3 pages and lists the sources only. It is linked from the [official MIST rulebook page](https://www.getmistified.com/rulebook).
+The packet is 3 pages. It has the source list and the note below, with no transcripts. It is the [official Topic 4 PDF](https://www.getmistified.com/s/2027-MIST-Quiz-Bowl-Topic-4-The-Unequal-Table_-Understanding-Global-Food-Insecurity-Google-Docs.pdf), linked from the [MIST rulebook page](https://www.getmistified.com/rulebook).
 :::
+
+## What counts
+
+All information in the materials is fair game, including graph and figure content (labels, numbers, statistics), dates, numbers and statistics, names and backgrounds of people mentioned, and definitions of key terms. For this topic, that includes Arabic terms the writer or speaker explains. Whole ayahs of the Qur'an will not be tested, and references inside the sources do not have to be read.
 
 Questions about the materials go to hkhattak@getmistified.com.
 

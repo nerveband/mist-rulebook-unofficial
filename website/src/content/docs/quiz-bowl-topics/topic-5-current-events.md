@@ -17,10 +17,10 @@ Questions may cover international affairs, politics, science and technology, eco
 
 Current Events is now the whole of **Round 3** of each preliminary, quarterfinal, and semifinal game. Each toss-up has two parts (200 points, then 100 points), so you can score early by knowing the details. See [MIST Quiz Bowl](/rulebook/brackets/quiz-bowl/#round-3-current-events).
 
-The official packet includes an example from the 2021 Africa Cup of Nations. MIST says it is only a format sample and will not be used in the 2027 tournament.
+The official packet includes one sample question, about the 2021 Africa Cup of Nations (played in Cameroon in early 2022). MIST says it is modeled on 2022 news, is only a format sample, and will not be used in the 2027 tournament.
 
 :::note[Official packet]
-The packet is 2 pages and is linked from the [official MIST rulebook page](https://www.getmistified.com/rulebook).
+The packet is 2 pages and is the [official Topic 5 PDF](https://www.getmistified.com/s/2027-MIST-Quiz-Bowl-Topic-5-Current-Events-Google-Docs.pdf), linked from the [MIST rulebook page](https://www.getmistified.com/rulebook).
 :::
 
 Questions about the materials go to hkhattak@getmistified.com.

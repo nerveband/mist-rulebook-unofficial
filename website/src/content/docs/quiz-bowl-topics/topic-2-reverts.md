@@ -13,18 +13,18 @@ Students learn about the varied experiences of reverts to Islam across cultures,
 
 Questions come from these seven sources:
 
-1. Ten Facts About Muslim Converts - ISPU
-2. Latino Muslims Bridge Heritage With Faith - AramcoWorld
-3. The Spread of Islam in West Africa - SPICE (Stanford)
-4. As'ad Ibn Zurara (ra): The First Convert of Madinah - Yaqeen Institute
-5. From Buddha to Allah: A Chinese Buddhist's Journey to Islam - Towards Eternity
-6. Dealing with Isolation: Learning from Islam's Original Converts - Yaqeen Institute
-7. Traditional Japanese Culture Gets Muslim Interpretation - AramcoWorld
+1. [Ten Facts About Muslim Converts](https://ispu.org/research-areas/converts/) - ISPU
+2. [Latino Muslims Bridge Heritage With Faith](https://www.aramcoworld.com/articles/2024/september-october/latino-muslims---reclaiming-a-new-world) - AramcoWorld
+3. [The Spread of Islam in West Africa](https://spice.fsi.stanford.edu/docs/the_spread_of_islam_in_west_africa_containment_mixing_and_reform_from_the_eighth_to_the_twentieth_century) - SPICE (Stanford)
+4. [As'ad Ibn Zurara (ra): The First Convert of Madinah](https://yaqeeninstitute.org/watch/series/the-firsts/asad-ibn-zurara-ra-the-first-convert-of-madinah-the-firsts) - Yaqeen Institute (video, transcript in the packet)
+5. [From Buddha to Allah: A Chinese Buddhist's Journey to Islam](https://www.youtube.com/watch?v=5FCW9eM7G0o) - Towards Eternity (YouTube, transcript in the packet)
+6. [Dealing with Isolation: Learning from Islam's Original Converts](https://yaqeeninstitute.org/watch/lecture/how-the-brother-of-khadijah-ra-became-the-shaytan-of-quraysh) - Yaqeen Institute (lecture by Omar Suleiman, transcript in the packet)
+7. [Traditional Japanese Culture Gets Muslim Interpretation](https://www.aramcoworld.com/articles/2023/creating-harmony-through-tradition-in-japan) - AramcoWorld
 
-The links for each source are in the official packet. This is the longest 2027 packet, because it adds a **transcript library** for the audio and video sources.
+This is the longest 2027 packet because of its **transcript library** for the three video sources (sources 4, 5, and 6).
 
 :::note[Official packet]
-The full study packet (67 pages) is linked from the [official MIST rulebook page](https://www.getmistified.com/rulebook). It includes the source texts and the transcripts. This page lists the sources and summarizes the scope. The packet is the authority.
+The full study packet (67 pages) is the [official Topic 2 PDF](https://www.getmistified.com/s/2027-MIST-Quiz-Bowl-Topic-2-Reverts-Around-the-World-Google-Docs.pdf), linked from the [MIST rulebook page](https://www.getmistified.com/rulebook). It has the source list and the three transcripts. The articles themselves are not in the packet, so read them at the links above. This page lists the sources and summarizes the scope. The packet is the authority.
 :::
 
 ## What counts

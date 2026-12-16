@@ -456,3 +456,25 @@ html, body {
 		padding: 0 !important;
 	}
 }
+
+/* Tap targets: at least 44px on touch screens */
+#dismiss-banner {
+	min-height: 44px;
+	min-width: 44px;
+}
+starlight-menu-button button,
+site-search button[data-open-modal] {
+	min-width: 44px;
+	min-height: 44px;
+}
+
+/* Readable card and banner text on phones */
+@media (max-width: 50rem) {
+	.card .body,
+	.card .body p {
+		font-size: 1rem;
+	}
+	#unofficial-banner p {
+		font-size: 0.9375rem;
+	}
+}
