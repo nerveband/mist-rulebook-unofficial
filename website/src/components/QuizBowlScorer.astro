@@ -36,6 +36,7 @@
 		<button type="button" data-act="add">Add team</button>
 		<button type="button" data-act="undo">Undo</button>
 		<button type="button" data-act="reset">Reset scores</button>
+		<button type="button" data-act="clear">Start over</button>
 	</div>
 	<details class="qb-log-wrap">
 		<summary>Score log</summary>
@@ -46,6 +47,7 @@
 <script>
 	type Team = { name: string; score: number };
 	type Ev = { team: number; delta: number; note: string };
+	import { startOver } from '../scripts/startOver';
 	const KEY = 'mist-2027-qb';
 
 	const ROUNDS: Record<string, { id: string; label: string; sub: string; values: number[]; bonus?: (v: number) => number; half: boolean; hint: string }[]> = {
@@ -113,12 +115,14 @@
 			}, 1000);
 			renderHint(); renderTeams();
 		};
-		try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s?.teams?.length) { teams = s.teams; events = s.events || []; } } catch {}
+		let saved: { stage?: string; round?: string; value?: string; attempt?: string; buzz?: boolean } = {};
+		try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s?.teams?.length) { teams = s.teams; events = s.events || []; } saved = s?.ui || {}; } catch {}
 
 		const round = () => ROUNDS[pick('stage')].find((r) => r.id === pick('round')) ?? ROUNDS[pick('stage')][0];
 		const attempt = () => Number(root.querySelector<HTMLInputElement>('input[name="qb-attempt"]:checked')!.value);
 		const value = () => Number(pick('value')) || round().values[0];
-		const save = () => localStorage.setItem(KEY, JSON.stringify({ teams, events }));
+		const save = () => localStorage.setItem(KEY, JSON.stringify({ teams, events, ui: { stage: pick('stage'), round: pick('round'), value: pick('value'), attempt: pick('attempt'), buzz: buzzOn } }));
+		const check = (k: string, v?: string) => { const el = v && root.querySelector<HTMLInputElement>(`[data-k="${k}"] input[value="${v}"]`); if (el) el.checked = true; };
 
 		const fillRounds = () => {
 			roundOpts.innerHTML = ROUNDS[pick('stage')].map((r, i) => `<label><input type="radio" name="qb-round" value="${r.id}" ${i ? '' : 'checked'} /><span>${r.label}<small>${r.sub}</small></span></label>`).join('');
@@ -199,7 +203,14 @@
 			const i = KEYS.indexOf(e.key.toLowerCase());
 			if (i >= 0 && i < teams.length) { e.preventDefault(); buzz(i); }
 		});
+		check('stage', saved.stage);
 		fillRounds();
+		if (saved.round && pick('round') !== saved.round) { check('round', saved.round); fillValues(); }
+		check('value', saved.value); check('attempt', saved.attempt);
+		if (saved.buzz) { toggle.checked = true; toggle.dispatchEvent(new Event('change')); }
+		renderHint(); renderTeams();
+		root.addEventListener('change', save);
+		$('[data-act="clear"]').addEventListener('click', () => startOver([KEY], 'Clear all teams, scores, and settings?'));
 	});
 </script>
 

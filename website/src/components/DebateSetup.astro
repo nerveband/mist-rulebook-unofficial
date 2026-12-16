@@ -30,10 +30,13 @@
 
 	<div class="ps-result" aria-live="polite"></div>
 	<blockquote class="ps-res" hidden></blockquote>
+	<div class="row ps-foot"><button type="button" data-act="clear">Start over</button></div>
 </section>
 
 <script>
 	import { RESOLUTIONS } from '../data/competitions2027';
+	import { startOver } from '../scripts/startOver';
+	const KEY = 'mist-2027-debate-setup';
 
 	const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
@@ -46,6 +49,15 @@
 		const res = $<HTMLElement>('.ps-res');
 		let winner = 0;
 		let lastRes = -1;
+		const inputs = [...root.querySelectorAll<HTMLInputElement>('.ps-names input')];
+		const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+		const save = (extra: Record<string, unknown> = {}) => localStorage.setItem(KEY, JSON.stringify({ ...read(), names: inputs.map((i) => i.value), ...extra }));
+		const s0 = read();
+		if (Array.isArray(s0.names)) inputs.forEach((i, n) => (i.value = s0.names[n] ?? i.value));
+		if (s0.result) result.innerHTML = s0.result;
+		if (typeof s0.res === 'number' && RESOLUTIONS[s0.res]) { lastRes = s0.res; res.hidden = false; res.textContent = RESOLUTIONS[s0.res]; }
+		inputs.forEach((i) => i.addEventListener('input', () => save()));
+		root.querySelector('[data-act="clear"]')!.addEventListener('click', () => startOver([KEY]));
 
 		const finish = (order: Record<number, 'first' | 'second'>, side: Record<number, 'for' | 'against'>) => {
 			const n = names();
@@ -54,7 +66,9 @@
 			const sideText = (t: number) => (side[t] === 'for' ? 'for' : 'against');
 			result.innerHTML = `<p><strong>Team A: ${n[a]}</strong>, speaks first, argues ${sideText(a)}.<br><strong>Team B: ${n[b]}</strong>, speaks second, argues ${sideText(b)}.</p>`;
 			stepL.hidden = true;
-			window.dispatchEvent(new CustomEvent('mist:pf-teams', { detail: { A: n[a], B: n[b], sideA: sideText(a), sideB: sideText(b) } }));
+			const detail = { A: n[a], B: n[b], sideA: sideText(a), sideB: sideText(b) };
+			save({ result: result.innerHTML, teams: detail });
+			window.dispatchEvent(new CustomEvent('mist:pf-teams', { detail }));
 		};
 
 		$('[data-act="toss"]').addEventListener('click', () => {
@@ -102,6 +116,7 @@
 			lastRes = i;
 			res.hidden = false;
 			res.textContent = RESOLUTIONS[i];
+			save({ res: i });
 		});
 	});
 </script>
@@ -119,4 +134,5 @@
 	.ps-q { font-weight: 600; margin: 0 0 0.5rem !important; }
 	.ps-result :global(p) { margin: 1rem 0 0; line-height: 1.6; }
 	.ps-res { margin: 1rem 0 0 !important; font-size: 1.05rem; }
+	.ps-foot { margin-top: 1rem; }
 </style>

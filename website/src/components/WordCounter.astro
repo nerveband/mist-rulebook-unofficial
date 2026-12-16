@@ -39,10 +39,12 @@ const only = presets ? LIMITS.filter((l) => presets.includes(l.id)) : lock ? LIM
 			<p class="wc-msg status"></p>
 			<p class="wc-note"></p>
 		</div>
+		<div class="row"><button type="button" data-act="clear">Start over</button></div>
 	</div>
 </section>
 
 <script>
+	import { startOver } from '../scripts/startOver';
 	type L = { id: string; label: string; min?: number; max: number; skipArticles?: boolean; quotes?: boolean };
 	const ARTICLES = new Set(['a', 'an', 'the']);
 	const words = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
@@ -59,7 +61,11 @@ const only = presets ? LIMITS.filter((l) => presets.includes(l.id)) : lock ? LIM
 		const msg = root.querySelector<HTMLElement>('.wc-msg')!;
 		const note = root.querySelector<HTMLElement>('.wc-note')!;
 		const KEY = 'mist-2027-wc';
-		try { ta.value = JSON.parse(localStorage.getItem(KEY) || '{}')[root.dataset.preset!] ?? ''; } catch {}
+		let store: Record<string, string> = {};
+		try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+		if (radios.length && store._sel && radios.some((r) => r.value === store._sel)) { radios.forEach((r) => (r.checked = r.value === store._sel)); root.dataset.preset = store._sel; }
+		ta.value = store[root.dataset.preset!] ?? '';
+		root.querySelector('[data-act="clear"]')!.addEventListener('click', () => startOver([KEY], 'Clear the text saved in the word-count checker?'));
 
 		const current = () => limits.find((l) => l.id === (picked() ?? root.dataset.preset))!;
 		const render = () => {
@@ -90,7 +96,7 @@ const only = presets ? LIMITS.filter((l) => presets.includes(l.id)) : lock ? LIM
 			else msg.textContent = 'Within the limit.';
 			root.dataset.state = cls;
 			note.textContent = extra;
-			try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s[root.dataset.preset!] = ta.value; localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+			try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s[root.dataset.preset!] = ta.value; if (radios.length) s._sel = root.dataset.preset!; localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
 		};
 		ta.addEventListener('input', render);
 		radios.forEach((r) => r.addEventListener('change', () => { root.dataset.preset = r.value; try { ta.value = JSON.parse(localStorage.getItem(KEY) || '{}')[r.value] ?? ta.value; } catch {} render(); }));

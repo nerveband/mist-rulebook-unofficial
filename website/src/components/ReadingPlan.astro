@@ -24,10 +24,12 @@ const uid = `rp-${Math.random().toString(36).slice(2, 8)}`;
 		<label><span>Pages in your copy</span><input type="number" min="1" max="2000" inputmode="numeric" data-k="pages" /></label>
 	</div>
 	<div class="rp-out" aria-live="polite"></div>
+	<div class="row rp-foot"><button type="button" data-act="clear">Start over</button></div>
 </section>
 
 <script>
 	import { DATE_KEY } from '../data/competitions2027';
+	import { startOver } from '../scripts/startOver';
 	const KEY = 'mist-2027-reading';
 	const DAY = 86400000;
 	const dayStart = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -38,6 +40,7 @@ const uid = `rp-${Math.random().toString(36).slice(2, 8)}`;
 		const f = (k: string) => root.querySelector<HTMLInputElement>(`[data-k="${k}"]`)!;
 		const books = [...root.querySelectorAll<HTMLInputElement>('.rp-books input')];
 		const book = () => books.find((b) => b.checked) ?? books[0];
+		root.querySelector('[data-act="clear"]')!.addEventListener('click', () => startOver([KEY, DATE_KEY]));
 		const out = root.querySelector<HTMLElement>('.rp-out')!;
 		let saved: Record<string, string> = {};
 		try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
@@ -99,6 +102,7 @@ const uid = `rp-${Math.random().toString(36).slice(2, 8)}`;
 		background: var(--sl-color-bg); color: var(--sl-color-white);
 	}
 	.rp-out { margin-top: 1rem; }
+	.rp-foot { margin-top: 1rem; }
 	.rp-out :global(.rp-big) { font-size: 1.25rem; margin: 0; }
 	.rp-out :global(.rp-big b) { font-family: ui-monospace, Menlo, monospace; font-size: 2.25rem; }
 	.rp-out :global(.rp-weeks) { list-style: none; padding: 0; margin: 0.75rem 0 0; }

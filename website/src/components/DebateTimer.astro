@@ -29,7 +29,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 				<button type="button" class="primary" data-act="toggle">Start</button>
 				<button type="button" data-act="prev" aria-label="Previous speech">Back</button>
 				<button type="button" data-act="next">Next speech</button>
-				<button type="button" data-act="reset">Reset round</button>
+				<button type="button" data-act="reset">Start over</button>
 			</div>
 			<p class="status" role="status"></p>
 		</div>
@@ -57,6 +57,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 </section>
 
 <script>
+	const KEY = 'mist-2027-debate-timer';
 	const fmt = (s: number) => {
 		const neg = s < 0; const a = Math.abs(Math.round(s));
 		return `${neg ? '+' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`;
@@ -64,10 +65,11 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 
 	document.querySelectorAll<HTMLElement>('.pf-timer').forEach((root) => {
 		const sub = root.querySelector<HTMLElement>('.tool-sub');
-		window.addEventListener('mist:pf-teams', (e) => {
-			const d = (e as CustomEvent).detail;
+		const showTeams = (d: { A: string; B: string; sideA: string; sideB: string }) => {
 			if (sub) sub.innerHTML = `Team A is <strong>${d.A}</strong> (${d.sideA}). Team B is <strong>${d.B}</strong> (${d.sideB}). Space starts and pauses.`;
-		});
+		};
+		window.addEventListener('mist:pf-teams', (e) => showTeams((e as CustomEvent).detail));
+		try { const t = JSON.parse(localStorage.getItem('mist-2027-debate-setup') || '{}').teams; if (t) showTeams(t); } catch {}
 		const speeches: { who: string; what: string; sec: number }[] = JSON.parse(root.dataset.speeches!);
 		const PREP = Number(root.dataset.prep);
 		const clock = root.querySelector<HTMLElement>('.clock')!;
@@ -87,6 +89,13 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 		let last = 0;
 		let raf = 0;
 		let announced = false;
+		let lastSave = 0;
+		const save = () => localStorage.setItem(KEY, JSON.stringify({ idx, left, prep, mode }));
+		addEventListener('pagehide', () => save());
+		try {
+			const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+			if (s && speeches[s.idx]) { idx = s.idx; left = Number(s.left); prep = s.prep; mode = s.mode === 'A' || s.mode === 'B' ? s.mode : 'speech'; announced = left <= 0; }
+		} catch {}
 
 		const paint = () => {
 			const s = speeches[idx];
@@ -116,6 +125,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 				b.classList.toggle('done', i < idx);
 				if (i === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
 			});
+			const now = Date.now(); if (!running || now - lastSave > 500) { lastSave = now; save(); }
 			toggleBtn.textContent = running ? 'Pause' : (mode === 'speech' && left === speeches[idx].sec ? 'Start' : 'Resume');
 		};
 
@@ -145,7 +155,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 			go(mode === 'speech' ? idx + 1 : idx);
 		});
 		root.querySelector('[data-act="prev"]')!.addEventListener('click', () => go(idx - 1));
-		root.querySelector('[data-act="reset"]')!.addEventListener('click', () => { prep = { A: PREP, B: PREP }; go(0); });
+		root.querySelector('[data-act="reset"]')!.addEventListener('click', () => { prep = { A: PREP, B: PREP }; go(0); localStorage.removeItem(KEY); });
 		listBtns.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.goto))));
 		prepBtns.forEach((b) => b.addEventListener('click', () => {
 			const t = b.dataset.team as 'A' | 'B';

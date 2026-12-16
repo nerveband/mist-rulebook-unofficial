@@ -9,6 +9,7 @@
 - Sticky banner now reserves its exact height, so it never covers page content, the footer, the scroll-to-top button, or the mobile menu. Mobile banner is a single compact row.
 - About page (`/about/`) with Ashraf Ali's portrait, MIST background, and why the site exists. Linked from the sidebar and the home page footer line.
 - Fixed a 72px gap above page titles on phones (banner padding was applied to the hidden right sidebar).
+- Every practice tool saves its state on the device (text, picks, timers mid-speech, debate setup, Quiz Bowl teams and settings) and restores it after a reload or crash. Each tool has a Start over button, and the tools hub has a clear-all button.
 - Practice tools split into their own pages under /tools/, with a tool hub, pill links between tools, and a sidebar group. Dropdowns replaced with tap targets and steppers. Competition planner removed.
 - New tools: word-count checker (2027 limits, essay counting rule, Oratory quoted-material count), early-submission deadlines and calendar file in the planner, Knowledge Test reading plan, Public Forum coin toss and resolution draw (rule 16) feeding the round timer, Quiz Bowl buzzer with lockout and 10-second answer clock inside the scorer. Embedded on Debate, Knowledge Test Books, Prepared Essay, Poetry, and Original Oratory.
 - Debate topics: flagged the conflict between MIST's rulebook page (topics may repeat across rounds) and rule 15 (one resolution per tournament).
