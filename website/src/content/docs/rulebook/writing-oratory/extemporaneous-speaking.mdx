@@ -10,6 +10,7 @@ sidebar:
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
+import PracticeTimer from '../../../../components/PracticeTimer.astro';
 import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
 
 <div class="competition-badges">
@@ -36,7 +37,7 @@ In-Person
 ## Registration Guidelines
 
 1. A limit of **two (2) students** from each school may register for this competition.
-2. Each student competes **individually** — collaboration is not permitted.
+2. Each student competes **individually**. Collaboration is not permitted.
 
 ## Procedure
 
@@ -82,6 +83,10 @@ In-Person
     - You must consent to monitoring and surveillance of your devices to compete. If you do not, you face disqualification.
 
 </Steps>
+
+## Practice Timer
+
+<PracticeTimer preset="es" lock />
 
 ## Interactive Scoring Ballot
 

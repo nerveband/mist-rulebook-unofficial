@@ -23,6 +23,10 @@ Competitors look at how Muslim scientists have added to humanity's understanding
 The full study packet (39 pages) is the [official Topic 3 PDF](https://www.getmistified.com/s/2027-MIST-Quiz-Bowl-Topic-3-Faith-and-Discovery_-Muslims-and-Science-Google-Docs.pdf), linked from the [MIST rulebook page](https://www.getmistified.com/rulebook). It has the source list and transcripts of the BioNTech conversation and the DoubleTake episode. The other sources are not in the packet, so read them at the links above. This page lists the sources and summarizes the scope. The packet is the authority.
 :::
 
+:::caution[Videos: study the transcript]
+MIST says that for video sources, only the approved time stamps are used for study and testing, and content outside them will not be asked. The packet gives a transcript for each video instead of time stamps, so study from the transcript.
+:::
+
 ## What counts
 
 All information in the materials is fair game, including graph and figure content (labels, numbers, statistics), dates, numbers and statistics, names and backgrounds of people mentioned, and definitions of key terms. References inside the sources do not have to be read.

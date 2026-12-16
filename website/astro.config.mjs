@@ -1,13 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { unified } from '@astrojs/markdown-remark';
 import beautifulMermaid from 'starlight-beautiful-mermaid';
 import starlightScrollToTop from 'starlight-scroll-to-top';
-import starlightSidebarSwipe from 'starlight-sidebar-swipe';
 import starlightVideos from 'starlight-videos';
 
 export default defineConfig({
 	site: 'https://mistrulebook.com',
+	// Astro 7 defaults to the satteri Markdown processor. starlight-beautiful-mermaid is a rehype plugin, so keep unified.
+	markdown: { processor: unified() },
 	redirects: {
 		'/changes/2026/': '/archive/2026/changes/2026/',
 		'/rulebook/group-projects/science-fair/': '/rulebook/group-projects/stem-symposium/',
@@ -26,7 +28,6 @@ export default defineConfig({
 			description: 'Unofficial MIST 2027 Competition Rulebook: The Oath of Time',
 			plugins: [
 				starlightScrollToTop(),
-				starlightSidebarSwipe(),
 				starlightVideos(),
 			],
 			components: {
@@ -36,13 +37,13 @@ export default defineConfig({
 				{ icon: 'external', label: 'Official MIST Site', href: 'https://getmistified.com' },
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/nerveband/mist-rulebook-unofficial' },
 			],
-			customCss: ['./src/styles/custom.css'],
+			customCss: ['@fontsource-variable/source-serif-4', './src/styles/custom.css'],
 			head: [
 				{
 					tag: 'meta',
 					attrs: {
 						name: 'og:image',
-						content: '/og-image.png',
+						content: 'https://mistrulebook.com/og-image.png',
 					},
 				},
 			],
@@ -54,6 +55,7 @@ export default defineConfig({
 					badge: { text: 'New', variant: 'tip' },
 				},
 				{ label: 'Eligibility, Dress Code & Nationals', link: '/participate/' },
+				{ label: 'Practice Tools', link: '/tools/', badge: { text: 'New', variant: 'success' } },
 				{
 					label: 'Quick Start Guides',
 					items: [
@@ -68,7 +70,7 @@ export default defineConfig({
 						{ label: 'Knowledge Test Books', link: '/knowledge-test-books/' },
 						{
 							label: 'Quiz Bowl Topics',
-							autogenerate: { directory: 'quiz-bowl-topics' },
+							items: [{ autogenerate: { directory: 'quiz-bowl-topics' } }],
 						},
 						{ label: 'Debate Topics', link: '/debate-topics/' },
 						{ label: 'Glossary', link: '/glossary/' },
@@ -85,27 +87,27 @@ export default defineConfig({
 						{ label: 'Early Submissions', link: '/rulebook/early-submissions/' },
 						{
 							label: 'Knowledge & Quran',
-							autogenerate: { directory: 'rulebook/knowledge-quran' },
+							items: [{ autogenerate: { directory: 'rulebook/knowledge-quran' } }],
 						},
 						{
 							label: 'Arts',
-							autogenerate: { directory: 'rulebook/arts' },
+							items: [{ autogenerate: { directory: 'rulebook/arts' } }],
 						},
 						{
 							label: 'Writing & Oratory',
-							autogenerate: { directory: 'rulebook/writing-oratory' },
+							items: [{ autogenerate: { directory: 'rulebook/writing-oratory' } }],
 						},
 						{
 							label: 'Brackets',
-							autogenerate: { directory: 'rulebook/brackets' },
+							items: [{ autogenerate: { directory: 'rulebook/brackets' } }],
 						},
 						{
 							label: 'Group Projects',
-							autogenerate: { directory: 'rulebook/group-projects' },
+							items: [{ autogenerate: { directory: 'rulebook/group-projects' } }],
 						},
 						{
 							label: 'Sports',
-							autogenerate: { directory: 'rulebook/sports' },
+							items: [{ autogenerate: { directory: 'rulebook/sports' } }],
 						},
 					],
 				},

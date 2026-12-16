@@ -10,6 +10,7 @@ sidebar:
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
+import QuizBowlScorer from '../../../../components/QuizBowlScorer.astro';
 
 <div class="competition-badges">
   <span class="badge badge-bracket">Bracket</span>
@@ -58,6 +59,18 @@ Each tournament has:
 
 ### Room Requirements
 Every MIST Bowl room requires a minimum of 3 teams and maximum of 4.
+
+```mermaid
+flowchart LR
+    P["3 preliminary games<br/>no eliminations yet"] --> Q["Quarterfinal"]
+    Q --> S["Semifinal"]
+    S --> F["Finals"]
+    subgraph G["Each prelim, quarterfinal, and semifinal game"]
+        direction TB
+        R1["Round 1<br/>10 toss-up + bonus pairs<br/>2 topics"] --> R2["Round 2<br/>10 pairs, 2 topics"]
+        R2 --> R3["Round 3<br/>5 pairs, Current Events"]
+    end
+```
 
 ## 2027 Topics
 
@@ -160,6 +173,10 @@ The Finals are **one game with three rounds**, printed in a single packet. Round
 | 1 | 100 | ½ initial value | Yes | 10 sec per attempt |
 | 2 | 200 | ½ initial value | Yes | 10 sec per attempt |
 | 3 | Jeopardy-style | ½ initial value | Yes | 10 sec per attempt |
+
+## Practice Scorekeeper
+
+<QuizBowlScorer />
 
 ## Important Notes
 

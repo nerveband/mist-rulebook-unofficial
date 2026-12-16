@@ -1,0 +1,175 @@
+---
+// Practice scorekeeper for MIST Quiz Bowl, using 2027 point values (rulebook PDF pp. 88 to 91).
+---
+
+<section class="mist-tool qb" aria-labelledby="qb-title">
+	<h3 id="qb-title">Quiz Bowl practice scorekeeper</h3>
+	<p class="tool-sub">Pick the round and question value, then score each answer. Values follow the 2027 rules, so a second-attempt answer is worth half automatically.</p>
+
+	<div class="qb-controls">
+		<label><span>Stage</span>
+			<select data-k="stage">
+				<option value="prelim">Prelim, quarterfinal, or semifinal</option>
+				<option value="final">Finals</option>
+			</select>
+		</label>
+		<label><span>Round</span>
+			<select data-k="round"></select>
+		</label>
+		<label><span>Question value</span>
+			<select data-k="value"></select>
+		</label>
+		<fieldset class="qb-attempt">
+			<legend>Attempt</legend>
+			<label><input type="radio" name="qb-attempt" value="1" checked /> First</label>
+			<label><input type="radio" name="qb-attempt" value="2" /> Second</label>
+		</fieldset>
+	</div>
+	<p class="qb-hint status" role="status"></p>
+
+	<div class="qb-teams"></div>
+
+	<div class="row qb-foot">
+		<button type="button" data-act="add">Add team</button>
+		<button type="button" data-act="undo">Undo</button>
+		<button type="button" data-act="reset">Reset scores</button>
+	</div>
+	<details class="qb-log-wrap">
+		<summary>Score log</summary>
+		<ol class="qb-log"></ol>
+	</details>
+</section>
+
+<script>
+	type Team = { name: string; score: number };
+	type Ev = { team: number; delta: number; note: string };
+	const KEY = 'mist-2027-qb';
+
+	const ROUNDS: Record<string, { id: string; label: string; values: number[]; bonus?: (v: number) => number; half: boolean; hint: string }[]> = {
+		prelim: [
+			{ id: 'r1', label: 'Round 1 (two topics)', values: [30, 60, 90, 120, 150], bonus: (v) => v / 3, half: true, hint: 'Wrong answers lose the same amount. Bonus is one-third of the toss-up, no penalty.' },
+			{ id: 'r2', label: 'Round 2 (two topics)', values: [30, 60, 90, 120, 150], bonus: (v) => v / 3, half: true, hint: 'Same as Round 1. Current Events is not used.' },
+			{ id: 'r3', label: 'Round 3 (Current Events)', values: [200, 100], bonus: () => 50, half: false, hint: 'Pick 200 for a buzz during part one, 100 for part two or later. Bonus is 50, no penalty.' },
+		],
+		final: [
+			{ id: 'f1', label: 'Finals Round 1', values: [100], half: true, hint: 'One question per category. Wrong answers lose points. No bonuses in the Finals.' },
+			{ id: 'f2', label: 'Finals Round 2', values: [200], half: true, hint: 'Same rules as Round 1, with 200-point questions.' },
+			{ id: 'f3', label: 'Finals Round 3 (Jeopardy-style)', values: [100, 200, 300, 400, 500], half: true, hint: 'Lowest score picks first. Correct answers take control of the board. Board values are set by the packet.' },
+		],
+	};
+
+	document.querySelectorAll<HTMLElement>('.qb').forEach((root) => {
+		const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+		const stageSel = $<HTMLSelectElement>('[data-k="stage"]');
+		const roundSel = $<HTMLSelectElement>('[data-k="round"]');
+		const valueSel = $<HTMLSelectElement>('[data-k="value"]');
+		const teamsEl = $<HTMLElement>('.qb-teams');
+		const hint = $<HTMLElement>('.qb-hint');
+		const log = $<HTMLElement>('.qb-log');
+
+		let teams: Team[] = [{ name: 'Team 1', score: 0 }, { name: 'Team 2', score: 0 }, { name: 'Team 3', score: 0 }];
+		let events: Ev[] = [];
+		let bonusFor = -1;
+		try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s?.teams?.length) { teams = s.teams; events = s.events || []; } } catch {}
+
+		const round = () => ROUNDS[stageSel.value].find((r) => r.id === roundSel.value)!;
+		const attempt = () => Number(root.querySelector<HTMLInputElement>('input[name="qb-attempt"]:checked')!.value);
+		const value = () => Number(valueSel.value);
+		const save = () => localStorage.setItem(KEY, JSON.stringify({ teams, events }));
+
+		const fillRounds = () => {
+			roundSel.innerHTML = ROUNDS[stageSel.value].map((r) => `<option value="${r.id}">${r.label}</option>`).join('');
+			fillValues();
+		};
+		const fillValues = () => {
+			valueSel.innerHTML = round().values.map((v) => `<option value="${v}">${v}</option>`).join('');
+			bonusFor = -1; renderHint(); renderTeams();
+		};
+		const renderHint = () => {
+			const r = round(); const v = value(); const a = attempt();
+			const pts = a === 2 && r.half ? v / 2 : v;
+			hint.textContent = `Right: +${pts}, wrong: -${pts}. ${r.hint}`;
+		};
+		const renderTeams = () => {
+			const r = round();
+			teamsEl.innerHTML = teams.map((t, i) => `
+				<div class="qb-team${bonusFor === i ? ' has-bonus' : ''}">
+					<input class="qb-name" aria-label="Team name" value="${t.name.replace(/"/g, '&quot;')}" data-i="${i}" />
+					<div class="qb-score" aria-live="polite">${t.score}</div>
+					<div class="qb-btns">
+						<button type="button" class="ok" data-do="right" data-i="${i}">Right</button>
+						<button type="button" class="no" data-do="wrong" data-i="${i}">Wrong</button>
+						${r.bonus ? `<button type="button" class="bonus" data-do="bonus" data-i="${i}" ${bonusFor === i ? '' : 'disabled'}>Bonus +${r.bonus(value())}</button>` : ''}
+					</div>
+					${teams.length > 2 ? `<button type="button" class="qb-x" data-do="remove" data-i="${i}" aria-label="Remove ${t.name}">Remove</button>` : ''}
+				</div>`).join('');
+			log.innerHTML = events.slice().reverse().map((e) => `<li>${teams[e.team]?.name ?? 'Team'}: ${e.delta > 0 ? '+' : ''}${e.delta} (${e.note})</li>`).join('') || '<li>No scores yet.</li>';
+			($('[data-act="add"]') as HTMLButtonElement).disabled = teams.length >= 4;
+			save();
+		};
+		const add = (team: number, delta: number, note: string) => { teams[team].score += delta; events.push({ team, delta, note }); };
+
+		teamsEl.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-do]'); if (!b) return;
+			const i = Number(b.dataset.i); const r = round(); const v = value();
+			const pts = attempt() === 2 && r.half ? v / 2 : v;
+			const tag = `${r.label.split(' (')[0]}, ${v}${attempt() === 2 ? ', 2nd try' : ''}`;
+			if (b.dataset.do === 'right') { add(i, pts, tag); bonusFor = r.bonus ? i : -1; }
+			if (b.dataset.do === 'wrong') { add(i, -pts, tag); bonusFor = -1; if (attempt() === 1 && r.half) (root.querySelector('input[name="qb-attempt"][value="2"]') as HTMLInputElement).checked = true; }
+			if (b.dataset.do === 'bonus' && r.bonus) { add(i, r.bonus(v), `bonus, ${tag}`); bonusFor = -1; }
+			if (b.dataset.do === 'remove') { teams.splice(i, 1); events = events.filter((x) => x.team !== i).map((x) => ({ ...x, team: x.team > i ? x.team - 1 : x.team })); bonusFor = -1; }
+			if (b.dataset.do !== 'wrong') (root.querySelector('input[name="qb-attempt"][value="1"]') as HTMLInputElement).checked = true;
+			renderHint(); renderTeams();
+		});
+		teamsEl.addEventListener('change', (e) => {
+			const inp = e.target as HTMLInputElement;
+			if (inp.classList.contains('qb-name')) { teams[Number(inp.dataset.i)].name = inp.value.trim() || `Team ${Number(inp.dataset.i) + 1}`; renderTeams(); }
+		});
+		stageSel.addEventListener('change', fillRounds);
+		roundSel.addEventListener('change', fillValues);
+		valueSel.addEventListener('change', () => { renderHint(); renderTeams(); });
+		root.querySelectorAll('input[name="qb-attempt"]').forEach((x) => x.addEventListener('change', renderHint));
+		$('[data-act="add"]').addEventListener('click', () => { if (teams.length < 4) { teams.push({ name: `Team ${teams.length + 1}`, score: 0 }); renderTeams(); } });
+		$('[data-act="undo"]').addEventListener('click', () => { const e = events.pop(); if (e && teams[e.team]) teams[e.team].score -= e.delta; bonusFor = -1; renderTeams(); });
+		$('[data-act="reset"]').addEventListener('click', () => { teams.forEach((t) => (t.score = 0)); events = []; bonusFor = -1; renderTeams(); });
+		fillRounds();
+	});
+</script>
+
+<style>
+	.qb-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; align-items: end; }
+	.qb-controls > label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
+	.qb-controls select { width: 100%; }
+	.qb-attempt { border: 0; padding: 0; margin: 0; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+	.qb-attempt legend { font-weight: 600; padding: 0; margin-bottom: 0.3rem; }
+	.qb-attempt label { display: inline-flex; gap: 0.35rem; align-items: center; min-height: 44px; }
+	.qb-attempt input { accent-color: var(--sl-color-accent); width: 1.1rem; height: 1.1rem; }
+	.qb-hint { margin: 0.75rem 0 !important; }
+	.qb-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; }
+	.qb-teams :global(.qb-team) {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.6rem;
+		padding: 0.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin: 0;
+		transition: border-color 150ms ease, box-shadow 150ms ease;
+	}
+	.qb-teams :global(.qb-team.has-bonus) { border-color: var(--sl-color-accent); box-shadow: 0 0 0 3px var(--sl-color-accent-low); }
+	.qb-teams :global(.qb-name) {
+		font: inherit; font-weight: 700; min-height: 44px; padding: 0 0.5rem;
+		border: 1px solid transparent; border-radius: 0.4rem; background: transparent; color: var(--sl-color-white);
+	}
+	.qb-teams :global(.qb-name:hover), .qb-teams :global(.qb-name:focus) { border-color: var(--sl-color-gray-4); }
+	.qb-teams :global(.qb-score) { font-family: ui-monospace, Menlo, monospace; font-size: 2.5rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
+	.qb-teams :global(.qb-btns) { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+	.qb-teams :global(.qb-btns button) { flex: 1 1 auto; }
+	.qb-teams :global(.ok) { border-color: #15803d !important; }
+	.qb-teams :global(.no) { border-color: var(--sl-color-gray-3) !important; }
+	.qb-teams :global(.qb-x) { background: transparent !important; border: 0 !important; color: var(--sl-color-gray-3) !important; align-self: flex-start; padding-left: 0 !important; font-size: 0.9rem !important; }
+	.qb-foot { margin-top: 0.75rem; }
+	.qb-log-wrap { margin-top: 0.75rem; }
+	.qb-log-wrap summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+	.qb-log { font-size: 0.95rem; color: var(--sl-color-gray-2); }
+</style>

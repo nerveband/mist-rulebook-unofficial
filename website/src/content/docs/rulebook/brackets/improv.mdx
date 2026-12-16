@@ -56,25 +56,14 @@ Improv, short for improvisation, is a performance that features spontaneous, uns
 
 ```mermaid
 flowchart TD
-    subgraph PRELIMS["🎭 Preliminary Round"]
-        A["All Registered Teams"] --> B["Play 2 Games"]
-        B --> C["Scores Combined (out of 100)"]
-    end
-    
-    subgraph SEMIS["🏆 Semifinals"]
-        D["Top 4 Teams Advance"] --> E["2 Games per Matchup"]
-        E --> F["Higher Score Advances"]
-    end
-    
-    subgraph FINALS["🥇 Finals"]
-        G["Final 2 Teams"] --> H["2 Games"]
-        H --> I["Combined Score Determines Winner"]
-        I --> J["🏆 1st Place"]
-    end
-    
-    C --> D
-    F --> G
+    A["Preliminary<br/>every team plays 2 games<br/>combined score out of 100"] --> B["Top 4 advance<br/>(judges break ties)"]
+    B --> C["Semifinals<br/>2 games per matchup, a 3rd if time allows"]
+    C --> D["Higher score advances"]
+    D --> E["Finals<br/>2 games, a 3rd if time allows"]
+    E --> F["Higher combined score wins 1st place"]
 ```
+
+If **4 or fewer teams** register, rounds can be skipped, and rankings use the average of all game scores.
 
 <Aside type="note" title="Note">
 In the event that 4 teams or fewer register for Improv, one or more rounds can be skipped depending on the number of teams registered. Rankings should be determined by an average of all the game scores achieved by each team.

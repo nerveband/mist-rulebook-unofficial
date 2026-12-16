@@ -32,6 +32,7 @@ Everything you need to know as a MIST competitor.
 - Read [What's New in 2027](/changes/2027/) first.
 - [Debate](/rulebook/brackets/debate/) is now Public Forum. Quiz Bowl has [five new topics](/quiz-bowl-topics/).
 - Dress code and Nationals qualification: [Who Can Participate](/participate/).
+- Plan your picks and practice with the [Practice Tools](/tools/): a competition planner, speech timers, and a Quiz Bowl scorer.
 
 ## Key Deadlines
 

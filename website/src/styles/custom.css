@@ -24,12 +24,12 @@
 }
 
 #unofficial-banner a {
-	color: #93c5fd;
+	color: #ffb4ad;
 	text-decoration: underline;
 }
 
 #unofficial-banner a:hover {
-	color: #bfdbfe;
+	color: #ffd6d2;
 }
 
 #unofficial-banner button {
@@ -50,45 +50,63 @@
 
 @media (max-width: 600px) {
 	#unofficial-banner {
-		flex-direction: column;
-		gap: 0.5rem;
-		padding: 0.75rem 1rem;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.4rem 0.75rem;
+		text-align: left;
 	}
-	
+
 	#unofficial-banner p {
-		font-size: 0.75rem;
+		text-align: left;
+		line-height: 1.35;
 	}
 }
 
-/* Dark mode colors (default in Starlight) */
+/* 2027 palette, taken from the official "The Oath of Time" artwork:
+   coral paper (#F04444), basalt stone, warm white. */
 :root {
-	--sl-color-accent-low: #1a3a4a;
-	--sl-color-accent: #4a9ab0;
-	--sl-color-accent-high: #7ec8db;
+	--mist-coral: #f04444;
+	--mist-coral-deep: #c62828;
+	--mist-stone: #1f1d1c;
+	--mist-paper: #fbf7f3;
+	--sl-font-system: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--mist-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+	--sl-color-accent-low: #3b1514;
+	--sl-color-accent: #f06a66;
+	--sl-color-accent-high: #ffb4ad;
 	--sl-color-white: #ffffff;
-	--sl-color-gray-1: #eceef2;
-	--sl-color-gray-2: #c0c2c7;
-	--sl-color-gray-3: #888b96;
-	--sl-color-gray-4: #545861;
-	--sl-color-gray-5: #353841;
-	--sl-color-gray-6: #24272f;
-	--sl-color-black: #17181c;
+	--sl-color-gray-1: #eeeceb;
+	--sl-color-gray-2: #c5c1be;
+	--sl-color-gray-3: #8f8a86;
+	--sl-color-gray-4: #5a5552;
+	--sl-color-gray-5: #3a3634;
+	--sl-color-gray-6: #282523;
+	--sl-color-black: #191716;
 }
 
-/* Light mode colors */
 :root[data-theme='light'] {
-	--sl-color-accent-low: #d4eef3;
-	--sl-color-accent: #2d6a7a;
-	--sl-color-accent-high: #1a4a5a;
-	--sl-color-white: #17181c;
-	--sl-color-gray-1: #24272f;
-	--sl-color-gray-2: #353841;
-	--sl-color-gray-3: #545861;
-	--sl-color-gray-4: #888b96;
-	--sl-color-gray-5: #c0c2c7;
-	--sl-color-gray-6: #eceef2;
-	--sl-color-gray-7: #f5f6f8;
+	--sl-color-accent-low: #fde3e1;
+	--sl-color-accent: #c62828;
+	--sl-color-accent-high: #8e1c1c;
+	--sl-color-white: #191716;
+	--sl-color-gray-1: #282523;
+	--sl-color-gray-2: #3a3634;
+	--sl-color-gray-3: #5a5552;
+	--sl-color-gray-4: #8f8a86;
+	--sl-color-gray-5: #cfcac6;
+	--sl-color-gray-6: #f1ece8;
+	--sl-color-gray-7: #f8f4f0;
 	--sl-color-black: #ffffff;
+}
+
+/* Serif display type, echoing the theme artwork */
+.sl-markdown-content :is(h1, h2, h3),
+h1#_top,
+.hero h1,
+.mist-tool h3 {
+	font-family: var(--mist-serif);
+	font-weight: 600;
+	letter-spacing: -0.01em;
 }
 
 /* Remove whitespace above hero on splash pages */
@@ -101,85 +119,88 @@
 	padding-top: 0 !important;
 }
 
+[data-template="splash"] main > .content-panel:first-child {
+	padding-top: 0 !important;
+}
+
 /* Prevent horizontal scrollbar from 100vw elements */
 html, body {
 	overflow-x: hidden;
 }
 
-/* Hero section for the 2027 theme (The Oath of Time): deep navy with a gold glow, no photo - full width */
+/* Hero: basalt band with the official theme artwork */
 .hero {
-	background-image: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.28), transparent 45%), linear-gradient(135deg, #0b1d33 0%, #14304f 55%, #1d3f5c 100%);
-	background-size: cover;
-	background-position: center;
-	background-repeat: no-repeat;
-	padding: 5rem 2rem !important;
+	background: var(--mist-stone);
+	padding: 3.5rem max(1.5rem, calc((100vw - 72rem) / 2)) !important;
 	margin: 0 !important;
-	margin-top: 0 !important;
 	width: 100vw !important;
 	max-width: 100vw !important;
 	margin-left: calc(-50vw + 50%) !important;
 	box-sizing: border-box;
-	text-align: center;
+	gap: 2.5rem !important;
+	align-items: center;
 }
 
-.hero h1,
-.hero .tagline {
+.hero img {
+	width: 100%;
+	max-width: 40rem;
+	height: auto;
+	border-radius: 0.75rem;
+	box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+.hero h1 {
 	color: #ffffff !important;
-	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-	text-align: center;
+	font-size: clamp(2.25rem, 5vw, 3.75rem) !important;
+	line-height: 1.05;
 }
 
-.hero .sl-flex {
-	color: #ffffff;
-	justify-content: center;
+.hero .tagline {
+	color: #e9e2dc !important;
+	font-size: clamp(1.05rem, 2vw, 1.3rem);
 }
 
-.hero > * {
-	margin-left: auto;
-	margin-right: auto;
+.hero .sl-flex.actions {
+	flex-wrap: wrap;
+	gap: 0.75rem;
 }
 
-/* Hero action buttons */
 .hero a.primary {
-	background-color: #ffffff !important;
-	color: #1a4a5a !important;
+	background-color: var(--mist-coral) !important;
+	color: #1a0d0c !important;
 	border: none !important;
+	font-weight: 700;
 	white-space: nowrap;
+	min-height: 44px;
 }
 
 .hero a.primary:hover {
-	background-color: #e0e0e0 !important;
+	background-color: #ff6b66 !important;
 }
 
 .hero a.minimal {
 	color: #ffffff !important;
-	border-color: rgba(255, 255, 255, 0.5) !important;
+	border: 1px solid rgba(255, 255, 255, 0.45) !important;
 	white-space: nowrap;
-	padding: 0.5rem 1rem !important;
+	padding: 0.5rem 1.1rem !important;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
 }
 
 .hero a.minimal:hover {
-	background-color: rgba(255, 255, 255, 0.1) !important;
+	background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Hero buttons container - stack on mobile */
-.hero .sl-flex.actions {
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	justify-content: center;
-}
-
-@media (max-width: 480px) {
-	.hero a.primary,
-	.hero a.minimal {
-		font-size: 0.875rem;
-		padding: 0.5rem 0.75rem !important;
-	}
+.hero-credit {
+	font-size: 0.8rem;
+	color: var(--sl-color-gray-3);
+	margin-top: 0.5rem !important;
 }
 
 /* Banner styles for homepage */
 .hero-banner {
-	background: linear-gradient(135deg, #2d6a7a, #1a4a5a);
+	background: var(--mist-stone);
 	color: #ffffff;
 	padding: 1rem 1.5rem;
 	border-radius: 8px;
@@ -188,7 +209,7 @@ html, body {
 }
 
 .hero-banner a {
-	color: #7ec8db;
+	color: #ffb4ad;
 	font-weight: 600;
 }
 
@@ -257,7 +278,7 @@ html, body {
 	align-items: center;
 	padding: 0.35rem 0.75rem;
 	border-radius: 9999px;
-	font-size: 0.8125rem;
+	font-size: 0.9375rem;
 	font-weight: 500;
 	line-height: 1;
 }
@@ -477,4 +498,146 @@ site-search button[data-open-modal] {
 	#unofficial-banner p {
 		font-size: 0.9375rem;
 	}
+}
+
+/* ---------- Interactive tools (planner, timers, scorekeeper) ---------- */
+.mist-tool {
+	border: 1px solid var(--sl-color-gray-5);
+	border-top: 4px solid var(--mist-coral);
+	border-radius: 0.75rem;
+	background: var(--sl-color-black);
+	padding: 1.25rem;
+	margin: 1.5rem 0;
+}
+.mist-tool h3 {
+	margin: 0 0 0.25rem !important;
+	font-size: 1.35rem;
+}
+.mist-tool .tool-sub {
+	color: var(--sl-color-gray-3);
+	margin: 0 0 1rem !important;
+	font-size: 0.95rem;
+}
+.mist-tool button,
+.mist-tool select {
+	font: inherit;
+	min-height: 44px;
+	border-radius: 0.5rem;
+	border: 1px solid var(--sl-color-gray-4);
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+	padding: 0.5rem 0.9rem;
+	cursor: pointer;
+	transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+}
+.mist-tool button:hover { border-color: var(--sl-color-accent); }
+.mist-tool button:active { transform: scale(0.97); }
+.mist-tool button:focus-visible,
+.mist-tool select:focus-visible,
+.mist-tool input:focus-visible {
+	outline: 3px solid var(--sl-color-accent);
+	outline-offset: 2px;
+}
+.mist-tool button.primary {
+	background: var(--sl-color-accent);
+	border-color: var(--sl-color-accent);
+	color: var(--sl-color-black);
+	font-weight: 700;
+}
+.mist-tool button[disabled] { opacity: 0.45; cursor: not-allowed; }
+.mist-tool .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.mist-tool .clock {
+	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+	font-variant-numeric: tabular-nums;
+	font-size: clamp(3rem, 12vw, 5rem);
+	font-weight: 700;
+	line-height: 1;
+	margin: 0.5rem 0;
+}
+.mist-tool .clock.warn { color: #d97706; }
+.mist-tool .clock.over { color: var(--sl-color-accent); }
+.mist-tool .status { min-height: 1.5em; color: var(--sl-color-gray-2); font-size: 0.95rem; }
+.mist-tool .bar {
+	height: 8px;
+	border-radius: 999px;
+	background: var(--sl-color-gray-5);
+	overflow: hidden;
+	margin: 0.25rem 0 0.75rem;
+}
+.mist-tool .bar > span {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: var(--mist-coral);
+	transition: width 250ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+	.mist-tool *, .mist-tool *::before { transition: none !important; }
+}
+@media (max-width: 600px) {
+	#unofficial-banner .ub-long { display: none; }
+}
+
+.sl-markdown-content img[src*='oath-of-time'] {
+	border-radius: 0.75rem;
+	width: 100%;
+	height: auto;
+}
+
+.content-panel:has(> .sl-container > .hero) { padding-top: 0 !important; }
+#unofficial-banner button { white-space: nowrap; flex: none; }
+
+/* Sticky banner must never cover content or fixed controls */
+body.has-banner {
+	padding-bottom: var(--mist-banner-h, 3rem);
+}
+body.has-banner .scroll-to-top-button {
+	bottom: calc(var(--mist-banner-h, 3rem) + 1rem) !important;
+}
+body.has-banner .sidebar-pane,
+body.has-banner starlight-toc nav,
+body.has-banner .right-sidebar {
+	padding-bottom: var(--mist-banner-h, 3rem);
+}
+
+/* Touch-friendly navigation on phones and tablets */
+@media (max-width: 50rem) {
+	.sidebar-content a,
+	.sidebar-content summary {
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+	}
+	.site-title { min-height: 44px; }
+	#unofficial-banner a { display: inline-block; padding: 0.6rem 0; }
+}
+
+/* Minimum readable size for small print */
+.hero-credit,
+.planner-src,
+.mist-tool .status { font-size: 0.9375rem !important; }
+
+@media (max-width: 50rem) {
+	/* Mobile "On this page" list and menu button: full-size touch rows */
+	#starlight__mobile-toc a {
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+	}
+	.sl-menu-button {
+		width: 44px !important;
+		height: 44px !important;
+	}
+}
+
+/* Readable small UI text on phones */
+#unofficial-banner button { font-size: 0.9375rem; }
+@media (max-width: 50rem) {
+	mobile-starlight-toc summary,
+	mobile-starlight-toc .toggle,
+	#starlight__mobile-toc a,
+	#starlight__mobile-toc a span { font-size: 0.9375rem; }
+}
+@media (max-width: 50rem) {
+	.sl-link-button, .sl-link-button p { font-size: 0.9375rem !important; }
 }

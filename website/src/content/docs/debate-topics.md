@@ -9,23 +9,23 @@ You may have arrived from an older shared link. The topics that used to be on th
 
 ## 2027 Regional Debate Resolutions
 
-MIST's rulebook page lists three **regional** resolutions for the 2027 season. Debate is now [Public Forum](/rulebook/brackets/debate/), so topics are written as "Resolved" statements.
+MIST's rulebook page lists three resolutions for the 2027 season. Debate is now [Public Forum](/rulebook/brackets/debate/), so topics are written as "Resolved" statements.
 
 1. **Resolved: The United States federal government should enact a moratorium on hyperscale data center construction.**
 2. **Resolved: European members of the North Atlantic Treaty Organization should ratify the Treaty on the Prohibition of Nuclear Weapons.**
 3. **Resolved: The People's Republic of China should substantially reduce its international extraction of natural resources.**
 
-Topics can be repeated across rounds (for example, Preliminary 1 and 2 may use the same topic). Each tournament uses one resolution from the shortlist for all of its rounds.
+Topics may be repeated across rounds (for example, Preliminary 1 and 2 may use the same topic).
 
-:::note[Nationals topics]
-As of December 16, 2026, MIST's page labels these as **regional** topics and does not publish a separate National list. Check with your Regional HQ and [getmistified.com/rulebook](https://www.getmistified.com/rulebook) for updates.
+:::note[Regionals and Nationals]
+The 2027 rulebook covers both regional tournaments and Nationals. MIST says the format in the rulebook is how each competition runs at Nationals, and anything not explicitly changed stays the same from regionals to Nationals. Watch the [MIST rulebook page](https://www.getmistified.com/rulebook) for any updates.
 :::
 
 Source: [MIST Rulebook page](https://www.getmistified.com/rulebook) (official). This is an unofficial summary.
 
 ## How to Prepare
 
-1. **Prepare both sides.** A coin toss decides who picks the side or the speaking order.
+1. **Prepare both sides.** Every round starts with a coin toss. The winner picks either the side or the speaking order, and the other team picks the remaining choice.
 2. **Build an evidence file** for each resolution, with sources you can show an opponent or judge on request.
 3. **Practice crossfire** and 2-minute summary and final focus speeches.
 4. **Know the rules on technology.** Devices are allowed but monitored, and AI is not allowed.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16: Interactivity, retheme, and stack upgrade
+- Practice Tools page (`/tools/`): competition planner (one pick per category, sports rule, early-submission list, share link), Public Forum round timer, practice speech timer with grace windows, and a 2027 Quiz Bowl scorer. Timers are embedded on Debate, Extemp Speaking, Original Oratory, and Spoken Word; the scorer on Quiz Bowl.
+- Retheme to the official 2027 art ("The Oath of Time"): coral, stone, and paper palette, Source Serif 4 headings, full-frame theme artwork in the hero, new OG image, artwork credit.
+- Flowcharts updated for 2027 Debate, Math Olympics, and Improv; new charts for Quiz Bowl and STEM Symposium.
+- Nationals wording: the 2027 rulebook covers regionals and Nationals; anything not changed stays the same.
+- Upgraded Astro 5 → 7 and Starlight 0.37 → 0.43, plus plugins. Astro 7 keeps the `unified` Markdown processor so the mermaid plugin runs. Sidebar autogenerate groups use the new `items` form. Removed `starlight-sidebar-swipe` (its 0.4 CSS left the closed mobile menu drawn behind the page). Node 24 pinned via `.nvmrc`.
+- Sticky banner now reserves its exact height, so it never covers page content, the footer, the scroll-to-top button, or the mobile menu. Mobile banner is a single compact row.
+- Mobile touch targets of at least 44px (menu button, sidebar and on-page links), small text raised to 15px.
+
 ## 2026-12-16: MIST 2027 update (review branch `mist-2027-rulebook`)
 - Season, theme ("The Oath of Time"), and metadata moved to 2027. See `website/src/consts.ts`.
 - Rewritten from the official 2027 rulebook (released Nov 25, 2026): Knowledge and Qur'an, all arts (shared 2027 ballot), writing and oratory, Public Forum debate, Math Olympics, Quiz Bowl, Improv, group projects (STEM Symposium replaces Science Fair, Humanitarian Service closed), Basketball.

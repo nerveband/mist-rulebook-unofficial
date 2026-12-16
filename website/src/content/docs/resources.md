@@ -81,7 +81,7 @@ Found an error or have a suggestion for this unofficial rulebook site?
     <textarea id="message" name="message" rows="4" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;"></textarea>
   </div>
   
-  <button type="submit" style="background: #2d6a7a; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer;">Submit Feedback</button>
+  <button type="submit" style="background: var(--sl-color-accent); color: var(--sl-color-black); min-height: 44px; padding: 0.75rem 1.5rem; border: none; border-radius: 4px; cursor: pointer;">Submit Feedback</button>
 </form>
 
 ---

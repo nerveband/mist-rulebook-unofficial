@@ -42,28 +42,17 @@ In-Person
 
 ```mermaid
 flowchart TD
-    subgraph PRETEST["📝 Pretest"]
-        A["All Competitors"] --> B["30 Questions / 1 Hour"]
-        B --> C["Top 10 Advance"]
-    end
-    
-    subgraph CIPHER1["⚡ Ciphering Round I"]
-        D["10 Questions"] --> E["2 min each"]
-        E --> F["Top 5 Advance"]
-    end
-    
-    subgraph CIPHER2["🏆 Ciphering Round II"]
-        G["10 Questions"] --> H["2 min each"]
-    end
-    
-    subgraph BONUS["🥇 Bonus Round"]
-        I["Tiebreaker (if needed)"]
-    end
-    
-    C --> D
-    F --> G
-    H --> I
+    A["Pretest<br/>30 questions in 1 hour"] --> B["Up to 10 advance"]
+    B --> C["Ciphering Round I<br/>10 questions, 2 minutes each"]
+    C --> D["Up to 5 advance"]
+    D --> E["Ciphering Round II<br/>10 questions, 2 minutes each"]
+    E --> F{"Tie after Round II?"}
+    F -- "Yes" --> G["Ciphering Bonus Round"]
+    F -- "No" --> H["Final ranking"]
+    G --> H
 ```
+
+**Ciphering points:** every correct answer in time earns 1 point. The first four correct finishers earn extra: +4 (total 5), +3, +2, and +1.
 
 ### Competition Layout
 
@@ -97,7 +86,7 @@ flowchart TD
 3. Students receive a set of problems in different rounds. Highest points advance.
    - Competitors should not expect the Region to provide calculators, and calculators cannot be shared.
 
-4. No ballot is provided — scoring is based solely on test performance.
+4. No ballot is provided. Scoring is based solely on test performance.
 
 5. **Electronic device usage** is not permitted during the competition.
 

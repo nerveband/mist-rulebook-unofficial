@@ -21,6 +21,10 @@ Students explore Bosnia's Islamic heritage, the historical forces that shaped it
 The full study packet (15 pages) is the [official Topic 1 PDF](https://www.getmistified.com/s/2027-MIST-Quiz-Bowl-Topic-1-Between-Empires_-The-History-and-Heritage-of-Bosnia-Google-Docs.pdf), linked from the [MIST rulebook page](https://www.getmistified.com/rulebook). It has the source list and a transcript of the Yasir Qadhi lecture. The articles themselves are not in the packet, so read them at the links above. This page lists the sources and summarizes the scope. The packet is the authority.
 :::
 
+:::caution[Videos: study the transcript]
+MIST says that for video sources, only the approved time stamps are used for study and testing, and content outside them will not be asked. The packet gives a transcript for each video instead of time stamps, so study from the transcript.
+:::
+
 ## What counts
 
 All information in the materials is fair game, including graph and figure content (labels, numbers, statistics), dates, numbers and statistics, names and backgrounds of people mentioned, and definitions of key terms. References inside the sources do not have to be read.

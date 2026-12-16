@@ -10,6 +10,7 @@ sidebar:
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
+import PracticeTimer from '../../../../components/PracticeTimer.astro';
 import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
 
 <div class="competition-badges">
@@ -41,7 +42,7 @@ In-Person
 ## Registration Guidelines
 
 1. A limit of **two (2) students** from each team may register for this competition.
-2. Each student competes **individually** — collaboration is not permitted.
+2. Each student competes **individually**. Collaboration is not permitted.
 
 ## Procedure
 
@@ -54,7 +55,7 @@ In-Person
 
 3. All competitors report to the competition room at the same time (designated in competition schedule).
 
-4. **No AI permitted** — usage is grounds for point loss and/or disqualification.
+4. **No AI permitted**. Usage is grounds for point loss and/or disqualification.
 
 5. Spoken Word pieces will be judged on: **writing, performance, originality, sincerity, and inspiration**.
 
@@ -70,6 +71,10 @@ In-Person
 10. The performance **must be memorized**, with significant point deductions for referring to notes.
 
 </Steps>
+
+## Practice Timer
+
+<PracticeTimer preset="sw" lock />
 
 ## Interactive Scoring Ballot
 

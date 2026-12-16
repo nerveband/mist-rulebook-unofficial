@@ -10,6 +10,7 @@ sidebar:
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
+import DebateTimer from '../../../../components/DebateTimer.astro';
 
 <div class="competition-badges">
   <span class="badge badge-bracket">Bracket</span>
@@ -67,11 +68,17 @@ In-Person
 </Steps>
 
 ```mermaid
-flowchart LR
-    A["Preliminary rounds (2 or more)"] --> B["Best records, up to 8 teams"]
-    B --> C["Elimination bracket"]
-    C --> D["Final"]
-    C --> E["3rd place match"]
+flowchart TD
+    R["Teams registered"] --> Q{"At least 4 teams?"}
+    Q -- "No" --> RR["Round-robin may be used instead"]
+    Q -- "Yes" --> P["2 or more preliminary rounds<br/>every team debates the same number"]
+    P --> S["Seed by wins and losses<br/>ties: strength of schedule, then speaking, then judges"]
+    S --> E["Best records advance<br/>(no more than 8 teams)"]
+    E --> F["Elimination bracket"]
+    F --> FI["Final"]
+    F --> TH["3rd place match"]
+    FI --> N["Top 4 teams may qualify for Nationals"]
+    TH --> N
 ```
 
 ## Rules of the Round
@@ -128,6 +135,10 @@ Each team also has **3 minutes of prep time** in total.
 - **Final Focus (2 min):** explain why you won, covering the major clashes, the arguments that held up, and whether evidence was refuted. Weigh the issues for the judge. **No new arguments**: the judge disregards them.
 - **Crossfire and Grand Crossfire (3 min):** teams question each other directly. Team A asks the first question in each crossfire. After that there is no set order or limit. Stay respectful, and use the time to clarify or to weaken the opponent's argument.
 
+## Practice Round Timer
+
+<DebateTimer />
+
 ## Ballot Basics
 
 The official ballot records the winning side, the winning school ID, speaker ranks from 1 (best) to 4 (worst) with no ties, speech times, and a reason for the decision.
@@ -137,7 +148,7 @@ The official ballot records the winning side, the winning school ID, speaker ran
 - Decide which team made the most compelling arguments and defended them best, not only who delivered better.
 - Decide the round as it was debated, never from personal beliefs about the debaters or the topic.
 - Debaters should be clear to a non-specialist judge, show solid logic, use evidence, and keep professional decorum. Clash of ideas is essential.
-- The ballot's judging notes say new arguments are not allowed in the Final Focus, but **new evidence to support earlier arguments is allowed**. Rule 11 above says no new evidence in closing speeches. The two statements are worded differently in the official rulebook, so ask your Regional HQ how it will be applied.
+- The ballot's judging notes say new arguments are not allowed in the Final Focus, but **new evidence to support earlier arguments is allowed**. Rule 4 under Rules of the Round (rule 11 in the official rulebook) says no new arguments or evidence in either closing speech. The two statements are worded differently in the official rulebook, so ask your Regional HQ how it will be applied.
 </Aside>
 
 ## Preparation Tips

@@ -1,0 +1,99 @@
+---
+// Practice timer with presets taken from the 2027 MIST rulebook.
+// sec = time limit, grace = grace period after the limit, min = minimum time for a window (e.g. 5 to 7 minutes).
+const PRESETS = [
+	{ id: 'es-prep', label: 'Extemp Speaking: prep', sec: 1800 },
+	{ id: 'es', label: 'Extemp Speaking: speech', sec: 420, grace: 30 },
+	{ id: 'oo', label: 'Original Oratory', sec: 420, grace: 30 },
+	{ id: 'sw', label: 'Spoken Word', sec: 360 },
+	{ id: 'ee', label: 'Extemp Essay', sec: 3600 },
+	{ id: 'kt', label: 'Knowledge Test', sec: 5400 },
+	{ id: 'mo-pre', label: 'Math Olympics: pretest', sec: 3600 },
+	{ id: 'mo-ciph', label: 'Math Olympics: ciphering question', sec: 120 },
+	{ id: 'nr', label: 'Nasheed/Rap', sec: 300 },
+	{ id: 'bv', label: 'Business Venture (5 to 7 min, incl. 2 min Q&A)', sec: 420, min: 300 },
+	{ id: 'stem', label: 'STEM Symposium talk (5 to 7 min)', sec: 420, min: 300 },
+	{ id: 'int', label: 'Arts or Social Media interview', sec: 300 },
+];
+interface Props { preset?: string; lock?: boolean; }
+const { preset = 'es', lock = false } = Astro.props;
+const only = lock ? PRESETS.filter((p) => p.id === preset) : PRESETS;
+---
+
+<section class="mist-tool p-timer" data-presets={JSON.stringify(PRESETS)} data-preset={preset}>
+	<h3>{lock ? `Practice timer: ${only[0]?.label}` : 'Practice timer'}</h3>
+	<p class="tool-sub">Times come from the 2027 rulebook. On the day, the judge or timekeeper's signals are what count.</p>
+	{!lock && (
+		<label class="p-pick">
+			<span>Competition</span>
+			<select>
+				{PRESETS.map((p) => <option value={p.id} selected={p.id === preset}>{p.label}</option>)}
+			</select>
+		</label>
+	)}
+	<div class="clock">0:00</div>
+	<div class="bar"><span></span></div>
+	<p class="p-phase status" role="status"></p>
+	<div class="row">
+		<button type="button" class="primary" data-act="toggle">Start</button>
+		<button type="button" data-act="reset">Reset</button>
+		<label class="p-up"><input type="checkbox" /> Count up</label>
+	</div>
+</section>
+
+<script>
+	type P = { id: string; label: string; sec: number; grace?: number; min?: number };
+	const fmt = (s: number) => {
+		const a = Math.floor(Math.abs(s));
+		const h = Math.floor(a / 3600), m = Math.floor((a % 3600) / 60), x = a % 60;
+		return (s < 0 ? '+' : '') + (h ? `${h}:${String(m).padStart(2, '0')}` : `${m}`) + `:${String(x).padStart(2, '0')}`;
+	};
+	document.querySelectorAll<HTMLElement>('.p-timer').forEach((root) => {
+		const presets: P[] = JSON.parse(root.dataset.presets!);
+		const sel = root.querySelector('select');
+		const up = root.querySelector<HTMLInputElement>('.p-up input')!;
+		const clock = root.querySelector<HTMLElement>('.clock')!;
+		const bar = root.querySelector<HTMLElement>('.bar > span')!;
+		const phase = root.querySelector<HTMLElement>('.p-phase')!;
+		const btn = root.querySelector<HTMLButtonElement>('[data-act="toggle"]')!;
+		let p = presets.find((x) => x.id === (sel?.value ?? root.dataset.preset))!;
+		let elapsed = 0, running = false, last = 0, raf = 0;
+
+		const paint = () => {
+			const left = p.sec - elapsed;
+			clock.textContent = up.checked ? fmt(elapsed) : fmt(left);
+			bar.style.width = `${Math.min(100, (elapsed / p.sec) * 100)}%`;
+			let msg = '', cls = '';
+			if (left < 0) {
+				if (p.grace && -left <= p.grace) { msg = `Grace period: ${Math.ceil(p.grace + left)} seconds left.`; cls = 'warn'; }
+				else { msg = p.grace ? 'Over time, past the grace period.' : 'Over the time limit.'; cls = 'over'; }
+			} else if (p.min && elapsed < p.min) {
+				msg = elapsed > 0 ? `Keep going: the minimum is ${fmt(p.min)}.` : `Window: ${fmt(p.min)} to ${fmt(p.sec)}.`;
+			} else if (p.min) {
+				msg = 'Inside the time window.';
+			} else if (left <= 30 && elapsed > 0) { msg = '30 seconds or less left.'; cls = 'warn'; }
+			else if (elapsed === 0) msg = `Limit: ${fmt(p.sec)}${p.grace ? ` plus a ${p.grace}-second grace period` : ''}.`;
+			phase.textContent = msg;
+			clock.classList.toggle('warn', cls === 'warn');
+			clock.classList.toggle('over', cls === 'over');
+			btn.textContent = running ? 'Pause' : elapsed ? 'Resume' : 'Start';
+		};
+		const tick = (now: number) => { elapsed += (now - last) / 1000; last = now; paint(); if (running) raf = requestAnimationFrame(tick); };
+		const stop = () => { running = false; cancelAnimationFrame(raf); paint(); };
+		btn.addEventListener('click', () => {
+			if (running) return stop();
+			running = true; last = performance.now(); raf = requestAnimationFrame(tick); paint();
+		});
+		root.querySelector('[data-act="reset"]')!.addEventListener('click', () => { stop(); elapsed = 0; paint(); });
+		up.addEventListener('change', paint);
+		sel?.addEventListener('change', () => { stop(); elapsed = 0; p = presets.find((x) => x.id === sel.value)!; paint(); });
+		paint();
+	});
+</script>
+
+<style>
+	.p-pick { display: flex; flex-direction: column; gap: 0.3rem; max-width: 26rem; font-weight: 600; }
+	.p-pick select { width: 100%; }
+	.p-up { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 44px; padding: 0 0.25rem; }
+	.p-up input { width: 1.1rem; height: 1.1rem; accent-color: var(--sl-color-accent); }
+</style>

@@ -1,0 +1,188 @@
+---
+// Public Forum round timer. Speech order and times from the 2027 MIST rulebook (Debate, PDF p. 77).
+const SPEECHES = [
+	{ who: 'Team A, Speaker 1', what: 'Constructive', sec: 240 },
+	{ who: 'Team B, Speaker 1', what: 'Constructive', sec: 240 },
+	{ who: 'Both first speakers', what: 'Crossfire', sec: 180 },
+	{ who: 'Team A, Speaker 2', what: 'Rebuttal', sec: 240 },
+	{ who: 'Team B, Speaker 2', what: 'Rebuttal', sec: 240 },
+	{ who: 'Both second speakers', what: 'Crossfire', sec: 180 },
+	{ who: 'Team A, Speaker 1', what: 'Summary', sec: 120 },
+	{ who: 'Team B, Speaker 1', what: 'Summary', sec: 120 },
+	{ who: 'All four speakers', what: 'Grand Crossfire', sec: 180 },
+	{ who: 'Team A, Speaker 2', what: 'Final Focus', sec: 120 },
+	{ who: 'Team B, Speaker 2', what: 'Final Focus', sec: 120 },
+];
+const PREP = 180;
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+---
+
+<section class="mist-tool pf-timer" aria-labelledby="pf-title" data-speeches={JSON.stringify(SPEECHES)} data-prep={PREP}>
+	<h3 id="pf-title">Public Forum round timer</h3>
+	<p class="tool-sub">For practice rounds. Team A speaks first, as decided by the coin toss. Press Space to start or pause.</p>
+
+	<div class="pf-main">
+		<div class="pf-now">
+			<div class="pf-label"><span class="pf-what"></span><span class="pf-who"></span></div>
+			<div class="clock" aria-live="off">0:00</div>
+			<div class="bar"><span></span></div>
+			<div class="row">
+				<button type="button" class="primary" data-act="toggle">Start</button>
+				<button type="button" data-act="prev" aria-label="Previous speech">Back</button>
+				<button type="button" data-act="next">Next speech</button>
+				<button type="button" data-act="reset">Reset round</button>
+			</div>
+			<p class="status" role="status"></p>
+		</div>
+
+		<div class="pf-prep">
+			<p class="prep-title">Prep time (3:00 each, only between speeches)</p>
+			<div class="prep-row">
+				<button type="button" class="prep" data-team="A"><span>Team A prep</span><b>{fmt(PREP)}</b></button>
+				<button type="button" class="prep" data-team="B"><span>Team B prep</span><b>{fmt(PREP)}</b></button>
+			</div>
+		</div>
+	</div>
+
+	<ol class="pf-list">
+		{SPEECHES.map((s, i) => (
+			<li>
+				<button type="button" data-goto={i}>
+					<span class="n">{i + 1}</span>
+					<span class="t">{s.what}<small>{s.who}</small></span>
+					<span class="d">{fmt(s.sec)}</span>
+				</button>
+			</li>
+		))}
+	</ol>
+</section>
+
+<script>
+	const fmt = (s: number) => {
+		const neg = s < 0; const a = Math.abs(Math.round(s));
+		return `${neg ? '+' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`;
+	};
+
+	document.querySelectorAll<HTMLElement>('.pf-timer').forEach((root) => {
+		const speeches: { who: string; what: string; sec: number }[] = JSON.parse(root.dataset.speeches!);
+		const PREP = Number(root.dataset.prep);
+		const clock = root.querySelector<HTMLElement>('.clock')!;
+		const bar = root.querySelector<HTMLElement>('.bar > span')!;
+		const what = root.querySelector<HTMLElement>('.pf-what')!;
+		const who = root.querySelector<HTMLElement>('.pf-who')!;
+		const status = root.querySelector<HTMLElement>('.status')!;
+		const toggleBtn = root.querySelector<HTMLButtonElement>('[data-act="toggle"]')!;
+		const prepBtns = [...root.querySelectorAll<HTMLButtonElement>('.prep')];
+		const listBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-goto]')];
+
+		let idx = 0;
+		let left = speeches[0].sec;
+		let prep: Record<string, number> = { A: PREP, B: PREP };
+		let mode: 'speech' | 'A' | 'B' = 'speech';
+		let running = false;
+		let last = 0;
+		let raf = 0;
+		let announced = false;
+
+		const paint = () => {
+			const s = speeches[idx];
+			if (mode === 'speech') {
+				what.textContent = `${idx + 1}. ${s.what}`;
+				who.textContent = s.who;
+				clock.textContent = fmt(left);
+				clock.classList.toggle('over', left < 0);
+				clock.classList.toggle('warn', left >= 0 && left <= 30);
+				bar.style.width = `${Math.min(100, ((s.sec - left) / s.sec) * 100)}%`;
+			} else {
+				what.textContent = `Team ${mode} prep`;
+				who.textContent = `Next: ${s.what} (${s.who})`;
+				clock.textContent = fmt(Math.max(0, prep[mode]));
+				clock.classList.toggle('over', prep[mode] <= 0);
+				clock.classList.toggle('warn', prep[mode] > 0 && prep[mode] <= 30);
+				bar.style.width = `${((PREP - prep[mode]) / PREP) * 100}%`;
+			}
+			prepBtns.forEach((b) => {
+				const t = b.dataset.team!;
+				b.querySelector('b')!.textContent = fmt(Math.max(0, prep[t]));
+				b.setAttribute('aria-pressed', String(mode === t && running));
+				b.disabled = prep[t] <= 0 && mode !== t;
+			});
+			listBtns.forEach((b, i) => {
+				b.classList.toggle('current', i === idx);
+				b.classList.toggle('done', i < idx);
+				if (i === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+			});
+			toggleBtn.textContent = running ? 'Pause' : (mode === 'speech' && left === speeches[idx].sec ? 'Start' : 'Resume');
+		};
+
+		const tick = (now: number) => {
+			const dt = (now - last) / 1000; last = now;
+			if (mode === 'speech') {
+				left -= dt;
+				if (left <= 0 && !announced) { announced = true; status.textContent = 'Time. Finish your sentence.'; }
+			} else {
+				prep[mode] -= dt;
+				if (prep[mode] <= 0) { prep[mode] = 0; stop(); status.textContent = `Team ${mode} has used all of its prep time.`; }
+			}
+			paint();
+			if (running) raf = requestAnimationFrame(tick);
+		};
+		const start = () => { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(tick); paint(); };
+		const stop = () => { running = false; cancelAnimationFrame(raf); paint(); };
+		const go = (i: number) => {
+			stop(); mode = 'speech';
+			idx = Math.max(0, Math.min(speeches.length - 1, i));
+			left = speeches[idx].sec; announced = false; status.textContent = ''; paint();
+		};
+
+		toggleBtn.addEventListener('click', () => (running ? stop() : start()));
+		root.querySelector('[data-act="next"]')!.addEventListener('click', () => {
+			if (idx === speeches.length - 1 && mode === 'speech') { stop(); status.textContent = 'Round complete. Judges, fill in your ballots.'; return; }
+			go(mode === 'speech' ? idx + 1 : idx);
+		});
+		root.querySelector('[data-act="prev"]')!.addEventListener('click', () => go(idx - 1));
+		root.querySelector('[data-act="reset"]')!.addEventListener('click', () => { prep = { A: PREP, B: PREP }; go(0); });
+		listBtns.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.goto))));
+		prepBtns.forEach((b) => b.addEventListener('click', () => {
+			const t = b.dataset.team as 'A' | 'B';
+			if (mode === t && running) { stop(); mode = 'speech'; paint(); return; }
+			stop(); mode = t; status.textContent = `Team ${t} is using prep. Press the button again to stop.`; start();
+		}));
+		document.addEventListener('keydown', (e) => {
+			if (e.key !== ' ' || (e.target as HTMLElement).closest('input, textarea, select, button, [contenteditable]')) return;
+			const r = root.getBoundingClientRect();
+			if (r.top < innerHeight && r.bottom > 0) { e.preventDefault(); running ? stop() : start(); }
+		});
+		paint();
+	});
+</script>
+
+<style>
+	.pf-main { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+	@media (min-width: 50rem) { .pf-main { grid-template-columns: 1.6fr 1fr; align-items: start; } }
+	.pf-label { display: flex; flex-direction: column; }
+	.pf-what { font-family: var(--mist-serif); font-size: 1.4rem; font-weight: 600; color: var(--sl-color-white); }
+	.pf-who { color: var(--sl-color-gray-3); }
+	.prep-title { font-weight: 600; margin: 0 0 0.5rem !important; }
+	.prep-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+	.prep { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; text-align: left; }
+	.prep b { font-family: ui-monospace, Menlo, monospace; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+	.prep[aria-pressed='true'] { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); }
+	.pf-list { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.35rem; }
+	.pf-list li { margin: 0 !important; }
+	.pf-list button {
+		width: 100%;
+		display: grid;
+		grid-template-columns: 2rem 1fr auto;
+		gap: 0.5rem;
+		align-items: center;
+		text-align: left;
+		background: transparent;
+		border-color: var(--sl-color-gray-5);
+	}
+	.pf-list .n { color: var(--sl-color-gray-3); font-variant-numeric: tabular-nums; }
+	.pf-list .t small { display: block; color: var(--sl-color-gray-3); font-size: 0.85rem; }
+	.pf-list .d { font-variant-numeric: tabular-nums; color: var(--sl-color-gray-2); }
+	.pf-list button.done { opacity: 0.55; }
+	.pf-list button.current { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); }
+</style>

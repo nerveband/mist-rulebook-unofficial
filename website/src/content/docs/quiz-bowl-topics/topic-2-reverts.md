@@ -27,6 +27,10 @@ This is the longest 2027 packet because of its **transcript library** for the th
 The full study packet (67 pages) is the [official Topic 2 PDF](https://www.getmistified.com/s/2027-MIST-Quiz-Bowl-Topic-2-Reverts-Around-the-World-Google-Docs.pdf), linked from the [MIST rulebook page](https://www.getmistified.com/rulebook). It has the source list and the three transcripts. The articles themselves are not in the packet, so read them at the links above. This page lists the sources and summarizes the scope. The packet is the authority.
 :::
 
+:::caution[Videos: study the transcript]
+MIST says that for video sources, only the approved time stamps are used for study and testing, and content outside them will not be asked. The packet gives a transcript for each video instead of time stamps, so study from the transcript.
+:::
+
 ## What counts
 
 All information in the materials is fair game, including graph and figure content (labels, numbers, statistics), dates, numbers and statistics, names and backgrounds of people mentioned, and definitions of key terms. References inside the sources do not have to be read.

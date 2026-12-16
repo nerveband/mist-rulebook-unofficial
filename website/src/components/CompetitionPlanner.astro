@@ -1,0 +1,186 @@
+---
+import { CATEGORIES } from '../data/competitions2027';
+---
+
+<section class="mist-tool planner" aria-labelledby="planner-title">
+	<h3 id="planner-title">Plan your 2027 competitions</h3>
+	<p class="tool-sub">Pick up to one competition in each category. The checklist below updates as you go and is saved on this device.</p>
+
+	<div class="planner-grid">
+		{CATEGORIES.map((cat) => (
+			<fieldset class="planner-cat" data-cat={cat.id}>
+				<legend>{cat.name}</legend>
+				<label class="opt none">
+					<input type="radio" name={`cat-${cat.id}`} value="" checked />
+					<span>None</span>
+				</label>
+				{cat.comps.map((c) => (
+					<label class:list={['opt', { closed: c.closed }]}>
+						<input type="radio" name={`cat-${cat.id}`} value={c.id} disabled={!!c.closed} />
+						<span>
+							{c.name}
+							{c.early && <em class="tag">Early submission</em>}
+							{c.closed && <em class="tag tag-closed">Closed</em>}
+						</span>
+					</label>
+				))}
+			</fieldset>
+		))}
+	</div>
+
+	<div class="planner-out" aria-live="polite">
+		<h4>Your plan</h4>
+		<ul class="picks"></ul>
+		<div class="alerts"></div>
+		<div class="early"></div>
+		<div class="row">
+			<button type="button" class="primary" data-act="copy">Copy share link</button>
+			<button type="button" data-act="print">Print</button>
+			<button type="button" data-act="reset">Clear</button>
+			<span class="status" role="status"></span>
+		</div>
+	</div>
+	<p class="planner-src">Rules from the 2027 rulebook: one competition per category, sports need a non-sport competition too, and early submissions are due two weeks before your tournament. Your Regional HQ sets the exact dates.</p>
+</section>
+
+<script>
+	import { CATEGORIES } from '../data/competitions2027';
+	const KEY = 'mist-2027-planner';
+
+	document.querySelectorAll<HTMLElement>('.planner').forEach((root) => {
+		const picks = root.querySelector('.picks')!;
+		const alerts = root.querySelector('.alerts')!;
+		const early = root.querySelector('.early')!;
+		const status = root.querySelector('.status')!;
+
+		const read = () => {
+			const out: Record<string, string> = {};
+			CATEGORIES.forEach((cat) => {
+				const v = root.querySelector<HTMLInputElement>(`input[name="cat-${cat.id}"]:checked`)?.value;
+				if (v) out[cat.id] = v;
+			});
+			return out;
+		};
+		const write = (state: Record<string, string>) => {
+			CATEGORIES.forEach((cat) => {
+				const v = state[cat.id] ?? '';
+				const el = root.querySelector<HTMLInputElement>(`input[name="cat-${cat.id}"][value="${v}"]`);
+				if (el && !el.disabled) el.checked = true;
+			});
+		};
+		const encode = (s: Record<string, string>) => Object.values(s).join('.');
+		const decode = (str: string) => {
+			const ids = new Set(str.split('.'));
+			const s: Record<string, string> = {};
+			CATEGORIES.forEach((cat) => cat.comps.forEach((c) => { if (ids.has(c.id) && !c.closed) s[cat.id] = c.id; }));
+			return s;
+		};
+
+		const render = () => {
+			const s = read();
+			localStorage.setItem(KEY, JSON.stringify(s));
+			const chosen = CATEGORIES.flatMap((cat) => {
+				const c = cat.comps.find((x) => x.id === s[cat.id]);
+				return c ? [{ cat, c }] : [];
+			});
+			picks.innerHTML = chosen.length
+				? chosen.map(({ cat, c }) => `<li><span class="pc">${cat.name}</span> <a href="${c.href}">${c.name}</a></li>`).join('')
+				: '<li class="empty">Nothing picked yet.</li>';
+
+			const msgs: string[] = [];
+			const hasSport = chosen.some(({ cat }) => cat.sport);
+			const hasOther = chosen.some(({ cat }) => !cat.sport);
+			if (hasSport && !hasOther) {
+				msgs.push('Sports players must also register for a non-sport competition. Missing it means disqualification from sports and a 5-point deduction per team member.');
+			}
+			alerts.innerHTML = msgs.map((m) => `<p class="alert">${m}</p>`).join('');
+
+			const due = chosen.filter(({ c }) => c.early);
+			early.innerHTML = due.length
+				? `<p><strong>Early submissions (two weeks before the tournament, through MyMIST):</strong></p><ul>${due.map(({ c }) => `<li>${c.early}</li>`).join('')}</ul><p class="small">See <a href="/rulebook/early-submissions/">Early Submissions</a> for file format and late penalties.</p>`
+				: '';
+		};
+
+		root.addEventListener('change', render);
+		root.querySelector('[data-act="reset"]')!.addEventListener('click', () => { write({}); render(); status.textContent = 'Cleared.'; });
+		root.querySelector('[data-act="print"]')!.addEventListener('click', () => window.print());
+		root.querySelector('[data-act="copy"]')!.addEventListener('click', async () => {
+			const url = `${location.origin}${location.pathname}#plan=${encode(read())}`;
+			try { await navigator.clipboard.writeText(url); status.textContent = 'Link copied.'; }
+			catch { status.textContent = url; }
+		});
+
+		const fromHash = location.hash.match(/plan=([\w.]*)/);
+		if (fromHash) write(decode(fromHash[1]));
+		else { try { write(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {} }
+		render();
+	});
+</script>
+
+<style>
+	.planner-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 0.75rem;
+	}
+	.planner-cat {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.6rem;
+		padding: 0.5rem 0.75rem 0.75rem;
+		margin: 0;
+	}
+	legend {
+		font-weight: 700;
+		padding: 0 0.35rem;
+		color: var(--sl-color-white);
+	}
+	.opt {
+		display: flex;
+		gap: 0.6rem;
+		align-items: flex-start;
+		padding: 0.55rem 0.4rem;
+		border-radius: 0.4rem;
+		cursor: pointer;
+		line-height: 1.35;
+		min-height: 44px;
+	}
+	.opt:hover { background: var(--sl-color-gray-6); }
+	.opt input { margin-top: 0.2rem; accent-color: var(--sl-color-accent); width: 1.1rem; height: 1.1rem; flex: none; }
+	.opt:has(input:checked) { background: var(--sl-color-accent-low); }
+	.opt.none span { color: var(--sl-color-gray-3); }
+	.opt.closed { cursor: not-allowed; color: var(--sl-color-gray-3); }
+	.tag {
+		display: inline-block;
+		font-style: normal;
+		font-size: 0.75rem;
+		font-weight: 600;
+		margin-left: 0.35rem;
+		padding: 0 0.4rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-accent);
+		color: var(--sl-color-accent);
+	}
+	.tag-closed { border-color: var(--sl-color-gray-4); color: var(--sl-color-gray-3); }
+	.planner-out {
+		margin-top: 1rem;
+		padding: 1rem;
+		border-radius: 0.6rem;
+		background: var(--sl-color-gray-6);
+	}
+	.planner-out h4 { margin: 0 0 0.5rem; }
+	.picks { margin: 0 0 0.75rem; padding-left: 1.1rem; }
+	.picks :global(.pc) { color: var(--sl-color-gray-3); font-size: 0.85rem; margin-right: 0.25rem; }
+	.picks :global(.pc)::after { content: ':'; }
+	.picks :global(.empty) { color: var(--sl-color-gray-3); list-style: none; margin-left: -1.1rem; }
+	.alerts :global(.alert) {
+		border-left: 4px solid var(--sl-color-accent);
+		padding: 0.5rem 0.75rem;
+		background: var(--sl-color-accent-low);
+		border-radius: 0.25rem;
+	}
+	.early :global(.small), .planner-src { font-size: 0.9rem; color: var(--sl-color-gray-3); }
+	.planner-src { margin-top: 0.75rem !important; }
+	@media print {
+		.planner-grid, .planner .row, .planner-src, .tool-sub { display: none !important; }
+	}
+</style>

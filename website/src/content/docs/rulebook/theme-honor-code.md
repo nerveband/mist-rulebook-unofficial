@@ -11,6 +11,10 @@ Summarized from the leadership message in the [official 2027 rulebook](https://w
 
 ## 2027 Theme: The Oath of Time
 
+![Official MIST 2027 theme artwork: the words The Oath of Time above a dark stone on a coral background, with the MIST 25 years laurel.](../../../assets/oath-of-time.webp)
+
+<p class="hero-credit">Theme artwork © MIST, from the <a href="https://www.getmistified.com/theme">official theme page</a>.</p>
+
 MIST 2027 is the tournament's **25th anniversary**. The theme is built on Allah's oath by time in **Surah Al-'Asr**, which describes a life without faith, righteous action, truth, and patience as a life at a loss.
 
 Key ideas from the official theme page:

@@ -18,7 +18,7 @@ import Default from '@astrojs/starlight/components/Head.astro';
       // Create banner element
       const banner = document.createElement('div');
       banner.id = 'unofficial-banner';
-      banner.innerHTML = '<p><strong>Unofficial Resource</strong> — Not affiliated with MIST National. For official rules, visit <a href="https://getmistified.com" target="_blank" rel="noopener">getmistified.com</a></p><button id="dismiss-banner" aria-label="Dismiss banner">Got it</button>';
+      banner.innerHTML = '<p><strong>Unofficial guide.</strong> Official rules: <a href="https://getmistified.com" target="_blank" rel="noopener">getmistified.com</a><span class="ub-long">. Not affiliated with MIST National.</span></p><button id="dismiss-banner" aria-label="Dismiss banner">Got it</button>';
       
       // Insert at top of body
       document.body.insertBefore(banner, document.body.firstChild);
@@ -27,10 +27,17 @@ import Default from '@astrojs/starlight/components/Head.astro';
       document.getElementById('dismiss-banner').addEventListener('click', function() {
         banner.style.display = 'none';
         document.body.classList.remove('has-banner');
+        document.documentElement.style.setProperty('--mist-banner-h', '0px');
         localStorage.setItem(STORAGE_KEY, 'true');
       });
       
-      // Add class to body for padding
+      // Reserve exactly the banner's height at the bottom so it never covers content,
+      // the footer, or other fixed controls (scroll-to-top button).
+      const setHeight = function() {
+        document.documentElement.style.setProperty('--mist-banner-h', banner.offsetHeight + 'px');
+      };
+      setHeight();
+      if ('ResizeObserver' in window) new ResizeObserver(setHeight).observe(banner);
       document.body.classList.add('has-banner');
     }
   });
