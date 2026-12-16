@@ -21,7 +21,7 @@ The official rulebook is a long PDF. I built this site as a passion project so t
 - Full-text search across every rule, ballot, topic, and book.
 - A short, memorable URL (mistrulebook.com) that coaches can put on a slide or in a group chat.
 - Direct links so students, coaches, judges, and parents can share the exact rule they mean and end arguments fast.
-- Practice tools: a word-count checker, Knowledge Test reading plan, speech practice timer, Public Forum practice round, and Quiz Bowl scorer.
+- Practice tools: a word-count checker, Knowledge Test reading plan, speech practice timer, debate practice round, and Quiz Bowl scorer.
 - Clear "what changed this year" summaries, plus last year's pages in an archive so old links keep working.
 
 It's free, with no ads and no login.

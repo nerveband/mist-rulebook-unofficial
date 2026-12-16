@@ -62,7 +62,7 @@ export default defineConfig({
 						{ label: 'Word-Count Checker', link: '/tools/word-count/' },
 						{ label: 'Reading Plan', link: '/tools/reading-plan/' },
 						{ label: 'Practice Timer', link: '/tools/timer/' },
-						{ label: 'Public Forum Practice', link: '/tools/debate/' },
+						{ label: 'Debate Practice', link: '/tools/debate/' },
 						{ label: 'Quiz Bowl Scorer', link: '/tools/quiz-bowl/' },
 					],
 				},
