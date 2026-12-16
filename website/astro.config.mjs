@@ -7,11 +7,23 @@ import starlightSidebarSwipe from 'starlight-sidebar-swipe';
 import starlightVideos from 'starlight-videos';
 
 export default defineConfig({
+	site: 'https://mistrulebook.com',
+	redirects: {
+		'/changes/2026/': '/archive/2026/changes/2026/',
+		'/rulebook/group-projects/science-fair/': '/rulebook/group-projects/stem-symposium/',
+		'/regions/nashville/': '/archive/2026/regions/nashville/',
+		'/regions/nashville/volleyball/': '/archive/2026/regions/nashville/volleyball/',
+		'/regions/nashville/soccer/': '/archive/2026/regions/nashville/soccer/',
+		'/quiz-bowl-topics/topic-1-water/': '/archive/2026/quiz-bowl-topics/topic-1-water/',
+		'/quiz-bowl-topics/topic-2-sudan/': '/archive/2026/quiz-bowl-topics/topic-2-sudan/',
+		'/quiz-bowl-topics/topic-3-housing/': '/archive/2026/quiz-bowl-topics/topic-3-housing/',
+		'/quiz-bowl-topics/topic-4-seerah/': '/archive/2026/quiz-bowl-topics/topic-4-seerah/',
+	},
 	integrations: [
 		beautifulMermaid(),
 		starlight({
 			title: 'MIST Rulebook',
-			description: 'Unofficial MIST 2026 Competition Rulebook',
+			description: 'Unofficial MIST 2027 Competition Rulebook: The Oath of Time',
 			plugins: [
 				starlightScrollToTop(),
 				starlightSidebarSwipe(),
@@ -37,10 +49,11 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Home', link: '/' },
 				{
-					label: "What's New in 2026",
-					link: '/changes/2026/',
+					label: "What's New in 2027",
+					link: '/changes/2027/',
 					badge: { text: 'New', variant: 'tip' },
 				},
+				{ label: 'Eligibility, Dress Code & Nationals', link: '/participate/' },
 				{
 					label: 'Quick Start Guides',
 					items: [
@@ -59,7 +72,7 @@ export default defineConfig({
 						},
 						{ label: 'Debate Topics', link: '/debate-topics/' },
 						{ label: 'Glossary', link: '/glossary/' },
-						{ label: 'PDFs', link: '/resources/' },
+						{ label: 'PDFs & Official Links', link: '/resources/' },
 					],
 				},
 				{
@@ -97,13 +110,17 @@ export default defineConfig({
 					],
 				},
 				{
-					label: 'Regional Rules',
-					badge: { text: 'Pilot', variant: 'note' },
+					label: '2026 Archive',
+					collapsed: true,
+					badge: { text: 'Old', variant: 'caution' },
 					items: [
-						{
-							label: 'Nashville',
-							autogenerate: { directory: 'regions/nashville' },
-						},
+						{ label: 'Archive guide', link: '/archive/2026/' },
+						{ label: 'Rulebook 2026', link: '/archive/2026/rulebook/theme-honor-code/' },
+						{ label: 'Debate Topics 2026', link: '/archive/2026/debate-topics/' },
+						{ label: 'Quiz Bowl Topics 2026', link: '/archive/2026/quiz-bowl-topics/topic-1-water/' },
+						{ label: 'Knowledge Test Books 2026', link: '/archive/2026/knowledge-test-books/' },
+						{ label: "What's New in 2026", link: '/archive/2026/changes/2026/' },
+						{ label: 'Nashville Pilots 2026', link: '/archive/2026/regions/nashville/' },
 					],
 				},
 			],

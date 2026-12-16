@@ -17,12 +17,14 @@ import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
   <span class="badge badge-type">Individual</span>
 </div>
 
-<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=44`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 44)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=56`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 56)
 </LinkButton>
 
-<Aside type="caution" title="2026 Changes">
-Memory retention is now an officially evaluated component within scoring rubrics.
+<Aside type="caution" title="2027 Changes">
+- **Memorization is now spelled out.** No visual aids may be used, and strong penalties may be enforced for lack of memorization.
+- On the ballot, the Delivery line asks whether the speech was memorized. **If it was not, all points for that section should be deducted.**
+- The Conclusion line now asks whether the **central message** was clear. The Analysis and Content line no longer asks whether the speaker "answered the question."
 </Aside>
 
 Competitors present a memorized original oration within a seven (7) minute period. The oration must relate back to the theme but also be applicable to a general audience.
@@ -65,13 +67,12 @@ In-Person
    - Orators caught plagiarizing or extensively paraphrasing will be disqualified.
    - Quoted material in other languages must be translated (not counted toward 150 word limit).
 
-9. **No visual aids** may be used in delivery.
+9. **No visual aids** may be used in delivery. Strong penalties may be enforced for lack of memorization.
 
 10. An orator holding a manuscript or notes will be **ranked last**.
 
 11. **Time limit: 7 minutes maximum** with 30-second grace period.
     - Violation results in being ranked last when visible time signals have been given.
-    - Judges/moderators are required to give time signals per competitor's request.
 
 12. **Electronic device usage** is not permitted during the competition.
 
@@ -117,7 +118,7 @@ In-Person
       max: 10,
       items: [
         "Did the speaker tie the speech together?",
-        "Was the answer to the question clear?",
+        "Was the central message of the speech clear?",
         "Was there a note of finality?"
       ]
     },
@@ -142,7 +143,7 @@ In-Person
         "Was there sufficient variety in rate, pause, and pitch?",
         "Did the speaker exhibit poise and confidence?",
         "Were gestures varied, movement motivated, and eye contact direct?",
-        "Was the speech memorized?"
+        "Was the speech memorized? If not, all points for this section are deducted."
       ]
     },
     {

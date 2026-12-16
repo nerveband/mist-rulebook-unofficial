@@ -1,6 +1,6 @@
 ---
 title: 3D Art
-description: Rules, procedures, and rubric for MIST 3D Art competition
+description: Rules, procedures, and 2027 ballot for MIST 3D Art
 sidebar:
   order: 2
   badge:
@@ -10,150 +10,88 @@ sidebar:
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
-import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
+import ArtsBallot from '../../../../components/ArtsBallot.astro';
 
 <div class="competition-badges">
   <span class="badge badge-format">In-Person</span>
   <span class="badge badge-type">Individual</span>
 </div>
 
-<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=22`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 22)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=26`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 26)
 </LinkButton>
 
-<Aside type="caution" title="2026 Changes">
-Pre-interview scoring now capped at 80 points — only top-ranked entries can exceed this threshold.
+<Aside type="caution" title="2027 Changes">
+- **Ballot rebuilt.** Sections A to D now total 85 points before the interview, and a new 15-point interview section (E) is scored only after it. This replaces the 2026 rule that capped pre-interview scores at 80.
+- Written statements and interview answers now line up with the interview questions in Section E.
+- You must include **at least 2 photos of your process** with the checklist.
+- Same AI and facial-feature updates as 2D Art, since 3D Art follows the 2D rules.
 </Aside>
 
-The 3D Art competition allows you to express your creativity through three-dimensional sculptural works that reflect this year's theme.
+Think you have what it takes to be the next great sculptor? Show your skills in three dimensions.
 
 ## Format
 In-Person
 
 ## Submission Requirements
 
-**On-Site:**
-- Artwork must be prepared and ready when you arrive at the tournament
-- Drop off completed product to the allocated room upon registration
-- Written artist statement (3 hard copies, 500 words maximum)
-- Pictures of Artwork (JPG, TIFF, or PNG format) from varying angles
+**Early submission:** None
+
+**On-site:**
+- Finished artwork, ready when you arrive. Drop it off at the assigned room during registration.
+- Written artist statement: 3 hard copies, 500 words maximum.
+- Photos of the artwork (JPG, TIFF, or PNG) from as many angles as you need.
 
 ## Registration Guidelines
 
-1. No more than **four (4) students** from each school can register.
-2. This competition is **NOT** a team effort. Each competitor must turn in a separate piece.
-3. MIST ID and order of competition will be pre-assigned on a random selection basis.
+1. Up to **four (4) students** per school.
+2. Not a team event. Each competitor submits a separate piece.
+3. MIST ID and order of competition are assigned at random.
 
-## Special 3D Art Rules
+## Rules
 
-The 3D Art competition follows the same rules as 2D Art, with these additional requirements:
+3D Art follows the [2D Art](/rulebook/arts/2d-art/) rules, including the **$100 supply limit**, MIST-ID-only labeling, and the no-AI rule. These rules are specific to 3D:
 
 <Steps>
 
-1. All submissions must be **three-dimensional**.
-
-2. Artwork should be placed on a **board** for easy carrying (any sturdy material).
-
-3. 3D art should be **sturdy** — judges look for well-constructed work that can handle multiple moves.
-
-4. **3D printing is NOT permitted** for any aspect of the submission.
-   - Usage is grounds for elimination.
-
-5. Students **MUST** include pictures of their work at multiple points of the planning and creation process.
-
-6. There is **no size limitation** as long as it can be safely carried to the venue.
+1. The work must be three-dimensional.
+2. Put the piece on a board of any sturdy material so it can be carried easily.
+3. Build it to last. Judges will move it more than once.
+4. **3D printing is not allowed** for any part of the submission. Using it is grounds for elimination.
+5. Include photos of your work at several points in planning and creation, together with your written statement.
+6. There is no size limit, as long as it can be carried safely to the venue.
 
 </Steps>
 
 ## Checklist
 
 - [ ] 3D Art submission
-- [ ] Written statement based on interview questions (Section D of Art Ballot)
-- [ ] Pictures of artwork from multiple angles
-- [ ] Both submission and written statement labeled with MIST ID and competition name
+- [ ] Written statement that answers the Section E interview questions
+- [ ] At least 2 photos of the process or drafting
+- [ ] Submission and statement both labeled with MIST ID and competition name
 
-<Aside type="tip" title="Recommendation">
-Make two copies of your written statement: one to attach to your 3D submission, and one separate statement for on-site registration.
+<Aside type="tip" title="Recommendation from the rulebook">
+Make two copies of your statement. Attach one to the back of your piece and hand in the other at on-site registration.
 </Aside>
 
 ## Interview Questions
 
-Judges will ask the following questions:
+Interviews last 5 minutes. The questions below are the ones printed on the official ballot, paraphrased. Your written statement should answer them.
 
-1. How did you aim to convey this year's theme in your work? In what ways does your artwork represent your individual point of view, imagination, creativity, and individuality?
-2. Explain your purpose in developing this artwork and describe how you achieved that goal. Describe any influences from art history, artists, or art periods or styles that contributed.
-3. What elements or principles of art did you use, and how did you select and organize the visual aspects of this work?
+1. How did you aim to convey this year's theme, and how does the work show your point of view, imagination, and individuality?
+2. What was your purpose, how did you reach it, and which artists, periods, or styles influenced you?
+3. Which elements or principles of art did you use, and how did you choose and organize them?
 
 ---
 
 ## Interactive Scoring Ballot
 
-<InteractiveBallot 
-  criteria={[
-    {
-      name: "Technical",
-      section: "Section A: Technical (5 points)",
-      max: 5,
-      items: [
-        "Presenter is on time for the interview",
-        "Presenter is dressed for an interview",
-        "Written statement does not exceed 500 words",
-        "Submission meets required formatting guidelines"
-      ]
-    },
-    {
-      name: "Purpose",
-      section: "Section B: Production Quality (30 points)",
-      max: 15,
-      items: [
-        "Evidence of student's effort to achieve stated purpose",
-        "Artwork clearly communicates a story or statement",
-        "Work integrates expression, organization, technique, and MIST's theme"
-      ]
-    },
-    {
-      name: "Skills and Technique",
-      section: "Section B: Production Quality (30 points)",
-      max: 15,
-      items: [
-        "Media selection effectively enhances the design",
-        "Superior level of skills in production",
-        "Design required time and patience",
-        "Art process shown through drafts and changes"
-      ]
-    },
-    {
-      name: "Aesthetics and Design",
-      section: "Section C: Presentation Quality (40 points)",
-      max: 20,
-      items: [
-        "Visual balance, composition, and layout enhance overall beauty",
-        "Recognizable center of interest in relation to theme",
-        "Colors enhance or complement subject matter",
-        "Effective use of elements and principles of art",
-        "Drafts reflect process, creativity, and distinctive style"
-      ]
-    },
-    {
-      name: "Creativity",
-      section: "Section C: Presentation Quality (40 points)",
-      max: 20,
-      items: [
-        "Expression is unique and fully developed",
-        "Work breaks new ground in communicating the message"
-      ]
-    },
-    {
-      name: "Application of Theme",
-      section: "Section D: Application of Theme (25 points)",
-      max: 25,
-      items: [
-        "Strong, clearly evident relevance to the theme",
-        "Theme expressed in unique or outstanding way",
-        "Purpose clearly articulated with evidence of reflection/research",
-        "Elements and principles of art clearly articulated"
-      ]
-    }
-  ]}
-  totalMax={100}
-/>
+<Aside type="note" title="How the 2027 arts ballot works">
+All five arts competitions use the same ballot. Sections A to D (85 points) are scored from the submission and statement. Section E (15 points) is scored only after the interview.
+</Aside>
+
+<ArtsBallot />
+
+<Aside type="note" title="Source">
+Paraphrased from the official [MIST 2027 Rulebook](https://www.getmistified.com/s/Rulebook2027NovemberReleaseFinalized.pdf). The official ballot and rulebook are the authority.
+</Aside>

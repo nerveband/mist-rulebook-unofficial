@@ -1,0 +1,105 @@
+---
+// Shared 2027 arts ballot (2D Art, 3D Art, Fashion Design, Digital Art, Photography use the same structure).
+// Paraphrased from the official MIST 2027 Rulebook. Point values are the official ones.
+import InteractiveBallot from './InteractiveBallot.astro';
+
+const criteria = [
+  {
+    name: 'Technical',
+    section: 'Section A: Technical (5 pts)',
+    max: 5,
+    items: [
+      'Written statement is one page or less, 500 words max (2 pts)',
+      'Submission follows the required format and submission rules (3 pts)',
+    ],
+  },
+  {
+    name: 'Purpose',
+    section: 'Section B: Production Quality (30 pts)',
+    max: 15,
+    items: [
+      'Effort to achieve the stated purpose; the work fulfills its intent (4 pts)',
+      'Clearly communicates a story, idea, or statement (4 pts)',
+      "Integrates expression, organization, technique, and MIST's theme through evaluation and revision (4 pts)",
+      'Process shown through drafts, development, and meaningful changes (3 pts)',
+    ],
+  },
+  {
+    name: 'Skill and Technique',
+    section: 'Section B: Production Quality (30 pts)',
+    max: 15,
+    items: [
+      'Media choice enhances the work; effective control of media and tools (4 pts)',
+      'High skill in production and in executing techniques and components (4 pts)',
+      'Individual techniques and components are executed effectively and consistently (4 pts)',
+      'Sustained time, patience, complexity, and difficulty of execution (3 pts)',
+    ],
+  },
+  {
+    name: 'Aesthetics and Design',
+    section: 'Section C: Presentation Quality (30 pts)',
+    max: 20,
+    items: [
+      'Balance, composition, and layout enhance the work (4 pts)',
+      'Clear center of interest and visual hierarchy (3 pts)',
+      'Colors enhance or complement the subject (3 pts)',
+      'Effective use of elements and principles of art (4 pts)',
+      'Visual impact; stands alone as a complete, cohesive work (4 pts)',
+      "Drafts show process, creativity, development, and the student's style (2 pts)",
+    ],
+  },
+  {
+    name: 'Creativity',
+    section: 'Section C: Presentation Quality (30 pts)',
+    max: 10,
+    items: [
+      'Unique, fully developed expression with fresh, inventive concepts (5 pts)',
+      'Original approach to communicating the message (5 pts)',
+    ],
+  },
+  {
+    name: 'Application of Theme',
+    section: 'Section D: Application of Theme (20 pts)',
+    max: 20,
+    items: [
+      'Strong, clearly evident relevance to the MIST theme (6 pts)',
+      'Theme expressed in a unique, thoughtful, or outstanding way (5 pts)',
+      'Purpose is evident in the work and statement, with reflection or research (5 pts)',
+      'Imagery, composition, symbolism, materials, and visual elements reinforce the concept (4 pts)',
+    ],
+  },
+  {
+    name: 'Interview: Theme and Individual Perspective',
+    section: 'Section E: Interview (15 pts, scored only after the interview)',
+    max: 5,
+    items: [
+      "Explains how the work conveys this year's theme (2 pts)",
+      'Articulates a personal point of view, imagination, and individuality (2 pts)',
+      'Connects specific parts of the finished work to that interpretation (1 pt)',
+    ],
+  },
+  {
+    name: 'Interview: Purpose, Process, and Influences',
+    section: 'Section E: Interview (15 pts, scored only after the interview)',
+    max: 5,
+    items: [
+      'Explains the purpose and intended message (2 pts)',
+      'Describes meaningful choices, revisions, challenges, or development (2 pts)',
+      'Names relevant influences (art history, artists, styles, research) when applicable (1 pt)',
+    ],
+  },
+  {
+    name: 'Interview: Artistic Decision-Making',
+    section: 'Section E: Interview (15 pts, scored only after the interview)',
+    max: 5,
+    items: [
+      'Correctly identifies the elements and/or principles of art used (2 pts)',
+      'Explains why visual and artistic choices were selected and organized that way (2 pts)',
+      "Shows how those choices serve the work's message, theme, or visual impact (1 pt)",
+    ],
+  },
+];
+---
+
+<InteractiveBallot criteria={criteria} totalMax={100} />
+<p><small>Before the interview, a work can score at most <strong>85 points</strong> (Sections A to D). The 15 interview points are added only for entries that are interviewed.</small></p>

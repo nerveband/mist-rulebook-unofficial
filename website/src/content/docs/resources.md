@@ -1,6 +1,6 @@
 ---
-title: PDFs
-description: Download original PDF documents
+title: PDFs & Official Links
+description: Official 2027 MIST documents and the 2026 archive PDFs
 ---
 
 ## Official MIST Resources
@@ -13,19 +13,35 @@ This website is an unofficial version of the MIST rulebook. For official and aut
 
 ---
 
-## PDF Downloads
+## 2027 Official Documents
 
-Download the original PDF documents:
+MIST publishes these. This site links to the originals instead of hosting copies.
 
 ### Rulebook
-- [Rulebook 2026 (PDF)](/pdfs/Rulebook-2026.pdf)
+- [Official 2027 Rulebook (PDF)](https://www.getmistified.com/s/Rulebook2027NovemberReleaseFinalized.pdf)
+- [Official rulebook page](https://www.getmistified.com/rulebook), with topics, books, and rankings
+- [Official 2027 theme page](https://www.getmistified.com/theme)
 
-### [Quiz Bowl](/rulebook/brackets/quiz-bowl/) Topic Materials
-- [Topic 1: Flow of Water (PDF)](/pdfs/Topic-1-Flow-of-Water.pdf)
-- [Topic 2: Sudan (PDF)](/pdfs/Topic-2-Sudan.pdf)
-- [Topic 3: Housing Inequality (PDF)](/pdfs/Topic-3-Housing-Inequality.pdf)
-- [Topic 4: Seerah (PDF)](/pdfs/Topic-4-Seerah.pdf)
-- [Topic 5: Current Events (PDF)](/pdfs/Topic-5-Current-Events.pdf)
+### [Quiz Bowl](/rulebook/brackets/quiz-bowl/) Topic Packets
+Linked from the official [rulebook page](https://www.getmistified.com/rulebook). Summaries and sources are on this site:
+- [Topic 1: Between Empires, Bosnia](/quiz-bowl-topics/topic-1-bosnia/)
+- [Topic 2: Reverts Around the World](/quiz-bowl-topics/topic-2-reverts/)
+- [Topic 3: Faith and Discovery, Muslims and Science](/quiz-bowl-topics/topic-3-muslims-science/)
+- [Topic 4: The Unequal Table, Global Food Insecurity](/quiz-bowl-topics/topic-4-food-insecurity/)
+- [Topic 5: Current Events](/quiz-bowl-topics/topic-5-current-events/)
+
+### Other official 2027 pages from MIST
+- [Regional Spirit Points Ranking](https://script.google.com/macros/s/AKfycbwf-owP7aYW2zhsTFDysm5gO2ESfKqk5_uwpugL4g9qfobJlM8VcQlqqkuabeJseYrp1Q/exec) and [Currents of Kindness Ranking](https://datastudio.google.com/s/q-fXpYgGdUc), both linked from the official site
+
+## 2026 Archive PDFs
+
+The 2026 documents are kept for reference only, in the [2026 archive](/archive/2026/).
+- [Rulebook 2026 (PDF)](/pdfs/Rulebook-2026.pdf)
+- [2026 Topic 1: Flow of Water](/pdfs/Topic-1-Flow-of-Water.pdf)
+- [2026 Topic 2: Sudan](/pdfs/Topic-2-Sudan.pdf)
+- [2026 Topic 3: Housing Inequality](/pdfs/Topic-3-Housing-Inequality.pdf)
+- [2026 Topic 4: Seerah](/pdfs/Topic-4-Seerah.pdf)
+- [2026 Topic 5: Current Events](/pdfs/Topic-5-Current-Events.pdf)
 
 ---
 
@@ -35,7 +51,7 @@ Download the original PDF documents:
 - **MyMIST Portal** - For registration and early submissions (access through getmistified.com)
 
 ### Knowledge Test Books
-- Available at [getmistified.com/rulebook](https://www.getmistified.com/rulebook)
+- See [Knowledge Test Books](/knowledge-test-books/) for the 2027 list.
 
 ### Stay Connected
 MIST uses various platforms to communicate:

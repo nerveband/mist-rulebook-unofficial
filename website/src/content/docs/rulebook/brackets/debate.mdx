@@ -1,11 +1,11 @@
 ---
 title: Debate
-description: Rules, format, and scoring for MIST Parliamentary Debate competition
+description: Rules, Public Forum format, and ballot for MIST 2027 Debate
 sidebar:
   order: 1
   badge:
-    text: Updated
-    variant: success
+    text: New format
+    variant: tip
 ---
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
@@ -17,15 +17,23 @@ import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
   <span class="badge badge-format">In-Person</span>
 </div>
 
-<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=63`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 63)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=75`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 75)
 </LinkButton>
 
-<Aside type="caution" title="2026 Changes">
-- Speech durations adjusted
-- Rebuttal sequencing revised
-- Standardized tie-breaking procedures established
-- Ballot design restructured to align with judging criteria
+<LinkButton href="/debate-topics/" icon="right-arrow" variant="primary">
+  2027 debate resolutions
+</LinkButton>
+
+<Aside type="caution" title="2027 Changes: Public Forum replaces Parliamentary">
+- **Debate is now Public Forum (PF).** Unless the rulebook says otherwise, rounds follow the NSDA High School Unified Manual for Public Forum. The 2026 parliamentary roles (Prime Minister, Leader of the Opposition, points of information, "Mr. Speaker") are gone.
+- **New speech order and times**: 4-minute constructives, 3-minute crossfires, 4-minute rebuttals, 2-minute summaries, a 3-minute grand crossfire, and 2-minute final focus speeches.
+- **Prep time**: 3 minutes per team for the whole debate, usable only between speeches.
+- **Resolutions**: a shortlist is published by MIST, and every round in a tournament uses one resolution from it. See [Debate Topics](/debate-topics/).
+- **Technology**: notes and outlines are allowed, and electronic devices may be used. Devices are **monitored**, and you must consent or face disqualification. **AI is not allowed** during the competition or while preparing.
+- **Evidence rules**: cited evidence must match the source and be handed over on request. Dishonest citation can mean disqualification.
+- **Solo debaters** are only allowed if they are the only registrant from their team.
+- **Bracket**: at least 2 preliminary rounds, then an elimination bracket of up to 8 teams. Wins and losses decide seeding, with new tiebreakers.
 </Aside>
 
 Are you great at winning arguments? Do you have the poise of a public speaker and the convincing tone of a scholar? Join debate to compete with others who are just like you.
@@ -35,211 +43,110 @@ In-Person
 
 ## Registration Guidelines
 
-1. A maximum of **two (2) students** from each team may register for this competition, with no substitutions.
-2. This competition is a team effort, but students are also permitted to register solo. If solo, students must fill both roles for their team.
-
-## Overview
-
-MIST Parliamentary Debates attempt to transform detailed discussions that occur in the House of Commons to a format that teaches principles of reasoning, argument, and quick wit. The Resolutions (i.e. debate topics) of Parliamentary Debates must be a question of policy (ex. Capital punishment is an effective deterrent to murder).
+1. A maximum of **two (2) students** per team, with no substitutions.
+2. Debate is a team event. A student may compete **solo only if they are the only registrant from their team**. A solo debater fills both roles for the team.
 
 ## Competition Structure
 
-Parliamentary Debate is a **Bracket Competition** (elimination format):
-
-- Two rounds of Preliminaries
-- One Quarterfinal Round (top 8 teams)
-- One Semifinal Round (top 4 teams)
-- One Final Round
-
-### Bracket Flow
-
-```mermaid
-flowchart TD
-    subgraph PRELIMS["📋 Preliminaries"]
-        A["All Teams"] --> B["Round 1"]
-        B --> C["Round 2"]
-        C --> D["Win-Loss Record"]
-    end
-    
-    subgraph QUARTERS["🏅 Quarterfinals"]
-        E["Top 8 Teams"]
-    end
-    
-    subgraph SEMIS["🏆 Semifinals"]
-        F["Top 4 Teams"]
-    end
-    
-    subgraph FINALS["🥇 Finals"]
-        G["Final 2 Teams"]
-        H["3rd Place Match"]
-    end
-    
-    D --> E
-    E --> F
-    F --> G
-    F --> H
-```
-
-<Aside type="note" title="Odd Number of Teams">
-In the event that an odd number of teams are present at the first preliminary round, even-numbered pairs will be made, with a randomized odd team sitting out the first preliminary and competing in the 2nd preliminary round. All teams regardless of round results advance to Round 2 of preliminaries.
-</Aside>
-
-## Scoring System
-
-Debate follows a **win versus loss structure** (not points-based).
-
-### Tie-Breaking (for same win-loss ratio)
-
 <Steps>
 
-1. **Opponent Strength Score**: Measured by the win-loss ratios of the team's opponents. This prevents easy schedule biases in preliminary rounds.
-   - Example: A team with a 1-1 ratio that wins against a team with 0 wins ranks lower than a 1-1 team that beat a stronger opponent.
+1. Rounds follow the NSDA Public Forum rules unless the MIST rulebook says otherwise.
 
-2. **Speaker Rankings**: Judges rank speakers on teams 1-4 in terms of speaking ability.
-   - Teams with better speakers rank higher.
-   - For solo competitors, rankings apply to both roles separately.
-   - Write ranks next to MIST IDs in the Debate Ballot.
+2. With **4 or more teams**, there are at least **2 preliminary rounds**. Every team debates the same number of preliminary rounds. A **3rd place match** decides 3rd and 4th.
+
+3. With **fewer than 4 teams**, the competition may be a **round robin** instead.
+
+4. Only the **top 4 teams** may qualify for the National Tournament.
+
+5. Judges pick a winner and loser for every round. Records decide seeding and who advances. Judges also rank speakers, and those rankings are used as tiebreakers if needed.
+
+6. Elimination bracket seeding tiebreakers, in order: **strength of schedule**, then **speaking performance**, then **judges' deliberation**.
+
+7. The teams with the best preliminary records advance. **No more than 8 teams** reach the elimination bracket.
 
 </Steps>
 
-## Roles and Terminology
+```mermaid
+flowchart LR
+    A["Preliminary rounds (2 or more)"] --> B["Best records, up to 8 teams"]
+    B --> C["Elimination bracket"]
+    C --> D["Final"]
+    C --> E["3rd place match"]
+```
 
-| Term | Meaning |
-|------|---------|
-| **Speaker** | The moderator of the debate |
-| **Government** | The affirmative side |
-| **Opposition** | The negative side |
-| **House** | Participants and audience collectively |
-| **Bill** | The resolution being debated |
+## Rules of the Round
 
-Debaters must address themselves to "Mr. [or Madam] Speaker" at the outset of their speeches. Debaters must always refer to one another in the third person (e.g., "the Prime Minister", "Leader of the Opposition") — never by real names.
+<Steps>
 
-### Government Roles
-- **Prime Minister (PM)**: First speaker for Government
-- **Crown Minister (CM)**: Second speaker for Government
+1. No profane or offensive language.
 
-### Opposition Roles
-- **Leader of the Opposition (LO)**: First speaker for Opposition
-- **Member of the Opposition (MO)**: Second speaker for Opposition
+2. **No AI** during the competition or while preparing. Using it is grounds for point loss or disqualification.
+
+3. Evidence must accurately represent its source. If an opponent or judge asks, you must provide the evidence within a reasonable amount of time. Dishonest citation can mean disqualification.
+
+4. **No new arguments or evidence** in either team's closing speech.
+
+5. You may bring notes and outlines on the resolution and use them at any point. You may use electronic devices, and you must consent to monitoring of them or face disqualification.
+
+6. Each team gets **3 minutes of prep time** for the whole debate, used only between speeches. Time spent waiting for the opponent's evidence does not count against your prep time.
+
+7. Competitors cannot view completed ballots at any point during the tournament.
+
+8. Every round uses one resolution from MIST's published shortlist.
+
+9. Each round starts with a **coin toss**. The winner picks one thing: speak first or second, **or** argue for or against the resolution. The loser picks the remaining option.
+   - If the winner chooses to speak first, the other team picks the side.
+   - If the winner chooses a side, the other team picks the speaking order.
+
+</Steps>
 
 ## Debate Structure
 
-| Speaker | Role | Time |
-|---------|------|------|
-| Prime Minister (PM) | Constructive Speech | 6 min |
-| Leader of Opposition (LO) | Constructive Speech | 6 min |
-| Crown Minister (CM) | Constructive Speech + Rebuttal | 6 min |
-| Member of Opposition (MO) | Constructive Speech + Rebuttal | 6 min |
-| Prime Minister (PM) | Rebuttal | 3 min |
-| Leader of Opposition (LO) | Rebuttal | 3 min |
+The team speaking first is **Team A**, the team speaking second is **Team B**. Each team's first speaker is **Speaker 1** and the second is **Speaker 2**.
 
-### Speech Details
+| Order | Team | Speaker | Speech | Time |
+|-------|------|---------|--------|------|
+| 1 | A | 1 | Constructive | 4 min |
+| 2 | B | 1 | Constructive | 4 min |
+| 3 | A and B | 1 | Crossfire | 3 min |
+| 4 | A | 2 | Rebuttal | 4 min |
+| 5 | B | 2 | Rebuttal | 4 min |
+| 6 | A and B | 2 | Crossfire | 3 min |
+| 7 | A | 1 | Summary | 2 min |
+| 8 | B | 1 | Summary | 2 min |
+| 9 | A and B | 1 and 2 | Grand Crossfire | 3 min |
+| 10 | A | 2 | Final Focus | 2 min |
+| 11 | B | 2 | Final Focus | 2 min |
 
-**PM Constructive Speech (6 min):**
-- Has the Burden of Proof — must show why the government side must be adopted
-- Introduces resolution, defines major terms
-- Presents basic government case with 3+ constructive points
+Each team also has **3 minutes of prep time** in total.
 
-**LO Constructive Speech (6 min):**
-- Presents a new independent argument relating to the case
-- Outlines why the government case is flawed/wrong
-- Refutes the government case
+### What each speech does
 
-**CM Constructive + Rebuttal (6 min):**
-- Brings forth 1-2 additional arguments supporting the government
-- Rebuilds the Government position and original PM points
-- Rebuts points presented by the LO
+- **Constructive (4 min):** present your case and evidence, including how you read the resolution. Rebuttals are allowed.
+- **Rebuttal (4 min):** present arguments, evidence, and analysis to weaken the other team's case. Constructives are allowed.
+- **Summary (2 min):** explain the major issues in the debate and why you are currently winning.
+- **Final Focus (2 min):** explain why you won, covering the major clashes, the arguments that held up, and whether evidence was refuted. Weigh the issues for the judge. **No new arguments**: the judge disregards them.
+- **Crossfire and Grand Crossfire (3 min):** teams question each other directly. Team A asks the first question in each crossfire. After that there is no set order or limit. Stay respectful, and use the time to clarify or to weaken the opponent's argument.
 
-**MO Constructive + Rebuttal (6 min):**
-- Brings forth bulk of opposition arguments (3-4 points)
-- Rebuilds Opposition position
-- May pose questions to the Government
+## Ballot Basics
 
-**PM Rebuttal (3 min):**
-- Rebuilds critical aspects of Government case
-- Sums up entire debate showing why Government won
-- **No new evidence or arguments**
+The official ballot records the winning side, the winning school ID, speaker ranks from 1 (best) to 4 (worst) with no ties, speech times, and a reason for the decision.
 
-**LO Rebuttal (3 min):**
-- Offers final rebuttal to Government
-- Summarizes Opposition side and restates points
-- **No new evidence or arguments**
-
-## Points of Information (POI)
-
-Points of Information are a unique feature of Parliamentary Debates — opportunities for debaters to rise during the opposition's speeches and offer a question or comment.
-
-### POI Rules
-
-- To request a POI: Say "Point of Information" and place one hand on head, one hand palm up
-- Speaker may decline by waving down or saying "No thank you"
-- POIs must be brief: **5-10 seconds**
-- Maximum **2 POIs** per speech
-- POIs **cannot** be offered during first and last minute of constructive speeches
-- POIs **cannot** be offered during the final LO and PM rebuttals (protected time)
-
-## Procedure
-
-<Steps>
-
-1. The total scores from each preliminary round will be calculated and the 8 teams with the best records will proceed to the next round.
-
-2. The moderator (Speaker) introduces debaters. All debaters must address "Mr./Madam Speaker" at the outset of speeches.
-
-3. Members will speak only when called upon by the Speaker or when allowed a "Point of Information."
-
-4. Debaters shall not use profane or offensive language.
-
-5. **No AI permitted** for competition prep. Usage is grounds for point loss and/or disqualification.
-
-6. During final rebuttals, debaters may not bring up new arguments or evidence except in direct refutation of material already presented.
-
-7. Competitors may bring notes and outlines on the Resolution. Electronic device usage is **not** permitted.
-   - Scrap paper will be provided if needed for tracking arguments.
-
-8. Competitors will not be permitted to view completed ballots until the tournament's conclusion.
-
-9. In the event of fewer than 8 teams, top 6 proceed to quarterfinals.
-
-10. Parliamentary Debate topics are available at [getmistified.com/rulebook](https://www.getmistified.com/rulebook).
-
-</Steps>
-
-## The Speaker's Script
-
-The Speaker acts as timekeeper and introduces each debater. Before beginning:
-- Write the exact resolution and debater names in speaking order on a visible board
-- Flip a coin to determine Government vs Opposition
-
-**After each speech:**
-1. After PM: "I thank the Prime Minister for his/her remarks. We shall now hear the Leader of Opposition."
-2. After LO: "Thank you for your remarks. I now call upon the Crown Minister to deliver his/her speech."
-3. After CM: "Thank you. A speaker for the Opposition will now deliver a speech opposing the Bill."
-4. After MO: "I thank the member of the Opposition, and now call upon the Prime Minister to present the Government's final rebuttal. During this final rebuttal, no new arguments may be made."
-5. After PM Rebuttal: "Thank you. The Leader of the Opposition will now deliver the last speech opposing the Bill."
-6. Closing: "On behalf of the House, I thank the Judges for their assistance; I congratulate all the debaters on their performances; and I thank the members of the House for their attentiveness. Since this debate is now concluded and there is no other business on the Order Paper, the House stands adjourned."
-
-## Judging Criteria
-
-| Criteria | Description |
-|----------|-------------|
-| **Organization** | Speech is well structured, logical & coherent, with effective introduction and conclusion |
-| **Evidence/Logic** | Facts, statistics & authorities offered are sound. Credit for thorough, relevant research |
-| **Delivery** | Poise, voice quality, emphasis, variety, enunciation, gestures, eye contact |
-| **Refutation/Clash** | Ability to apply logic and evidence in refuting opponents while defending own contentions |
-| **Format** | Understanding of parliamentary procedure, adherence to rules, appropriate use of points of order |
-
-<Aside type="caution" title="Note to Judges">
-The end goal is to decide which team presented the most compelling arguments and best defense — not only quality of delivery. Judges must never allow personal biases concerning debaters or topics to impact their ruling.
+<Aside type="note" title="Notes to judges and competitors">
+- Listen carefully, track each argument, and weigh every piece of evidence. Flowing (taking notes on the round) is highly encouraged.
+- Decide which team made the most compelling arguments and defended them best, not only who delivered better.
+- Decide the round as it was debated, never from personal beliefs about the debaters or the topic.
+- Debaters should be clear to a non-specialist judge, show solid logic, use evidence, and keep professional decorum. Clash of ideas is essential.
+- The ballot's judging notes say new arguments are not allowed in the Final Focus, but **new evidence to support earlier arguments is allowed**. Rule 11 above says no new evidence in closing speeches. The two statements are worded differently in the official rulebook, so ask your Regional HQ how it will be applied.
 </Aside>
 
-## Important Notes
+## Preparation Tips
 
-<Aside type="note" title="For Organizers">
-- Only the top 4 teams from debate may qualify for the National Tournament.
-- Regions must hold a 3rd place match concurrently with the final match, so semi-finalists are guaranteed 2 matches each.
+- Prepare both sides. You may be assigned either one by the coin toss.
+- Build and organize your evidence so you can hand it over quickly if asked.
+- Practice crossfire, since it is a large share of the round.
+- Watch or compete in local PF tournaments, as the rulebook encourages.
+
+<Aside type="note" title="Source">
+Paraphrased from the official [MIST 2027 Rulebook](https://www.getmistified.com/s/Rulebook2027NovemberReleaseFinalized.pdf). The official rulebook and ballot are the authority.
 </Aside>
-
-## Debate Topics (2026)
-
-See [Debate Topics](/debate-topics/) for current resolutions.

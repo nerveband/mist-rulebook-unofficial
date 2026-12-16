@@ -1,6 +1,6 @@
 ---
 title: Photography
-description: Rules, procedures, and rubric for MIST Photography competition
+description: Rules, early submission, and 2027 ballot for MIST Photography
 sidebar:
   order: 5
   badge:
@@ -10,157 +10,94 @@ sidebar:
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
-import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
+import ArtsBallot from '../../../../components/ArtsBallot.astro';
 
 <div class="competition-badges">
   <span class="badge badge-format">In-Person</span>
   <span class="badge badge-type">Individual</span>
+  <span class="badge badge-early">Early Submission</span>
 </div>
 
-<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=33`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 33)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=41`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 41)
 </LinkButton>
 
-<Aside type="caution" title="2026 Changes">
-Pre-interview scoring now capped at 80 points — only top-ranked entries can exceed this threshold.
+<Aside type="caution" title="2027 Changes">
+- **Photography is now an early submission**, due two weeks before the tournament. In 2026 there was no early submission.
+- **Ballot rebuilt.** Sections A to D now total 85 points before the interview, and a new 15-point interview section (E) is scored only after it. This replaces the 2026 rule that capped pre-interview scores at 80.
+- Written statements and interview answers now line up with the interview questions in Section E.
 </Aside>
 
-Showcase your photography skills with a portfolio that reflects this year's theme through a coherent visual narrative.
+You carry your camera everywhere and see every moment as the perfect shot. Show a coherent portfolio that speaks to the theme.
 
 ## Format
 In-Person
 
 ## Submission Requirements
 
-**On-Site:**
-- Photography Portfolio (3-5 photographs)
-- Written artist statement (500 words maximum)
+**Early submission:** two weeks before the tournament, via MyMIST. Your Regional HQ sets exact dates.
 
-**Early Submission:** None
+**On-site:**
+- Photography portfolio
+- Written artist statement, 500 words maximum
 
 ## Registration Guidelines
 
-1. No more than **four (4) students** from each school can register.
-2. This competition is **NOT** a team effort. Each competitor must turn in separate work.
+1. Up to **four (4) students** per school.
+2. Not a team event. Each competitor submits a separate portfolio.
 
 ## Procedure
 
 <Steps>
 
-1. All artwork must be labeled with **MIST ID ONLY**.
-   - Competitor name must not appear anywhere.
+1. Label all work with your **MIST ID only**. Your name must not appear.
 
-2. Submit **3-5 photographs** with a coherent theme or style to showcase your skill.
+2. Submit **3 to 5 photographs** with a coherent theme or style that shows your skill.
 
-3. Pictures must reflect on this year's **theme** and can be of any inanimate OR animate object.
+3. The photos must reflect this year's theme. Subjects can be inanimate or animate. The work must be yours from start to finish, including taking the pictures.
 
-4. All work must be the competitor's own from beginning to end, including taking the pictures.
+4. Photos must be taken **only for this competition**. Pictures from earlier years are not allowed.
 
-5. Pictures must be taken **exclusively for this competition** (no previous years).
+5. Expect to be asked how and why you came up with your ideas.
 
-6. Photographs may **NOT be digitally modified** beyond standard optimization:
-   - Dust removal
-   - Cropping
-   - Minor exposure, color, and contrast adjustments
+6. No digital editing beyond standard optimization, such as dust removal, cropping, and small exposure, color, or contrast changes.
 
-7. Each participant interviewed for **5 minutes** to describe purpose and inspiration.
+7. Interviews are 5 minutes.
 
-8. If more than **15 entries**, only the top 15 (based on artwork and written statement) will be interviewed.
-   - Open gallery preliminary judging round first.
-   - Top 15 get 5-minute interview with Judges' Panel.
+8. With more than 15 entries, an open-gallery round scores everyone and only the top 15 (by work and statement) are interviewed.
 
-9. Include a written statement **(500 words max.)** explaining your artwork, inspiration, and answers to interview questions.
-
-10. Competitors judged according to the Photography Competition Ballot.
+9. Include a typed statement of one page or less (500 words) on what the work is about, what inspired it, and answers to the interview questions. The statement is part of qualifying for the top 15.
 
 </Steps>
 
-<Aside type="note" title="Important">
-The written statement is an integral component of qualifying for an interview in the top fifteen.
-</Aside>
-
 ## Checklist
 
-- [ ] Photography portfolio (3-5 photos with coherent theme)
-- [ ] Written statement based on interview questions (Section D)
-- [ ] Both submission and statement labeled with MIST ID and competition name
+- [ ] Photography submission
+- [ ] Written statement that answers the Section E interview questions
+- [ ] Submission and statement both labeled with MIST ID and competition name
+
+<Aside type="tip" title="Recommendation from the rulebook">
+Attach your written statement securely to the submission, for example with a paper clip or a large manila envelope.
+</Aside>
 
 ## Interview Questions
 
-Judges will ask:
+Interviews last 5 minutes. The questions below are the ones printed on the official ballot, paraphrased. Your written statement should answer them.
 
-1. How did you aim to convey this year's theme in your work? In what ways does your artwork represent your individual point of view, imagination, creativity, and individuality?
-2. Explain your purpose in developing this artwork and describe how you achieved that goal. Describe any influences from art history, artists, or art periods or styles.
-3. What elements or principles of art did you use, and how did you select and organize the visual aspects of this work?
+1. How did you aim to convey this year's theme, and how does the work show your point of view, imagination, and individuality?
+2. What was your purpose, how did you reach it, and which artists, periods, or styles influenced you?
+3. Which elements or principles of art did you use, and how did you choose and organize them?
 
 ---
 
 ## Interactive Scoring Ballot
 
-<InteractiveBallot 
-  criteria={[
-    {
-      name: "Technical",
-      section: "Section A: Technical (5 points)",
-      max: 5,
-      items: [
-        "Participant is on time for interview",
-        "Participant looks credible and dressed for interview",
-        "Submission meets formatting guidelines"
-      ]
-    },
-    {
-      name: "Purpose",
-      section: "Section B: Production Quality (30 points)",
-      max: 15,
-      items: [
-        "Evidence of effort to achieve stated purpose",
-        "Artwork clearly communicates a story or statement",
-        "Work integrates expression, organization, technique, and MIST's theme"
-      ]
-    },
-    {
-      name: "Skills and Technique",
-      section: "Section B: Production Quality (30 points)",
-      max: 15,
-      items: [
-        "Media selection effectively enhances design",
-        "Superior level of skills in production",
-        "Design required time and patience"
-      ]
-    },
-    {
-      name: "Aesthetics and Design",
-      section: "Section C: Presentation Quality (40 points)",
-      max: 20,
-      items: [
-        "Visual balance, composition, and layout enhance beauty",
-        "Recognizable center of interest relating to theme",
-        "Colors enhance or complement subject matter",
-        "Effective use of elements and principles of art",
-        "Artwork makes visual impact as a complete work"
-      ]
-    },
-    {
-      name: "Creativity",
-      section: "Section C: Presentation Quality (40 points)",
-      max: 20,
-      items: [
-        "Expression is unique and fully developed",
-        "Work breaks new ground in communicating the message"
-      ]
-    },
-    {
-      name: "Application of Theme",
-      section: "Section D: Application of Theme (25 points)",
-      max: 25,
-      items: [
-        "Strong, clearly evident relevance to the theme",
-        "Theme expressed in unique or outstanding way",
-        "Purpose clearly articulated with evidence of reflection/research",
-        "Elements and principles clearly articulated with careful selection"
-      ]
-    }
-  ]}
-  totalMax={100}
-/>
+<Aside type="note" title="How the 2027 arts ballot works">
+All five arts competitions use the same ballot. Sections A to D (85 points) are scored from the submission and statement. Section E (15 points) is scored only after the interview.
+</Aside>
+
+<ArtsBallot />
+
+<Aside type="note" title="Source">
+Paraphrased from the official [MIST 2027 Rulebook](https://www.getmistified.com/s/Rulebook2027NovemberReleaseFinalized.pdf). The official ballot and rulebook are the authority.
+</Aside>

@@ -1,16 +1,16 @@
 ---
 title: Digital Art
-description: Rules, procedures, and rubric for MIST Digital Art competition
+description: Rules, early submission, and 2027 ballot for MIST Digital Art
 sidebar:
   order: 4
   badge:
-    text: Renamed
+    text: Updated
     variant: success
 ---
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
-import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
+import ArtsBallot from '../../../../components/ArtsBallot.astro';
 
 <div class="competition-badges">
   <span class="badge badge-format">In-Person</span>
@@ -18,149 +18,91 @@ import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
   <span class="badge badge-early">Early Submission</span>
 </div>
 
-<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=30`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 30)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=36`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 36)
 </LinkButton>
 
-<Aside type="caution" title="2026 Changes">
-- Competition renamed from "Graphic Design" to "Digital Art"
-- Pre-interview scoring now capped at 80 points — only top-ranked entries can exceed this threshold
+<Aside type="caution" title="2027 Changes">
+- **Ballot rebuilt.** Sections A to D now total 85 points before the interview, and a new 15-point interview section (E) is scored only after it. This replaces the 2026 rule that capped pre-interview scores at 80.
+- Written statements and interview answers now line up with the interview questions in Section E.
+- **Tablet drawings** (for example Procreate) are now accepted, with a screen time-lapse of the drawing process. Hand-created work was excluded in 2026.
+- Drafts are now **at least 2 drafts or a time-lapse**.
+- The AI rule now covers ideas as well as final artwork.
 </Aside>
 
-Create digital artwork that showcases your creativity and reflects this year's theme using computer-generated techniques.
+If you are the Photoshop or Illustrator whiz everyone asks for flyers, this is your competition.
 
 ## Format
-In-Person (presentation/interview)
+In-Person
 
-## Early Submission Requirements
+## Submission Requirements
 
-Submit **2 weeks before** the Regional Tournament via MyMIST:
-- Artwork (JPG, TIFF, or PNG format)
-- Written artist statement (500 words maximum)
-- A minimum of 2 drafts of artwork process
+**Early submission (two weeks before the tournament, via MyMIST):**
+- Artwork in JPG, TIFF, or PNG format
+- Written artist statement, 500 words maximum
+- At least 2 drafts of the process (or a time-lapse, see below)
 
-**On-Site Requirements:** None
+**On-site:** None. Check your Regional HQ for exact deadlines.
 
 ## Registration Guidelines
 
-1. No more than **four (4) students** from each school can register.
-2. This competition is **NOT** a team effort. Each competitor must turn in separate work.
+1. Up to **four (4) students** per school.
+2. Not a team event. Each competitor submits a separate piece.
 
 ## Procedure
 
 <Steps>
 
-1. All artwork must be labeled with **MIST ID ONLY**.
-   - Points will be deducted if competitor name appears anywhere.
+1. Label the artwork with your **MIST ID only**. Points come off if your name appears on it.
 
-2. Artwork must reflect on this year's **theme**.
+2. The artwork must reflect this year's theme.
 
-3. Artwork should **avoid realistic, representational rendering** of lifelike human or animal form.
+3. Avoid realistic, lifelike rendering of people or animals. If unsure, ask your Regional HQ.
 
-4. **AI Generators are NOT permitted**.
-   - Includes: Dall-E 2, MidJourney, Nightcafe, Deep Dream, Stable Diffusion
-   - Usage is grounds for elimination.
+4. **No AI generators** for ideas or final artwork (for example DALL-E, Midjourney, NightCafe, DeepDream, Stable Diffusion). Using them is grounds for elimination.
 
-5. Competitors should **ONLY use computers** to generate artwork.
-   - Hand-created artwork will not be considered.
+5. Hand-created digital work, such as Procreate or other tablet drawings, **is** considered.
 
-6. Artwork should **not be animated**.
+6. Submit at least 2 drafts or a time-lapse of the process.
+   - Every tablet-drawn submission **must** include a time-lapse screen recording of the drawing process.
 
-7. Include a written statement **(500 words max.)** explaining what the artwork is about and your inspiration.
+7. Artwork should not be animated.
 
-8. Each interview is **5 minutes maximum**.
+8. Include a typed statement of one page or less (500 words) on what the work is about, what inspired it, and answers to the interview questions.
 
-9. If more than **15 entries**, only the top 15 (based on artwork and written statement) will be interviewed.
-   - Open gallery preliminary judging round first.
-   - Top 15 get 5-minute interview with Judges' Panel.
-
-10. Competitors will be judged according to the Digital Art Competition Ballot.
+9. Interviews are up to 5 minutes. With more than 15 entries, an open-gallery round scores everyone and only the top 15 (by artwork and statement) are interviewed.
 
 </Steps>
 
 ## Checklist
 
-- [ ] Digital Art submission (JPG, TIFF, or PNG)
-- [ ] Minimum of 2 drafts of Digital Art process
-- [ ] Written statement based on interview questions (Section D)
-- [ ] Labeled with MIST ID and competition name
+- [ ] Digital Art submission
+- [ ] At least 2 drafts, or a time-lapse for tablet-drawn work
+- [ ] Written statement that answers the Section E interview questions
+- [ ] Submission and statement both labeled with MIST ID and competition name
+
+<Aside type="note" title="Not a hard copy item">
+Digital Art is one of the early submissions that does not need 3 printed copies on site. See [Early Submissions](/rulebook/early-submissions/).
+</Aside>
 
 ## Interview Questions
 
-Judges will ask:
+Interviews last 5 minutes. The questions below are the ones printed on the official ballot, paraphrased. Your written statement should answer them.
 
-1. How did you aim to convey this year's theme in your work? In what ways does your artwork represent your individual point of view, imagination, creativity, and individuality?
-2. Explain your purpose in developing this artwork and describe how you achieved that goal. Describe any influences from art history, artists, or art periods or styles.
-3. What elements or principles of art did you use, and how did you select and organize the visual aspects of this work?
+1. How did you aim to convey this year's theme, and how does the work show your point of view, imagination, and individuality?
+2. What was your purpose, how did you reach it, and which artists, periods, or styles influenced you?
+3. Which elements or principles of art did you use, and how did you choose and organize them?
 
 ---
 
 ## Interactive Scoring Ballot
 
-<InteractiveBallot 
-  criteria={[
-    {
-      name: "Technical",
-      section: "Section A: Technical (5 points)",
-      max: 5,
-      items: [
-        "Participant is on time for interview",
-        "Participant looks credible and dressed for interview",
-        "Submission meets formatting guidelines"
-      ]
-    },
-    {
-      name: "Purpose",
-      section: "Section B: Production Quality (30 points)",
-      max: 15,
-      items: [
-        "Evidence of effort to achieve stated purpose",
-        "Artwork clearly communicates a story or statement",
-        "Work integrates expression, organization, technique, and MIST's theme"
-      ]
-    },
-    {
-      name: "Skills and Technique",
-      section: "Section B: Production Quality (30 points)",
-      max: 15,
-      items: [
-        "Media selection effectively enhances design",
-        "Superior level of skills in production",
-        "Design required time and patience"
-      ]
-    },
-    {
-      name: "Aesthetics and Design",
-      section: "Section C: Presentation Quality (40 points)",
-      max: 20,
-      items: [
-        "Visual balance, composition, and layout enhance beauty",
-        "Recognizable center of interest relating to theme",
-        "Colors enhance or complement subject matter",
-        "Effective use of elements and principles of art",
-        "Drafts reflect process, creativity, and distinctive style"
-      ]
-    },
-    {
-      name: "Creativity",
-      section: "Section C: Presentation Quality (40 points)",
-      max: 20,
-      items: [
-        "Expression is unique and fully developed",
-        "Work breaks new ground in communicating the message"
-      ]
-    },
-    {
-      name: "Application of Theme",
-      section: "Section D: Application of Theme (25 points)",
-      max: 25,
-      items: [
-        "Strong, clearly evident relevance to the theme",
-        "Theme expressed in unique or outstanding way",
-        "Purpose clearly articulated with evidence of reflection/research",
-        "Elements and principles clearly articulated with careful selection"
-      ]
-    }
-  ]}
-  totalMax={100}
-/>
+<Aside type="note" title="How the 2027 arts ballot works">
+All five arts competitions use the same ballot. Sections A to D (85 points) are scored from the submission and statement. Section E (15 points) is scored only after the interview.
+</Aside>
+
+<ArtsBallot />
+
+<Aside type="note" title="Source">
+Paraphrased from the official [MIST 2027 Rulebook](https://www.getmistified.com/s/Rulebook2027NovemberReleaseFinalized.pdf). The official ballot and rulebook are the authority.
+</Aside>

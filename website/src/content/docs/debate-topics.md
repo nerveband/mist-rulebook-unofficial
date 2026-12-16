@@ -1,45 +1,41 @@
 ---
 title: Debate Topics
-description: MIST 2026 Debate Resolutions
+description: MIST 2027 Public Forum debate resolutions (regional topics) and where to find 2026 topics
 ---
 
-## 2026 Debate Topics
-
-:::note
-Topics may change for Nationals. Check with your Regional HQ for the most current resolutions.
+:::caution[Looking for a link from 2026?]
+You may have arrived from an older shared link. The topics that used to be on this page were the **2026** parliamentary topics. They now live in the [2026 archive](/archive/2026/debate-topics/). **This page now shows the 2027 season.**
 :::
 
-### Resolutions
+## 2027 Regional Debate Resolutions
 
-1. **THS adopt a wealth tax.**
+MIST's rulebook page lists three **regional** resolutions for the 2027 season. Debate is now [Public Forum](/rulebook/brackets/debate/), so topics are written as "Resolved" statements.
 
-2. **THBT the United Nations should abolish permanent membership on its Security Council.**
+1. **Resolved: The United States federal government should enact a moratorium on hyperscale data center construction.**
+2. **Resolved: European members of the North Atlantic Treaty Organization should ratify the Treaty on the Prohibition of Nuclear Weapons.**
+3. **Resolved: The People's Republic of China should substantially reduce its international extraction of natural resources.**
 
-3. **THBT the benefits of the use of generative artificial intelligence in education outweigh the harms.**
+Topics can be repeated across rounds (for example, Preliminary 1 and 2 may use the same topic). Each tournament uses one resolution from the shortlist for all of its rounds.
 
-4. **THS substantially increase its investment in nuclear energy.**
+:::note[Nationals topics]
+As of December 16, 2026, MIST's page labels these as **regional** topics and does not publish a separate National list. Check with your Regional HQ and [getmistified.com/rulebook](https://www.getmistified.com/rulebook) for updates.
+:::
 
-5. **THBT immigration should be recognized as a human right.**
+Source: [MIST Rulebook page](https://www.getmistified.com/rulebook) (official). This is an unofficial summary.
 
----
+## How to Prepare
 
-## Abbreviation Key
-
-| Abbreviation | Meaning |
-|--------------|---------|
-| **THS** | This House Should... |
-| **THBT** | This House Believes That... |
-
----
-
-## Preparation Tips
-
-1. **Research both sides** - You may be assigned either Government or Opposition
-2. **Gather evidence** - Statistics, expert opinions, case studies
-3. **Prepare frameworks** - How will you structure your arguments?
-4. **Practice rebuttals** - Anticipate opposing arguments
-5. **Know current events** - Topics often relate to real-world issues
+1. **Prepare both sides.** A coin toss decides who picks the side or the speaking order.
+2. **Build an evidence file** for each resolution, with sources you can show an opponent or judge on request.
+3. **Practice crossfire** and 2-minute summary and final focus speeches.
+4. **Know the rules on technology.** Devices are allowed but monitored, and AI is not allowed.
 
 ## Competition Format
 
-See the [Debate](/rulebook/brackets/debate/) page for full competition rules, speech times, and scoring criteria.
+See [Debate](/rulebook/brackets/debate/) for speech times, prep time, bracket rules, and ballot basics.
+
+---
+
+## 2026 Debate Topics (archived)
+
+The five 2026 resolutions are kept for practice, in the [2026 archive](/archive/2026/debate-topics/). They were written for the old parliamentary format and are **not** the 2027 topics.

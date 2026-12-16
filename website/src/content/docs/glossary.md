@@ -86,51 +86,45 @@ The rules governing proper Quran recitation, including pronunciation, rhythm, an
 
 ## [Debate](/rulebook/brackets/debate/) Terms
 
-### Bill
-The resolution or motion being debated in Parliamentary Debate.
+### Public Forum (PF)
+The debate style MIST uses starting in 2027, based on the NSDA Public Forum rules.
 
-### Constructive Speech
-The first speeches by each debater, where main arguments are presented.
+### Resolution
+The "Resolved" statement being debated. MIST publishes a shortlist, and each tournament uses one for all its rounds.
 
-### Government
-The affirmative side in Parliamentary Debate, arguing in favor of the resolution.
+### Pro and Con
+The sides arguing for and against the resolution. A coin toss decides who picks the side or the speaking order.
 
-### House
-Collective term for all participants and audience members in a debate round.
+### Constructive
+The first speech each team gives, presenting its case and evidence.
 
-### Leader of Opposition (LO)
-First speaker for the Opposition team.
+### Rebuttal
+A speech that responds to the other team's case.
 
-### Member of Government (MG)
-Second speaker for the Government team.
+### Summary
+A short speech naming the major issues and why your team is winning.
 
-### Member of Opposition (MO)
-Second speaker for the Opposition team.
+### Final Focus
+The last speech. It explains why you won and weighs the issues. No new arguments are allowed.
 
-### Opposition
-The negative side in Parliamentary Debate, arguing against the resolution.
+### Crossfire and Grand Crossfire
+Direct question-and-answer periods between teams. Team A asks the first question.
 
-### Point of Information (POI)
-A brief interjection (max 15 seconds) offered during constructive speeches. At least one must be accepted per speech.
+### Flowing
+Taking notes on each argument during a round. Judges and competitors are encouraged to do it.
 
-### Prime Minister (PM)
-First speaker for the Government team.
-
-### Rebuttal Speech
-Later speeches focused on responding to opponents' arguments. No new arguments allowed.
-
-### Speaker
-The moderator of a Parliamentary Debate round.
+### Prep Time
+Three minutes per team for the whole debate, used only between speeches.
 
 ---
 
 ## [Quiz Bowl](/rulebook/brackets/quiz-bowl/) Terms
 
 ### Bonus Question
-A multi-part question awarded to the team that correctly answers a toss-up. Team may confer.
+A question only the team that won the toss-up can answer. In 2027 it is worth one-third of the toss-up and a wrong answer has no penalty.
 
 ### Toss-Up Question
-A buzzer question where the first team to buzz with the correct answer scores points. No conferring allowed.
+A buzzer question where teams buzz in to answer. Up to two teams can try it, and wrong answers carry a penalty.
 
 ---
 

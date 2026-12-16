@@ -1,8 +1,16 @@
 ---
-title: "Topic 1: The Flow of Water"
-description: "MIST Quiz Bowl Topic 1 - Balancing Scarcity, Use, and Waste"
+title: "Topic 1: The Flow of Water (2026 archive)"
+description: "2026 archive: MIST Quiz Bowl Topic 1 - Balancing Scarcity, Use, and Waste"
 sidebar:
   order: 1
+pagefind: false
+banner:
+  content: "2026 ARCHIVE: this page shows MIST 2026 material and is kept for reference only. It is not current. <a href='/'>Go to the 2027 rulebook</a> or <a href='/archive/2026/'>see the archive guide</a>."
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex
 ---
 
 ## The Flow of Water: Balancing Scarcity, Use, and Waste

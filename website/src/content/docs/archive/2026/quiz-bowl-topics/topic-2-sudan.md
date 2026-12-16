@@ -1,8 +1,16 @@
 ---
-title: "Topic 2: Sudan"
-description: "MIST Quiz Bowl Topic 2 - Sudan Beyond the Headlines"
+title: "Topic 2: Sudan (2026 archive)"
+description: "2026 archive: MIST Quiz Bowl Topic 2 - Sudan Beyond the Headlines"
 sidebar:
   order: 2
+pagefind: false
+banner:
+  content: "2026 ARCHIVE: this page shows MIST 2026 material and is kept for reference only. It is not current. <a href='/'>Go to the 2027 rulebook</a> or <a href='/archive/2026/'>see the archive guide</a>."
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex
 ---
 
 ## Sudan Beyond the Headlines

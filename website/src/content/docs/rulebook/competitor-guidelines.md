@@ -5,34 +5,44 @@ sidebar:
   order: 3
 ---
 
-1. **Competitors are responsible for being prompt** at registration and their competition times. Failure to be on time may result in losing the chance to compete.
+## New in 2027: Sportsmanship
 
-2. MIST name badges and/or identification bands must be worn at all times. If a replacement is needed, see a MIST Representative immediately.
+Competitors must show respect, integrity, and good sportsmanship at all times, whatever the results. Unsportsmanlike conduct is not allowed. That includes cursing, harassment, bullying, intimidation, excessive pestering, antagonizing others, or reporting minor rule slips in a malicious or retaliatory way.
 
-3. **Be prompt in attending all workshops.** Competitors and their teams receive spirit points for attending the workshops they've chosen.
-   - Failure to appear at these workshops will cause the team to lose spirit points.
-   - Students must stay until the end of each workshop in order to be counted present.
+- Do not act to embarrass, provoke, disrupt, or create a hostile environment.
+- Report real rule concerns respectfully and in good faith to the right MIST officials. Do not use reports to target other competitors.
+- MIST officials may respond with point deductions, penalties, or disqualification.
 
-4. Each team **MUST** be accompanied by at least one coach.
-   - A coach can be a parent, a teacher, an administrator, or a sibling, or any trusted adult older than 21 years of age.
-   - At least one coach MUST be at the tournament with their team at all times and never leave the campus.
-   - If a coach has to leave, they must have a replacement.
-   - Please plan ahead and make sure the coach who will be accompanying your team is registered through MyMIST.
+## General Guidelines
 
-5. MIST participants may not leave the tournament venue without a registered coach from their own team or without the MIST Board's permission.
+1. Be on time for registration and your competition times. Being late can cost you the chance to compete.
 
-6. **No student is allowed to leave the tournament early** on any day. All teams/students must arrive on time and leave only when the tournament is over.
-   - If there is an important reason for a student to leave early, they must let MIST know no less than **seven (7) days** in advance.
-   - To obtain permission to leave early, contact your Regional Registration Headquarters.
-   - We reserve the right to allow/refuse a student from leaving early.
-   - Once MIST gives the student permission to leave early, they MUST let the team coach know that they are leaving and when they will return.
+2. Wear your MIST name badge or ID band at all times. If you need a replacement, see a MIST representative right away.
 
-7. Your region will use a variety of methods to connect with and contact you. These include, but are not limited to: Email, Instagram, Facebook, Twitter, the GetMistified app, Slack and/or Discord.
-   - Failure to read updates being sent will be on the competitor, not on the region.
+3. Be on time to every workshop. Competitors and teams earn points for the workshops they chose.
+   - Missing a workshop costs the team spirit points.
+   - Stay until the end of a workshop to count as present.
 
-8. Students who spectate must abide by gender segregation guidelines that have been set.
-   - Ex. Brothers are not permitted to spectate Sisters [Improv](/rulebook/brackets/improv/), [Nasheed](/rulebook/group-projects/nasheed-rap/) and [Quran](/rulebook/knowledge-quran/). The same rules apply for Sister spectators.
+4. Each team **must** be accompanied by at least one coach.
+   - A coach can be a parent, teacher, administrator, sibling, or any trusted adult over 21.
+   - At least one coach must be with the team at the tournament at all times and must not leave campus. If a coach has to leave, they need a replacement.
+   - Make sure your coach is registered through MyMIST.
 
-9. **Read the program and competition rules carefully.** Participants are required to follow the rules published in the Annual Competitions Rulebook published at www.getmistified.com. If you don't know, ASK!
+5. Participants may not leave the venue without both a registered coach from their team and the MIST Board's permission.
 
-10. Share ideas with others, help each other solve problems, make connections, and **HAVE FUN!**
+6. No student may leave the tournament early on any day.
+   - For an important reason, tell MIST at least **seven (7) days** ahead by contacting your Regional Headquarters.
+   - MIST may approve or deny the request.
+   - If it is approved, tell your team coach when you are leaving and when you will return.
+
+7. Your Region will contact you by email, Instagram, Facebook, Twitter, the GetMistified app, Slack, or Discord, among other ways. Read all updates your Region sends.
+
+8. Spectators must follow the gender segregation guidelines. For example, Brothers may not spectate Sisters Improv, Nasheed, and Qur'an, and vice versa.
+
+9. Read the program and the rules in the Annual Competitions Rulebook at getmistified.com. If you do not know, ask.
+
+10. Share ideas, help each other, make connections, and have fun.
+
+:::note[Source]
+Paraphrased from the Competitor Guidelines in the [official 2027 rulebook](https://www.getmistified.com/s/Rulebook2027NovemberReleaseFinalized.pdf#page=7).
+:::

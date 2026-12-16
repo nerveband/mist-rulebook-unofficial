@@ -5,27 +5,30 @@ sidebar:
   order: 4
 ---
 
-1. **Arrive on time or a little early.**
-   - If you arrive late, you will not be allowed entry into the room.
-   - Additionally, once inside the room, you will not be allowed to exit.
+1. **Tournament Directors decide which competitions are open to spectators.** For safety and venue capacity, a room is closed to spectators once it is full.
 
-2. Sit quietly and attentively.
+2. Arrive on time or a little early.
+   - Late arrivals are not allowed in.
+   - Once you are inside, you may not be allowed to leave.
 
-3. No audience members (whether coaches, parents, or others) are allowed to speak to the competitors during rounds.
-   - Please hold your comments and questions until a judge announces the conclusion of a round.
+3. Sit quietly and attentively, and stay seated during the competition.
 
-4. No talking or loud whispering during the competition.
+4. **Do not move furniture.** Only a tournament organizer moves chairs, desks, and similar items.
 
-5. If organizers suspect an audience member is communicating answers or clues to competitors, they will be asked to leave the room.
-   - This is also grounds for disqualification.
+5. Audience members (coaches, parents, and others) may not speak to competitors during rounds. Save comments and questions until a judge announces that the round is over.
 
-6. Remain seated during the competition (i.e. no walking about).
+6. No talking or loud whispering during the competition.
 
-7. No whistling, yelling, or other loud methods of congratulations should be done until after the question is answered or the round is completed.
-   - If a competitor is focused and ready, but becomes distracted, it can really throw off his/her performance.
+7. If organizers suspect someone is signaling answers or clues to a competitor, that person is asked to leave. This is also grounds for disqualification.
 
-8. **Turn off cell phones and other electronic devices.**
-   - No photography and/or filming.
+8. Whistling, yelling, or loud cheering is allowed only after a question is answered or the round ends. A distracted competitor can lose focus.
 
-9. Parents, coaches, and other supporters are more than welcome to attend [MIST Quiz Bowl](/rulebook/brackets/quiz-bowl/).
-   - Please check with your Regional Headquarters to confirm.
+9. Turn off cell phones and other electronic devices. **No photography or filming.**
+
+10. Parents, coaches, and supporters are welcome at MIST Quiz Bowl **after the preliminary games**. Confirm with your Regional Headquarters.
+
+11. These guidelines apply to everyone who attends a competition open to spectators.
+
+:::note[Source]
+Paraphrased from the Audience Guidelines in the [official 2027 rulebook](https://www.getmistified.com/s/Rulebook2027NovemberReleaseFinalized.pdf#page=6).
+:::

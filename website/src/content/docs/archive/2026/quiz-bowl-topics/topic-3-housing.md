@@ -1,8 +1,16 @@
 ---
-title: "Topic 3: Housing Inequality"
-description: "MIST Quiz Bowl Topic 3 - Where The Lines Are Drawn"
+title: "Topic 3: Housing Inequality (2026 archive)"
+description: "2026 archive: MIST Quiz Bowl Topic 3 - Where The Lines Are Drawn"
 sidebar:
   order: 3
+pagefind: false
+banner:
+  content: "2026 ARCHIVE: this page shows MIST 2026 material and is kept for reference only. It is not current. <a href='/'>Go to the 2027 rulebook</a> or <a href='/archive/2026/'>see the archive guide</a>."
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex
 ---
 
 ## Where The Lines Are Drawn: Housing and the Map of Inequality

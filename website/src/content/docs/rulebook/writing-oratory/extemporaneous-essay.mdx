@@ -3,6 +3,9 @@ title: Extemporaneous Essay
 description: Rules, procedures, and rubric for MIST Extemporaneous Essay competition
 sidebar:
   order: 1
+  badge:
+    text: Updated
+    variant: success
 ---
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
@@ -14,11 +17,18 @@ import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
   <span class="badge badge-type">Individual</span>
 </div>
 
-<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=38`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 38)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=46`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 46)
 </LinkButton>
 
-Competitors are allotted 60 minutes to compose a handwritten essay on a randomly selected topic related to the theme.
+<Aside type="caution" title="2027 Changes">
+- **Monitored technology is now allowed for research.** Electronic devices may be used, but **AI is not allowed**, devices are **monitored in the prep room**, and you must **consent to monitoring** of your device or face disqualification.
+- Topics are tied to the theme **or current events**.
+- The ballot now spells out citations: **+1 point** for each correctly cited optional reference and **-2 points** for each missing citation.
+- Conventions are scored as deductions (see ballot) rather than as a 10-point block.
+</Aside>
+
+Competitors are allotted 60 minutes to compose a handwritten essay on a randomly selected topic related to the theme or current events.
 
 ## Format
 In-Person
@@ -49,85 +59,27 @@ In-Person
    - Materials must be reviewed and approved by the Competition Moderator before the competition begins.
    - **No annotations permitted** (highlighting, underlining, post-its, margin notes).
 
-7. **Electronic device usage** is not permitted during the competition.
+7. **Electronic devices may be used for research.** AI use is **not allowed** and is monitored in the prep room.
+   - You must consent to monitoring and surveillance of your devices to compete. If you do not, you face disqualification.
 
 </Steps>
 
 ## Interactive Scoring Ballot
 
-<InteractiveBallot 
+Conventions are scored as deductions inside Section B: -1 per spelling error, -1 per punctuation error, -2 per grammar error, +1 per correctly cited optional reference, -2 per missing citation for a reference you used. Enter the net points as a deduction against the section scores.
+
+<InteractiveBallot
   criteria={[
-    {
-      name: "Technical",
-      section: "Section A: Technical (5 points)",
-      max: 5,
-      items: [
-        "Participant is on time for the competition",
-        "Participant stopped writing when time was called",
-        "No identifiers on submission aside from MIST ID"
-      ]
-    },
-    {
-      name: "Conventions",
-      section: "Section B: Content (60 points)",
-      max: 10,
-      description: "Deductions: -1 per spelling error, -1 per punctuation error, -2 per grammar error. Bonus: +1 per citation."
-    },
-    {
-      name: "Ideas and Development",
-      section: "Section B: Content (60 points)",
-      max: 20,
-      items: [
-        "Did the writer answer one of the topics with sufficient detail?",
-        "Did the writer take a unique approach when addressing the topic?",
-        "Did the writer stay on topic throughout the entire essay?",
-        "Was the main idea or message clear to the reader?"
-      ]
-    },
-    {
-      name: "Organization",
-      section: "Section B: Content (60 points)",
-      max: 15,
-      items: [
-        "Did the introduction grab attention with unique start, clear thesis, and concise supporting points?",
-        "Were adequate details, examples, and support provided for each supporting point?",
-        "Were paragraphs well-developed, each with their own main idea?",
-        "Did the conclusion link back to the introduction?"
-      ]
-    },
-    {
-      name: "Sentence Fluency",
-      section: "Section B: Content (60 points)",
-      max: 15,
-      items: [
-        "Did the writer vary sentence types (mixture of simple and complex sentences)?",
-        "Do most sentences begin with different words?",
-        "When read aloud, do the sentences flow well together?",
-        "Was there a logical progression of ideas?"
-      ]
-    },
-    {
-      name: "Word Choice",
-      section: "Section C: Style (35 points)",
-      max: 20,
-      items: [
-        "Did the writer use thoughtful adjectives to create more vivid imagery?",
-        "Did the writer use strong action verbs to support the essay's message?",
-        "Did the writer use precise nouns to help present a clear and distinct message?",
-        "Did the overall usage of words create color and texture in the writing?",
-        "Was it clear that this writer took risks with their word choice?"
-      ]
-    },
-    {
-      name: "Voice",
-      section: "Section C: Style (35 points)",
-      max: 15,
-      items: [
-        "Does the writer show passion about the topic?",
-        "Is the tone natural and consistent, reflecting original thinking and expression?",
-        "Does the writer capture a tone or mood with their words?"
-      ]
-    }
+    { name: "Technical", section: "Section A: Technical (5 pts)", max: 5, items: ["On time for the competition", "Stopped writing when time was called", "No identifiers on the submission other than the MIST ID"] },
+    { name: "Ideas and Development", section: "Section B: Content (60 pts)", max: 20, items: ["Answers one of the topics in sufficient detail", "Takes a unique approach", "Stays on topic", "Main idea is clear"] },
+    { name: "Organization", section: "Section B: Content (60 pts)", max: 20, items: ["Introduction grabs attention, with a clear thesis and supporting points", "Details and examples support each point", "Well-developed paragraphs", "Conclusion links back to the introduction"] },
+    { name: "Sentence Fluency", section: "Section B: Content (60 pts)", max: 20, items: ["Mix of simple and complex sentences", "Varied sentence openings", "Flows when read aloud", "Logical progression of ideas"] },
+    { name: "Word Choice", section: "Section C: Style (35 pts)", max: 20, items: ["Vivid adjectives, strong verbs, precise nouns", "Color and texture in the writing; willingness to take risks"] },
+    { name: "Voice", section: "Section C: Style (35 pts)", max: 15, items: ["Shows passion for the topic", "Natural, consistent tone that reflects original thinking", "Captures a tone or mood"] }
   ]}
   totalMax={100}
 />
+
+<Aside type="note" title="Source">
+Paraphrased from the official [MIST 2027 Rulebook](https://www.getmistified.com/s/Rulebook2027NovemberReleaseFinalized.pdf). The official ballot is the authority.
+</Aside>

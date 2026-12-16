@@ -1,0 +1,198 @@
+---
+title: STEM Symposium
+description: Rules, procedures, and rubric for the MIST 2027 STEM Symposium (formerly Science Fair)
+sidebar:
+  order: 4
+  badge:
+    text: New format
+    variant: tip
+---
+
+import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
+import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
+import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
+
+<div class="competition-badges">
+  <span class="badge badge-format">In-Person + online submission</span>
+  <span class="badge badge-team">Team (1-6)</span>
+  <span class="badge badge-early">Early Submission</span>
+</div>
+
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=111`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 111)
+</LinkButton>
+
+<Aside type="caution" title="2027 Changes: Science Fair is now STEM Symposium">
+- **New name and a conference-style format.** MIST says all posters are set up at the same time, with judges walking around for project interviews.
+- **A research strategy replaces the abstract.** It is a 4-page file on MyMIST two weeks early: 1 title page, up to 3 pages of content (with a 500-word abstract), and a works cited page, in MLA style. At least **5 sources** are needed.
+- **Engineering, product, and computational projects are welcome.** Your plan can use a design objective, a prototype, a simulation, an algorithm, or a data analysis, not only an experiment.
+- **Top 15 only.** If more than 15 teams register, a top 15 is chosen from the research strategies. Only those teams present.
+- **Poster only.** 5 to 7 minute talks cover the poster, results included. **No PowerPoint.**
+- **No reuse**: projects shown at earlier MIST tournaments or other competitions cannot be used.
+</Aside>
+
+Are you an aspiring scientist? Design, conduct, and share your own study with a panel of judges.
+
+## Format
+In-person, with an online early submission.
+
+## Submission Requirements
+
+**Early (2 weeks before the tournament, on MyMIST):** the research strategy, 4 pages or fewer.
+
+**On site:** a tri-fold poster, set up in the assigned space at the symposium, and your presentation of the poster with results.
+
+## Registration Guidelines
+
+1. A minimum of **one (1)** and a maximum of **six (6)** people can register.
+2. **One submission per MIST team or school.**
+
+## Procedure
+
+<Steps>
+
+1. Submit the **research strategy** two weeks before the tournament.
+   - 1 title page (MIST IDs of every member and the study title) and 1 Works Cited page. The research strategy itself, including a **500-word abstract**, is at most **3 pages**.
+   - It covers the research question or design objective, the hypothesis or intended outcome, and the methods and materials (or the design and development process for engineering, technology, or computational work).
+   - Results are not required at this point, but you may include them if you are done.
+
+2. If **more than 15 teams** register, a **top 15** is picked from the research strategies. Only these teams advance to present.
+
+3. Selected teams prepare a **poster**. The room is set up so posters are assembled and posted on site.
+
+4. Presentations are **5 to 7 minutes** and cover the poster, including results. **No PowerPoint.**
+
+5. Projects used at earlier MIST tournaments or other competitions cannot be reused.
+
+6. Each team must do its **own active research, design, or development work**.
+   - Active work can be experiments, surveys, questionnaires, testable products (prototypes, engineering designs, applied technology), or computational work (simulations, algorithms, models, data analysis).
+   - Compile and analyze results in the research strategy, or on the poster if finished after submission.
+   - Any surveys or questionnaires must be included in the presentation.
+   - Open the research strategy with a research question (or a design objective or problem statement for engineering, product, and computational work), and answer it by the end of the presentation.
+
+7. Cite at least **five (5) sources** in MLA format in the research strategy, with a works cited page that is separate from the bibliography required with your presentation and visual aids.
+
+8. Judging uses the official MIST STEM Symposium ballot.
+
+</Steps>
+
+## Checklist
+
+- [ ] Research strategy (4 pages or fewer, with the 500-word abstract and Works Cited page) uploaded to MyMIST two weeks before the tournament
+- [ ] Tri-fold poster ready to bring and set up on site (top 15 teams only)
+- [ ] Everything labeled with the MIST ID of every member and the competition name
+
+<Aside type="note" title="Ask your Regional HQ">
+The official ballot still refers to a "three-paneled display board", "three copies of the abstract", and an abstract of five pages or fewer. The procedure text above says four pages and a research strategy. The two do not fully match in the 2027 rulebook, so confirm the exact paperwork and poster size (the ballot lists at least 36 by 48 inches) with your region.
+</Aside>
+
+---
+
+## Interactive Scoring Ballot
+
+<InteractiveBallot 
+  criteria={[
+    {
+      name: "General Rules",
+      section: "Section A: Technical (10 points)",
+      max: 5,
+      items: [
+        "Submissions and display board were provided on time",
+        "All participants are present and on time",
+        "No identifiers aside from MIST IDs",
+        "Display board meets the minimum size on the official ballot (36 by 48 inches)",
+        "Presenters look credible and dressed for an interview",
+        "Presentation is 5 to 7 minutes, and Q&A is 3 minutes"
+      ]
+    },
+    {
+      name: "Abstract Rules",
+      section: "Section A: Technical (10 points)",
+      max: 5,
+      items: [
+        "Length and format follow the official ballot (12 pt Times New Roman, double spaced, 1 inch margins)",
+        "Bibliography includes all works cited",
+        "All citations are in MLA format"
+      ]
+    },
+    {
+      name: "Visual Aid",
+      section: "Section B: Presentation Components (20 points)",
+      max: 5,
+      items: [
+        "Visual aids typed, neat, and uncluttered",
+        "Display is logically organized",
+        "Presenter clearly ties the project to the visual aid",
+        "Display stands alone: the study can be understood without the competitor"
+      ]
+    },
+    {
+      name: "Introduction, Body & Conclusion",
+      section: "Section B: Presentation Components (20 points)",
+      max: 15,
+      items: [
+        "Introduction grabs attention and states the topic",
+        "Effective signposting, internal summaries, and transitions",
+        "Adequate time for each section within 5 to 7 minutes",
+        "Conclusion ties it together with a note of finality"
+      ]
+    },
+    {
+      name: "Scientific Thought",
+      section: "Section C: Research (40 points)",
+      max: 25,
+      items: [
+        "Original testable question that can be measured quantitatively",
+        "Scientific method followed",
+        "Original, measurable hypothesis",
+        "Quantitative data that answers the question",
+        "All variables identified",
+        "Multiple trials where needed",
+        "Data clearly interpreted, conclusions based on data"
+      ]
+    },
+    {
+      name: "Thoroughness",
+      section: "Section C: Research (40 points)",
+      max: 15,
+      items: [
+        "Question is original and the competitor's own",
+        "Competitor collected all the data",
+        "Can explain problems that came up",
+        "Relates the work to the literature",
+        "Study completed or at a logical stopping point"
+      ]
+    },
+    {
+      name: "Analysis and Content",
+      section: "Section D: Analysis and Content (20 points)",
+      max: 20,
+      items: [
+        "Question answered clearly",
+        "Informative, pertinent, and documented content",
+        "Logic, facts, examples, expert opinion, and scientific literature",
+        "Within the scope of the competitors' ability",
+        "Original approach and hypothesis, with initiative in design"
+      ]
+    },
+    {
+      name: "Research Proposal",
+      section: "Section E: Research Proposal (10 points)",
+      max: 10,
+      items: [
+        "Maximum of 4 pages",
+        "Abstract has at least 5 cited sources",
+        "Works Cited page in MLA style",
+        "Active research conducted, results compiled and analyzed",
+        "Research question is answered through the paper"
+      ]
+    }
+  ]}
+  bonusLabel="Topic relevant to the theme"
+  bonusValue={3}
+  totalMax={100}
+/>
+
+<Aside type="note" title="Source">
+Paraphrased from the official [MIST 2027 Rulebook](https://www.getmistified.com/s/Rulebook2027NovemberReleaseFinalized.pdf). The official ballot is the authority.
+</Aside>

@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
+import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
 import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
 
 <div class="competition-badges">
@@ -14,9 +15,14 @@ import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
   <span class="badge badge-early">Early Submission</span>
 </div>
 
-<LinkButton href={`https://www.getmistified.com/s/Final-Draft-Rulebook-2026-KT-Update.pdf#page=99`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 99)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=121`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 121)
 </LinkButton>
+
+<Aside type="caution" title="2027 Changes">
+- **No major rule changes from 2026.** Posts must be made leading up to the deadline, and the platform must address the audience. Instagram and TikTok are both still named in the rulebook.
+- Submit your platform link and typed statement two weeks before the tournament.
+</Aside>
 
 Take your online social habits to the next level by creating a social media presence for your MIST team! Showcase your content strategy and digital marketing skills.
 

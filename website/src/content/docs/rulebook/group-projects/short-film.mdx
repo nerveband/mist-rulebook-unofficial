@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
+import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
 import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
 
 <div class="competition-badges">
@@ -14,9 +15,14 @@ import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
   <span class="badge badge-early">Early Submission</span>
 </div>
 
-<LinkButton href={`https://www.getmistified.com/s/Final-Draft-Rulebook-2026-KT-Update.pdf#page=95`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 95)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=116`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 116)
 </LinkButton>
+
+<Aside type="caution" title="2027 Changes">
+- **No major rule changes from 2026.** The one-page explanation and written statement rules are reworded but the same: film link, entry form, and a 500-word statement two weeks early.
+- The ballot's Acting and Story sections now show point values (10 and 25).
+</Aside>
 
 Create an original short film that reflects this year's theme. Showcase your filmmaking skills in directing, cinematography, editing, and storytelling.
 

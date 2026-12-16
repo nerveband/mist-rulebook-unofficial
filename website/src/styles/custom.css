@@ -106,9 +106,9 @@ html, body {
 	overflow-x: hidden;
 }
 
-/* Hero section with water theme background - full width */
+/* Hero section for the 2027 theme (The Oath of Time): deep navy with a gold glow, no photo - full width */
 .hero {
-	background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url('/water-theme-2026.jpg');
+	background-image: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.28), transparent 45%), linear-gradient(135deg, #0b1d33 0%, #14304f 55%, #1d3f5c 100%);
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;

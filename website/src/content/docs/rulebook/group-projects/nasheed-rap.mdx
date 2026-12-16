@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
+import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
 import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
 
 <div class="competition-badges">
@@ -13,9 +14,15 @@ import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
   <span class="badge badge-team">Team (1-6)</span>
 </div>
 
-<LinkButton href={`https://www.getmistified.com/s/Final-Draft-Rulebook-2026-KT-Update.pdf#page=87`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 87)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=107`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 107)
 </LinkButton>
+
+<Aside type="caution" title="2027 Changes">
+- **No early submission.** Only three printed copies of your lyrics on site.
+- Rhythm tools are limited to the open-ended **daf** and vocal percussion (beatboxing). The 2026 "if students feel comfortable" wording is gone.
+- Copying tones, lyrics, or tunes from existing artists means competitors **may** be disqualified (2026 said it was grounds for disqualification).
+</Aside>
 
 Calling all aspiring singers! Write unique lyrics and use your voice to inspire others through original Islamic nasheed or rap performance.
 

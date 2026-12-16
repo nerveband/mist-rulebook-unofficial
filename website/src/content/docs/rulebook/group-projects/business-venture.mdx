@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
+import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
 import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
 
 <div class="competition-badges">
@@ -14,9 +15,14 @@ import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
   <span class="badge badge-early">Early Submission</span>
 </div>
 
-<LinkButton href={`https://www.getmistified.com/s/Final-Draft-Rulebook-2026-KT-Update.pdf#page=82`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 82)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=98`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 98)
 </LinkButton>
+
+<Aside type="caution" title="2027 Changes">
+- **No major rule changes from 2026.** The ballot now lists the Q&A as **2 minutes** inside the 5 to 7 minute window (the 2026 page said 3).
+- Judges still ask "Would I invest in this company?" A venture tied to the theme can earn bonus points.
+</Aside>
 
 Pitch your innovative business idea to a panel of judges. Create a comprehensive business plan that reflects this year's theme and demonstrate your entrepreneurial vision.
 
@@ -115,7 +121,7 @@ The questions in each section are guides. Teams don't need to answer all questio
       max: 10,
       items: [
         "Presenter(s) are on time for competition",
-        "Presentation is 5-7 minutes, with 3 minutes for Q&A",
+        "Presentation is 5 to 7 minutes, with 2 minutes of that for Q&A",
         "No identifiers aside from MIST ID",
         "Presenter(s) look credible and dressed for interview"
       ]

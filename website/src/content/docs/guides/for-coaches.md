@@ -7,6 +7,15 @@ sidebar:
 
 Everything you need to know as a MIST team coach.
 
+## 2027 Updates for Coaches
+
+- **Read [What's New in 2027](/changes/2027/)** with your team early. Debate, Quiz Bowl, the arts ballots, and Science Fair (now [STEM Symposium](/rulebook/group-projects/stem-symposium/)) changed.
+- **New early submission:** [Photography](/rulebook/arts/photography/), due two weeks before the tournament.
+- **Humanitarian Service** is closed to registration until MIST names a charity partner.
+- **Sports:** only [Basketball](/rulebook/sports/basketball/) is in the 2027 rulebook. Ask your Regional HQ about any local pilot sports.
+- **Coach role (from MIST):** meet with your team regularly, hold training sessions, give feedback on submissions, and mentor. See [Who Can Participate](/participate/) for eligibility, dress code, and Nationals qualification.
+- **Nationals:** competitors who place in the Top 5 of a National-level competition at regionals are invited.
+
 ## Coach Requirements
 
 - Must be **21 years of age or older**

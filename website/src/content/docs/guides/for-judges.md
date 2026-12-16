@@ -60,15 +60,22 @@ Most competitions use a **100-point scale** with sections:
 ### Overtime Consequences
 - Exceeding time (after grace period) = **ranked last** in round
 
+## 2027 Judging Notes
+
+- **[Debate](/rulebook/brackets/debate/)** is Public Forum. Flow arguments, judge the round as debated, and rank speakers 1 to 4 with no ties.
+- **[Oratory](/rulebook/writing-oratory/original-oratory/) and [Spoken Word](/rulebook/writing-oratory/spoken-word/):** memorization is required, and the ballots tell you what to deduct if the piece is not memorized.
+- Monitored devices are allowed for some competitions, but never AI.
+
 ## Ballot Overview by Competition Type
 
 ### Arts Competitions ([2D](/rulebook/arts/2d-art/), [3D](/rulebook/arts/3d-art/), [Digital](/rulebook/arts/digital-art/), [Fashion](/rulebook/arts/fashion-design/), [Photography](/rulebook/arts/photography/))
 - Section A: Technical (5 pts)
 - Section B: Production Quality (30 pts)
-- Section C: Presentation Quality (40 pts)
-- Section D: Application of Theme (25 pts)
+- Section C: Presentation Quality (30 pts)
+- Section D: Application of Theme (20 pts)
+- Section E: Interview (15 pts)
 
-**Note**: Pre-interview scoring cap at 80 points. Only top 15 interviewed can score above 80.
+**Note**: In 2027, Sections A to D total 85 points before the interview, and the 15 interview points are added for finalists. The 2026 cap of 80 is gone. See the [Arts](/rulebook/arts/) pages.
 
 ### Oratory Competitions ([Extemp Speaking](/rulebook/writing-oratory/extemporaneous-speaking/), [Original Oratory](/rulebook/writing-oratory/original-oratory/))
 - Section A: Technical (10 pts)
@@ -97,12 +104,11 @@ Most competitions use a **100-point scale** with sections:
 
 ### General
 1. Review specific competition tie-breaker rules
-2. For debates: Use opponent strength scores, then speaker rankings
+2. For debate seeding (2027 Public Forum): strength of schedule, then speaking performance, then judges' deliberation
 3. For other competitions: Use designated tie-breaker criteria on ballot
 
-### Quran Memorization (2026)
-- Tie-breaker section included on ballot
-- Can break up to 5-way ties
+### Quran Memorization (2027)
+- The tiebreaker is now an overall performance score. See [Quran Memorization](/rulebook/knowledge-quran/quran-memorization/).
 
 ## Conduct Standards
 

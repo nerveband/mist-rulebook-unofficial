@@ -3,6 +3,9 @@ title: Improv
 description: Rules and format for MIST Improv competition
 sidebar:
   order: 4
+  badge:
+    text: Updated
+    variant: success
 ---
 
 import { Aside, Steps, Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
@@ -15,9 +18,14 @@ import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
   <span class="badge badge-type">Gender Segregated</span>
 </div>
 
-<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=79`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 79)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=93`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 93)
 </LinkButton>
+
+<Aside type="caution" title="2027 Changes">
+- **Small wording changes only.** The "maximum of 2 minutes of prep time per team" line was removed. The host announces prep and presentation limits for each game.
+- The Technical Performance ballot line now asks about **Islamic guidelines and MIST guidelines of proper conduct and speech**, and whether the performance was offensive or inappropriate if not.
+</Aside>
 
 ## Format
 In-Person
@@ -83,7 +91,6 @@ In the event that 4 teams or fewer register for Improv, one or more rounds can b
     - At the end of each game, judges will take a moment to write their scores, and they will also be allowed 2 minutes per team to ask questions if necessary.
     - Then, the subsequent game will begin.
 4. All teams will have equal playing time, and they will all play the same games.
-    - All games will have a maximum of 2 minutes of prep time per team.
 5. This competition will be moderated by a host.
     - The host will make introductions, announce the rules and explain the game.
 6. The rules for each game will differ. While more prompt examples can be found at http://improvencyclopedia.org , examples of improv games (by no means an exhaustive list) can be found below:
@@ -140,7 +147,7 @@ In the event that 4 teams or fewer register for Improv, one or more rounds can b
         "How well did the performers adhere to the rules of the games?",
         "Did their act reflect the given prompts?",
         "Did they perform within the time limits?",
-        "Did the performance adhere to the MIST Honor Code and guidelines?",
+        "Did the performance adhere to Islamic guidelines and MIST guidelines of proper conduct and speech? If not, was it offensive or inappropriate?",
         "If not, was the performance offensive or inappropriate?"
       ]
     },

@@ -6,15 +6,22 @@ sidebar:
 ---
 
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
+import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
 
 <div class="competition-badges">
   <span class="badge badge-format">In-Person</span>
   <span class="badge badge-team">Team (5-10)</span>
 </div>
 
-<LinkButton href={`https://www.getmistified.com/s/Final-Draft-Rulebook-2026-KT-Update.pdf#page=102`} target="_blank" icon="external" variant="secondary">
-  View Official PDF (Page 102)
+<LinkButton href={`${OFFICIAL_RULEBOOK_URL}#page=127`} target="_blank" icon="external" variant="secondary">
+  View Official 2027 Rulebook (PDF page 127)
 </LinkButton>
+
+<Aside type="caution" title="2027 Changes">
+- **Basketball is the only sport in the 2027 rulebook.** Regional pilots from 2026 (such as Nashville volleyball and soccer) are not listed. See the [2026 archive](/archive/2026/regions/nashville/) and ask your Regional HQ before assuming any pilot returns.
+- Rules are otherwise the same as 2026. A 2026 note on this site said the clock stops on a time-out "during the first 18 minutes". The official text says the **first 13 minutes** of each 15-minute half, and this page now matches it.
+- Tournament directors may change game times and switch the bracket to **round-robin, single-elimination, or double-elimination** because of venue limits.
+</Aside>
 
 If shooting hoops and hearing your sneakers squeak on the court is your thing, basketball is the perfect sport to get your blood pumping and adrenaline rushing.
 
@@ -58,7 +65,7 @@ MIST follows **standard high school basketball rules** (offense: traveling, doub
 
 6. Clock runs **non-stop until final 2 minutes** of each half.
    - During last 2 minutes, clock stops on all whistles
-   - Official/team time-out stops clock during first 18 minutes
+   - Official/team time-out stops clock during first 13 minutes
 
 7. Each team may need **one person at scorer's table** to operate clock and keep score.
    - Forfeit may result if team doesn't comply
@@ -104,6 +111,8 @@ MIST follows **standard high school basketball rules** (offense: traveling, doub
 20. **Top three regional teams** eligible to compete at National tournament.
 
 21. All competitors must have **registered and competed at Regional** to be eligible for Nationals.
+
+22. Because of venue and schedule limits, tournament directors may adjust game times and may run the bracket as **round-robin, single-elimination, or double-elimination**.
 
 </Steps>
 
