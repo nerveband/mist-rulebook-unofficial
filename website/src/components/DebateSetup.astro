@@ -1,0 +1,121 @@
+---
+// Public Forum practice setup: coin toss and choices (2027 Debate rule 16) and a random practice resolution.
+---
+
+<section class="mist-tool pf-setup" aria-label="Public Forum practice setup">
+	<div class="ps-names">
+		<label><span>First team</span><input data-team="0" value="Team 1" /></label>
+		<label><span>Second team</span><input data-team="1" value="Team 2" /></label>
+	</div>
+
+	<div class="row">
+		<button type="button" class="primary" data-act="toss">Toss the coin</button>
+		<button type="button" data-act="draw">Draw a resolution</button>
+	</div>
+
+	<div class="ps-step" data-step="winner" hidden>
+		<p class="ps-q"></p>
+		<div class="row">
+			<button type="button" data-pick="order:first">Speak first</button>
+			<button type="button" data-pick="order:second">Speak second</button>
+			<button type="button" data-pick="side:for">Argue for</button>
+			<button type="button" data-pick="side:against">Argue against</button>
+		</div>
+	</div>
+
+	<div class="ps-step" data-step="loser" hidden>
+		<p class="ps-q"></p>
+		<div class="row ps-loser"></div>
+	</div>
+
+	<div class="ps-result" aria-live="polite"></div>
+	<blockquote class="ps-res" hidden></blockquote>
+</section>
+
+<script>
+	import { RESOLUTIONS } from '../data/competitions2027';
+
+	const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+	document.querySelectorAll<HTMLElement>('.pf-setup').forEach((root) => {
+		const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+		const names = () => [...root.querySelectorAll<HTMLInputElement>('.ps-names input')].map((i, n) => esc(i.value.trim() || `Team ${n + 1}`));
+		const stepW = $<HTMLElement>('[data-step="winner"]');
+		const stepL = $<HTMLElement>('[data-step="loser"]');
+		const result = $<HTMLElement>('.ps-result');
+		const res = $<HTMLElement>('.ps-res');
+		let winner = 0;
+		let lastRes = -1;
+
+		const finish = (order: Record<number, 'first' | 'second'>, side: Record<number, 'for' | 'against'>) => {
+			const n = names();
+			const a = order[0] === 'first' ? 0 : 1;
+			const b = 1 - a;
+			const sideText = (t: number) => (side[t] === 'for' ? 'for' : 'against');
+			result.innerHTML = `<p><strong>Team A: ${n[a]}</strong>, speaks first, argues ${sideText(a)}.<br><strong>Team B: ${n[b]}</strong>, speaks second, argues ${sideText(b)}.</p>`;
+			stepL.hidden = true;
+			window.dispatchEvent(new CustomEvent('mist:pf-teams', { detail: { A: n[a], B: n[b], sideA: sideText(a), sideB: sideText(b) } }));
+		};
+
+		$('[data-act="toss"]').addEventListener('click', () => {
+			winner = crypto.getRandomValues(new Uint8Array(1))[0] % 2;
+			const n = names();
+			result.innerHTML = '';
+			stepL.hidden = true;
+			stepW.hidden = false;
+			stepW.querySelector('.ps-q')!.innerHTML = `${n[winner]} wins the toss. Pick one:`;
+		});
+
+		stepW.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-pick]'); if (!b) return;
+			const [kind, val] = b.dataset.pick!.split(':');
+			const loser = 1 - winner;
+			const n = names();
+			stepW.hidden = true;
+			stepL.hidden = false;
+			const other = kind === 'order'
+				? [['side:for', 'Argue for'], ['side:against', 'Argue against']]
+				: [['order:first', 'Speak first'], ['order:second', 'Speak second']];
+			stepL.querySelector('.ps-q')!.innerHTML = `${n[winner]} chose to ${b.textContent!.toLowerCase()}. ${n[loser]} picks:`;
+			stepL.querySelector('.ps-loser')!.innerHTML = other.map(([p, l]) => `<button type="button" data-pick="${p}">${l}</button>`).join('');
+			stepL.dataset.first = `${kind}:${val}`;
+		});
+
+		stepL.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-pick]'); if (!b) return;
+			const loser = 1 - winner;
+			const order: Record<number, 'first' | 'second'> = {};
+			const side: Record<number, 'for' | 'against'> = {};
+			const apply = (pick: string, team: number) => {
+				const [kind, val] = pick.split(':');
+				if (kind === 'order') { order[team] = val as 'first' | 'second'; order[1 - team] = val === 'first' ? 'second' : 'first'; }
+				else { side[team] = val as 'for' | 'against'; side[1 - team] = val === 'for' ? 'against' : 'for'; }
+			};
+			apply(stepL.dataset.first!, winner);
+			apply(b.dataset.pick!, loser);
+			finish(order, side);
+		});
+
+		$('[data-act="draw"]').addEventListener('click', () => {
+			let i = lastRes;
+			while (i === lastRes) i = crypto.getRandomValues(new Uint8Array(1))[0] % RESOLUTIONS.length;
+			lastRes = i;
+			res.hidden = false;
+			res.textContent = RESOLUTIONS[i];
+		});
+	});
+</script>
+
+<style>
+	.ps-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }
+	.ps-names label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
+	.ps-names input {
+		font: inherit; min-height: 44px; padding: 0 0.6rem;
+		border: 1px solid var(--sl-color-gray-4); border-radius: 0.4rem;
+		background: var(--sl-color-bg); color: var(--sl-color-white);
+	}
+	.ps-step { margin-top: 1rem; }
+	.ps-q { font-weight: 600; margin: 0 0 0.5rem !important; }
+	.ps-result :global(p) { margin: 1rem 0 0; line-height: 1.6; }
+	.ps-res { margin: 1rem 0 0 !important; font-size: 1.05rem; }
+</style>

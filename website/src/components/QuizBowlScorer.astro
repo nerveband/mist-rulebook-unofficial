@@ -25,6 +25,12 @@
 	</div>
 	<p class="qb-hint status" role="status"></p>
 
+	<div class="qb-buzz">
+		<label class="qb-buzz-on"><input type="checkbox" /> Buzzer</label>
+		<p class="qb-buzz-msg" aria-live="assertive" hidden></p>
+		<button type="button" data-act="nextq" hidden>Next question</button>
+	</div>
+
 	<div class="qb-teams"></div>
 
 	<div class="row qb-foot">
@@ -68,6 +74,46 @@
 		let teams: Team[] = [{ name: 'Team 1', score: 0 }, { name: 'Team 2', score: 0 }, { name: 'Team 3', score: 0 }];
 		let events: Ev[] = [];
 		let bonusFor = -1;
+		const KEYS = ['a', 'l', 'z', 'm'];
+		let buzzOn = false;
+		let locked = -1;
+		const out = new Set<number>();
+		let tick: number | undefined;
+		let left = 0;
+		let ctx: AudioContext | undefined;
+		const buzzMsg = $<HTMLElement>('.qb-buzz-msg');
+		const nextBtn = $<HTMLButtonElement>('[data-act="nextq"]');
+		const beep = (hz: number, ms: number) => {
+			try {
+				ctx ??= new AudioContext();
+				const o = ctx.createOscillator(); const g = ctx.createGain();
+				o.frequency.value = hz; g.gain.value = 0.08; o.connect(g).connect(ctx.destination);
+				o.start(); o.stop(ctx.currentTime + ms / 1000);
+			} catch {}
+		};
+		const stopClock = () => { if (tick) clearInterval(tick); tick = undefined; };
+		const say = (s: string) => { buzzMsg.textContent = s; };
+		const setAttempt = (n: 1 | 2) => { (root.querySelector(`input[name="qb-attempt"][value="${n}"]`) as HTMLInputElement).checked = true; };
+		const openMsg = () => {
+			const keys = teams.map((tm, i) => `${tm.name}: ${KEYS[i].toUpperCase()}`).join(', ');
+			return out.size ? `Buzzers open for the other teams. Second attempt is half value.` : `Buzzers open. Keys: ${keys}.`;
+		};
+		const newQuestion = () => { stopClock(); locked = -1; out.clear(); setAttempt(1); if (buzzOn) say(openMsg()); renderHint(); renderTeams(); };
+		const buzz = (i: number) => {
+			if (!buzzOn || locked >= 0 || out.has(i) || out.size >= 2 || !teams[i]) return;
+			locked = i;
+			setAttempt(out.size ? 2 : 1);
+			beep(880, 180);
+			left = 10;
+			say(`${teams[i].name} buzzed. ${left} seconds to answer.`);
+			stopClock();
+			tick = window.setInterval(() => {
+				left -= 1;
+				if (left > 0) say(`${teams[i].name} buzzed. ${left} seconds to answer.`);
+				else { stopClock(); beep(330, 400); say(`Time. Score ${teams[i].name}'s answer.`); }
+			}, 1000);
+			renderHint(); renderTeams();
+		};
 		try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s?.teams?.length) { teams = s.teams; events = s.events || []; } } catch {}
 
 		const round = () => ROUNDS[stageSel.value].find((r) => r.id === roundSel.value)!;
@@ -91,9 +137,10 @@
 		const renderTeams = () => {
 			const r = round();
 			teamsEl.innerHTML = teams.map((t, i) => `
-				<div class="qb-team${bonusFor === i ? ' has-bonus' : ''}">
+				<div class="qb-team${bonusFor === i ? ' has-bonus' : ''}${buzzOn && locked === i ? ' buzzed' : ''}${buzzOn && (out.has(i) || (locked >= 0 && locked !== i)) ? ' locked' : ''}">
 					<input class="qb-name" aria-label="Team name" value="${t.name.replace(/"/g, '&quot;')}" data-i="${i}" />
 					<div class="qb-score" aria-live="polite">${t.score}</div>
+					${buzzOn ? `<button type="button" class="qb-buzzbtn" data-do="buzz" data-i="${i}" ${locked >= 0 || out.has(i) || out.size >= 2 ? 'disabled' : ''}>Buzz <kbd>${KEYS[i].toUpperCase()}</kbd></button>` : ''}
 					<div class="qb-btns">
 						<button type="button" class="ok" data-do="right" data-i="${i}">Right</button>
 						<button type="button" class="no" data-do="wrong" data-i="${i}">Wrong</button>
@@ -109,7 +156,9 @@
 
 		teamsEl.addEventListener('click', (e) => {
 			const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-do]'); if (!b) return;
-			const i = Number(b.dataset.i); const r = round(); const v = value();
+			const i = Number(b.dataset.i);
+			if (b.dataset.do === 'buzz') { buzz(i); return; }
+			const r = round(); const v = value();
 			const pts = attempt() === 2 && r.half ? v / 2 : v;
 			const tag = `${r.label.split(' (')[0]}, ${v}${attempt() === 2 ? ', 2nd try' : ''}`;
 			if (b.dataset.do === 'right') { add(i, pts, tag); bonusFor = r.bonus ? i : -1; }
@@ -117,6 +166,15 @@
 			if (b.dataset.do === 'bonus' && r.bonus) { add(i, r.bonus(v), `bonus, ${tag}`); bonusFor = -1; }
 			if (b.dataset.do === 'remove') { teams.splice(i, 1); events = events.filter((x) => x.team !== i).map((x) => ({ ...x, team: x.team > i ? x.team - 1 : x.team })); bonusFor = -1; }
 			if (b.dataset.do !== 'wrong') (root.querySelector('input[name="qb-attempt"][value="1"]') as HTMLInputElement).checked = true;
+			if (buzzOn && (b.dataset.do === 'right' || b.dataset.do === 'wrong')) {
+				stopClock();
+				if (b.dataset.do === 'right') { locked = -1; out.clear(); say(r.bonus ? `Correct. Read the bonus for ${teams[i].name}, then press Next question.` : 'Correct. Press Next question.'); }
+				else {
+					out.add(i); locked = -1;
+					if (out.size >= 2) say('Dead question. Press Next question.');
+					else { setAttempt(2); say(openMsg()); }
+				}
+			}
 			renderHint(); renderTeams();
 		});
 		teamsEl.addEventListener('change', (e) => {
@@ -130,6 +188,18 @@
 		$('[data-act="add"]').addEventListener('click', () => { if (teams.length < 4) { teams.push({ name: `Team ${teams.length + 1}`, score: 0 }); renderTeams(); } });
 		$('[data-act="undo"]').addEventListener('click', () => { const e = events.pop(); if (e && teams[e.team]) teams[e.team].score -= e.delta; bonusFor = -1; renderTeams(); });
 		$('[data-act="reset"]').addEventListener('click', () => { teams.forEach((t) => (t.score = 0)); events = []; bonusFor = -1; renderTeams(); });
+		const toggle = $<HTMLInputElement>('.qb-buzz-on input');
+		toggle.addEventListener('change', () => {
+			buzzOn = toggle.checked; buzzMsg.hidden = !buzzOn; nextBtn.hidden = !buzzOn;
+			newQuestion();
+		});
+		nextBtn.addEventListener('click', newQuestion);
+		document.addEventListener('keydown', (e) => {
+			if (!buzzOn || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+			if ((e.target as HTMLElement).closest('input, select, textarea, [contenteditable]')) return;
+			const i = KEYS.indexOf(e.key.toLowerCase());
+			if (i >= 0 && i < teams.length) { e.preventDefault(); buzz(i); }
+		});
 		fillRounds();
 	});
 </script>
@@ -167,6 +237,15 @@
 	.qb-teams :global(.no) { border-color: var(--sl-color-gray-3) !important; }
 	.qb-teams :global(.qb-x) { background: transparent !important; border: 0 !important; color: var(--sl-color-gray-3) !important; align-self: flex-start; padding-left: 0 !important; font-size: 0.9rem !important; }
 	.qb-foot { margin-top: 0.75rem; }
+	.qb-buzz { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 0.75rem; }
+	.qb-buzz > * { margin: 0 !important; }
+	.qb-buzz-on { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 44px; font-weight: 600; }
+	.qb-buzz-on input { accent-color: var(--sl-color-accent); width: 1.1rem; height: 1.1rem; }
+	.qb-buzz-msg { flex: 1 1 16rem; font-weight: 600; }
+	.qb-teams :global(.qb-team.buzzed) { border-color: var(--sl-color-accent); box-shadow: 0 0 0 4px var(--sl-color-accent-low); }
+	.qb-teams :global(.qb-team.locked) { opacity: 0.55; }
+	.qb-teams :global(.qb-buzzbtn) { min-height: 56px; font-size: 1.1rem !important; font-weight: 700; }
+	.qb-teams :global(.qb-buzzbtn kbd) { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; border: 1px solid var(--sl-color-gray-4); border-radius: 0.25rem; padding: 0 0.3rem; margin-left: 0.35rem; }
 	.qb-log-wrap { margin-top: 0.75rem; }
 	.qb-log-wrap summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 	.qb-log { font-size: 0.95rem; color: var(--sl-color-gray-2); }

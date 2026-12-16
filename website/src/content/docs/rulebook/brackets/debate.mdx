@@ -11,6 +11,7 @@ sidebar:
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
 import DebateTimer from '../../../../components/DebateTimer.astro';
+import DebateSetup from '../../../../components/DebateSetup.astro';
 
 <div class="competition-badges">
   <span class="badge badge-bracket">Bracket</span>
@@ -133,6 +134,12 @@ Each team also has **3 minutes of prep time** in total.
 - **Summary (2 min):** explain the major issues in the debate and why you are currently winning.
 - **Final Focus (2 min):** explain why you won, covering the major clashes, the arguments that held up, and whether evidence was refuted. Weigh the issues for the judge. **No new arguments**: the judge disregards them.
 - **Crossfire and Grand Crossfire (3 min):** teams question each other directly. Team A asks the first question in each crossfire. After that there is no set order or limit. Stay respectful, and use the time to clarify or to weaken the opponent's argument.
+
+## Practice Round Setup
+
+Toss the coin, make the rule 16 choices, and draw a resolution. The result carries into the timer below.
+
+<DebateSetup />
 
 ## Practice Round Timer
 

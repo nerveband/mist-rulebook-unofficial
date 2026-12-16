@@ -15,7 +15,9 @@ MIST's rulebook page lists three resolutions for the 2027 season. Debate is now 
 2. **Resolved: European members of the North Atlantic Treaty Organization should ratify the Treaty on the Prohibition of Nuclear Weapons.**
 3. **Resolved: The People's Republic of China should substantially reduce its international extraction of natural resources.**
 
-Topics may be repeated across rounds (for example, Preliminary 1 and 2 may use the same topic).
+:::caution[One resolution or several?]
+MIST's rulebook page says topics may be repeated across rounds (for example, Preliminary 1 and 2 may use the same topic), which suggests different rounds can use different topics. Rule 15 in the rulebook PDF says all rounds in a tournament use a single resolution from the shortlist. Ask your Regional HQ which applies, and prepare all three.
+:::
 
 :::note[Regionals and Nationals]
 The 2027 rulebook covers both regional tournaments and Nationals. MIST says the format in the rulebook is how each competition runs at Nationals, and anything not explicitly changed stays the same from regionals to Nationals. Watch the [MIST rulebook page](https://www.getmistified.com/rulebook) for any updates.

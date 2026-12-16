@@ -11,6 +11,7 @@ sidebar:
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
 import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
+import WordCounter from '../../../../components/WordCounter.astro';
 
 <div class="competition-badges">
   <span class="badge badge-virtual">Virtual</span>
@@ -110,6 +111,10 @@ Online
 3. Do you feel you conveyed the theme well? How did you do so?
 
 ---
+
+## Word Count Check
+
+<WordCounter preset="po-exp" presets={['po-exp', 'po-int']} />
 
 ## Interactive Scoring Ballot
 

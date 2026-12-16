@@ -11,6 +11,7 @@ sidebar:
 import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
 import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
+import WordCounter from '../../../../components/WordCounter.astro';
 
 <div class="competition-badges">
   <span class="badge badge-virtual">Virtual</span>
@@ -72,6 +73,10 @@ Online
 9. Competitors will be judged according to the Prepared Essay Ballot.
 
 </Steps>
+
+## Word Count Check
+
+<WordCounter preset="pe" lock />
 
 ## Checklist
 

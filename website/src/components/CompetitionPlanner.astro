@@ -30,9 +30,11 @@ import { CATEGORIES } from '../data/competitions2027';
 		<h3>Your plan</h3>
 		<ul class="picks"></ul>
 		<div class="alerts"></div>
+		<label class="pl-date"><span>Tournament date</span><input type="date" /></label>
 		<div class="early"></div>
 		<div class="row">
 			<button type="button" class="primary" data-act="copy">Copy share link</button>
+			<button type="button" data-act="ics" hidden>Add deadlines to calendar</button>
 			<button type="button" data-act="print">Print</button>
 			<button type="button" data-act="reset">Clear</button>
 			<span class="status" role="status"></span>
@@ -42,14 +44,22 @@ import { CATEGORIES } from '../data/competitions2027';
 </section>
 
 <script>
-	import { CATEGORIES } from '../data/competitions2027';
+	import { CATEGORIES, DATE_KEY } from '../data/competitions2027';
 	const KEY = 'mist-2027-planner';
+	const DAY = 86400000;
+	const parse = (s: string) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+	const ymd = (d: Date) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+	const nice = (d: Date) => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 
 	document.querySelectorAll<HTMLElement>('.planner').forEach((root) => {
 		const picks = root.querySelector('.picks')!;
 		const alerts = root.querySelector('.alerts')!;
 		const early = root.querySelector('.early')!;
 		const status = root.querySelector('.status')!;
+		const dateIn = root.querySelector<HTMLInputElement>('.pl-date input')!;
+		const icsBtn = root.querySelector<HTMLButtonElement>('[data-act="ics"]')!;
+		dateIn.value = localStorage.getItem(DATE_KEY) || '';
+		const dueDate = () => (dateIn.value ? new Date(parse(dateIn.value).getTime() - 14 * DAY) : null);
 
 		const read = () => {
 			const out: Record<string, string> = {};
@@ -94,21 +104,42 @@ import { CATEGORIES } from '../data/competitions2027';
 			alerts.innerHTML = msgs.map((m) => `<p class="alert">${m}</p>`).join('');
 
 			const due = chosen.filter(({ c }) => c.early);
+			const dd = dueDate();
+			if (dateIn.value) localStorage.setItem(DATE_KEY, dateIn.value);
+			icsBtn.hidden = !(due.length && dd);
 			early.innerHTML = due.length
-				? `<p><strong>Early submissions (two weeks before the tournament, through MyMIST):</strong></p><ul>${due.map(({ c }) => `<li>${c.early}</li>`).join('')}</ul><p class="small">See <a href="/rulebook/early-submissions/">Early Submissions</a> for file format and late penalties.</p>`
+				? `<p><strong>Early submissions, due ${dd ? nice(dd) : 'two weeks before the tournament'} on MyMIST:</strong></p><ul>${due.map(({ c }) => `<li>${c.early}</li>`).join('')}</ul><p class="small">${dd ? '' : 'Add your tournament date to see the exact day. '}Late submissions lose points. See <a href="/rulebook/early-submissions/">Early Submissions</a> for file formats.</p>`
 				: '';
 		};
 
 		root.addEventListener('change', render);
 		root.querySelector('[data-act="reset"]')!.addEventListener('click', () => { write({}); render(); status.textContent = 'Cleared.'; });
+		icsBtn.addEventListener('click', () => {
+			const dd = dueDate(); if (!dd) return;
+			const s = read();
+			const due = CATEGORIES.flatMap((cat) => cat.comps.filter((c) => c.id === s[cat.id] && c.early));
+			const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+			const next = new Date(dd.getTime() + DAY);
+			const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//mistrulebook.com//Planner//EN'];
+			due.forEach((c) => lines.push('BEGIN:VEVENT', `UID:${c.id}-${ymd(dd)}@mistrulebook.com`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ymd(dd)}`, `DTEND;VALUE=DATE:${ymd(next)}`, `SUMMARY:MIST due: ${c.early}`, 'DESCRIPTION:Submit on MyMIST. Check with your Regional HQ for the exact time.', 'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', `DESCRIPTION:MIST due in 3 days: ${c.early}`, 'END:VALARM', 'END:VEVENT'));
+			lines.push('END:VCALENDAR');
+			const a = document.createElement('a');
+			a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
+			a.download = 'mist-2027-deadlines.ics';
+			a.click();
+			setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+			status.textContent = 'Calendar file downloaded.';
+		});
 		root.querySelector('[data-act="print"]')!.addEventListener('click', () => window.print());
 		root.querySelector('[data-act="copy"]')!.addEventListener('click', async () => {
-			const url = `${location.origin}${location.pathname}#plan=${encode(read())}`;
+			const url = `${location.origin}${location.pathname}#plan=${encode(read())}${dateIn.value ? `&date=${dateIn.value}` : ''}`;
 			try { await navigator.clipboard.writeText(url); status.textContent = 'Link copied.'; }
 			catch { status.textContent = url; }
 		});
 
 		const fromHash = location.hash.match(/plan=([\w.]*)/);
+		const dateHash = location.hash.match(/date=(\d{4}-\d{2}-\d{2})/);
+		if (dateHash) dateIn.value = dateHash[1];
 		if (fromHash) write(decode(fromHash[1]));
 		else { try { write(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {} }
 		render();
@@ -176,7 +207,9 @@ import { CATEGORIES } from '../data/competitions2027';
 		background: var(--sl-color-accent-low);
 		border-radius: 0.5rem;
 	}
-	.early :global(.small), .planner-src { font-size: 0.9rem; color: var(--sl-color-gray-3); }
+	.early :global(.small), .planner-src { font-size: 0.9375rem; color: var(--sl-color-gray-3); }
+	.pl-date { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; max-width: 16rem; margin: 0.75rem 0; }
+	.pl-date input { font: inherit; min-height: 44px; padding: 0 0.6rem; border: 1px solid var(--sl-color-gray-4); border-radius: 0.4rem; background: var(--sl-color-bg); color: var(--sl-color-white); }
 	.planner-src { margin-top: 0.75rem !important; }
 	@media print {
 		.planner-grid, .planner .row, .planner-src, .tool-sub { display: none !important; }

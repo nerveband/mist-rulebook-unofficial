@@ -12,6 +12,7 @@ import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 import { OFFICIAL_RULEBOOK_URL } from '../../../../consts';
 import PracticeTimer from '../../../../components/PracticeTimer.astro';
 import InteractiveBallot from '../../../../components/InteractiveBallot.astro';
+import WordCounter from '../../../../components/WordCounter.astro';
 
 <div class="competition-badges">
   <span class="badge badge-type">Individual</span>
@@ -77,6 +78,10 @@ In-Person
 12. **Electronic device usage** is not permitted during the competition.
 
 </Steps>
+
+## Quoted Material Check
+
+<WordCounter preset="oo" lock />
 
 ## Practice Timer
 

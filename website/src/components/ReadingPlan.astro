@@ -1,0 +1,93 @@
+---
+// Knowledge Test reading plan: pages per day from today to a few review days before the tournament.
+import { BOOKS } from '../data/competitions2027';
+---
+
+<section class="mist-tool rp" aria-label="Knowledge Test reading plan">
+	<div class="rp-grid">
+		<label><span>Book</span>
+			<select data-k="book">
+				{BOOKS.map((b) => <option value={b.id} data-pages={b.pages}>{b.title} ({b.test})</option>)}
+			</select>
+		</label>
+		<label><span>Pages in your copy</span><input type="number" min="1" max="2000" inputmode="numeric" data-k="pages" /></label>
+		<label><span>Page you're on</span><input type="number" min="0" max="2000" inputmode="numeric" data-k="at" value="0" /></label>
+		<label><span>Tournament date</span><input type="date" data-k="date" /></label>
+		<label><span>Review days at the end</span><input type="number" min="0" max="30" inputmode="numeric" data-k="review" value="3" /></label>
+	</div>
+	<div class="rp-out" aria-live="polite"></div>
+</section>
+
+<script>
+	import { DATE_KEY } from '../data/competitions2027';
+	const KEY = 'mist-2027-reading';
+	const DAY = 86400000;
+	const dayStart = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+	const parse = (s: string) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+	const fmt = (d: Date) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+	document.querySelectorAll<HTMLElement>('.rp').forEach((root) => {
+		const f = (k: string) => root.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-k="${k}"]`)!;
+		const out = root.querySelector<HTMLElement>('.rp-out')!;
+		let saved: Record<string, string> = {};
+		try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+		if (saved.book) f('book').value = saved.book;
+		const defaultPages = () => f('book').selectedOptions[0].dataset.pages!;
+		f('pages').value = saved.pages || defaultPages();
+		f('at').value = saved.at || '0';
+		f('review').value = saved.review ?? '3';
+		f('date').value = localStorage.getItem(DATE_KEY) || '';
+
+		const render = () => {
+			localStorage.setItem(KEY, JSON.stringify({ book: f('book').value, pages: f('pages').value, at: f('at').value, review: f('review').value }));
+			if (f('date').value) localStorage.setItem(DATE_KEY, f('date').value);
+			const pages = Number(f('pages').value);
+			const at = Math.min(Number(f('at').value) || 0, pages);
+			const review = Math.max(0, Number(f('review').value) || 0);
+			if (!f('date').value || !pages) { out.innerHTML = '<p>Add your tournament date to see a plan.</p>'; return; }
+			const today = dayStart(new Date());
+			const t = parse(f('date').value);
+			const finishBy = new Date(t.getTime() - review * DAY);
+			const days = Math.round((finishBy.getTime() - today.getTime()) / DAY);
+			const left = pages - at;
+			if (left <= 0) { out.innerHTML = '<p class="rp-big">Done. Use the time left to review.</p>'; return; }
+			if (days <= 0) { out.innerHTML = `<p class="rp-big">${left} pages left and no reading days before your review days.</p><p>Lower the review days or plan a longer push.</p>`; return; }
+			const perDay = Math.ceil(left / days);
+			const weeks: string[] = [];
+			for (let d = 7; d < days; d += 7) {
+				const page = Math.min(pages, at + Math.ceil((left * d) / days));
+				weeks.push(`<li><span>${fmt(new Date(today.getTime() + d * DAY))}</span><b>page ${page}</b></li>`);
+			}
+			weeks.push(`<li><span>${fmt(finishBy)}</span><b>finish (page ${pages})</b></li>`);
+			out.innerHTML = `
+				<p class="rp-big"><b>${perDay}</b> pages a day</p>
+				<p>${left} pages over ${days} day${days === 1 ? '' : 's'}, finishing ${fmt(finishBy)}${review ? `, then ${review} review day${review === 1 ? '' : 's'} before the tournament` : ''}.</p>
+				<ol class="rp-weeks">${weeks.join('')}</ol>`;
+		};
+
+		f('book').addEventListener('change', () => { f('pages').value = defaultPages(); f('at').value = '0'; render(); });
+		root.addEventListener('input', render);
+		render();
+	});
+</script>
+
+<style>
+	.rp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; }
+	.rp-grid label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
+	.rp-grid label:first-child { grid-column: 1 / -1; }
+	.rp-grid select { width: 100%; }
+	.rp-grid input {
+		font: inherit; min-height: 44px; padding: 0 0.6rem;
+		border: 1px solid var(--sl-color-gray-4); border-radius: 0.4rem;
+		background: var(--sl-color-bg); color: var(--sl-color-white);
+	}
+	.rp-out { margin-top: 1rem; }
+	.rp-out :global(.rp-big) { font-size: 1.25rem; margin: 0; }
+	.rp-out :global(.rp-big b) { font-family: ui-monospace, Menlo, monospace; font-size: 2.25rem; }
+	.rp-out :global(.rp-weeks) { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+	.rp-out :global(.rp-weeks li) {
+		display: flex; justify-content: space-between; gap: 1rem;
+		padding: 0.5rem 0; border-bottom: 1px solid var(--sl-color-gray-6); margin: 0;
+	}
+	.rp-out :global(.rp-weeks b) { font-variant-numeric: tabular-nums; }
+</style>
