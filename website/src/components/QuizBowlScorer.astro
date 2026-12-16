@@ -5,22 +5,21 @@
 <section class="mist-tool qb" aria-label="Quiz Bowl scorekeeper">
 
 	<div class="qb-controls">
-		<label><span>Stage</span>
-			<select data-k="stage">
-				<option value="prelim">Prelim, quarterfinal, or semifinal</option>
-				<option value="final">Finals</option>
-			</select>
-		</label>
-		<label><span>Round</span>
-			<select data-k="round"></select>
-		</label>
-		<label><span>Question value</span>
-			<select data-k="value"></select>
-		</label>
-		<fieldset class="qb-attempt">
+		<fieldset class="chips" data-k="stage">
+			<legend>Stage</legend>
+			<div class="opts">
+				<label><input type="radio" name="qb-stage" value="prelim" checked /><span>Prelims to semis</span></label>
+				<label><input type="radio" name="qb-stage" value="final" /><span>Finals</span></label>
+			</div>
+		</fieldset>
+		<fieldset class="chips" data-k="round"><legend>Round</legend><div class="opts"></div></fieldset>
+		<fieldset class="chips qb-values" data-k="value"><legend>Question value</legend><div class="opts"></div></fieldset>
+		<fieldset class="chips" data-k="attempt">
 			<legend>Attempt</legend>
-			<label><input type="radio" name="qb-attempt" value="1" checked /> First</label>
-			<label><input type="radio" name="qb-attempt" value="2" /> Second</label>
+			<div class="opts">
+				<label><input type="radio" name="qb-attempt" value="1" checked /><span>First</span></label>
+				<label><input type="radio" name="qb-attempt" value="2" /><span>Second, half value</span></label>
+			</div>
 		</fieldset>
 	</div>
 	<p class="qb-hint status" role="status"></p>
@@ -49,24 +48,24 @@
 	type Ev = { team: number; delta: number; note: string };
 	const KEY = 'mist-2027-qb';
 
-	const ROUNDS: Record<string, { id: string; label: string; values: number[]; bonus?: (v: number) => number; half: boolean; hint: string }[]> = {
+	const ROUNDS: Record<string, { id: string; label: string; sub: string; values: number[]; bonus?: (v: number) => number; half: boolean; hint: string }[]> = {
 		prelim: [
-			{ id: 'r1', label: 'Round 1 (two topics)', values: [30, 60, 90, 120, 150], bonus: (v) => v / 3, half: true, hint: 'Bonus is one-third of the toss-up, no penalty.' },
-			{ id: 'r2', label: 'Round 2 (two topics)', values: [30, 60, 90, 120, 150], bonus: (v) => v / 3, half: true, hint: 'Same as Round 1. Current Events is not used.' },
-			{ id: 'r3', label: 'Round 3 (Current Events)', values: [200, 100], bonus: () => 50, half: false, hint: 'Pick 200 for a buzz during part one, 100 for part two or later. Bonus is 50, no penalty.' },
+			{ id: 'r1', label: 'Round 1', sub: 'Two topics', values: [30, 60, 90, 120, 150], bonus: (v) => v / 3, half: true, hint: 'Bonus is one-third of the toss-up, no penalty.' },
+			{ id: 'r2', label: 'Round 2', sub: 'Two topics', values: [30, 60, 90, 120, 150], bonus: (v) => v / 3, half: true, hint: 'Same as Round 1. Current Events is not used.' },
+			{ id: 'r3', label: 'Round 3', sub: 'Current Events', values: [200, 100], bonus: () => 50, half: false, hint: 'Pick 200 for a buzz during part one, 100 for part two or later. Bonus is 50, no penalty.' },
 		],
 		final: [
-			{ id: 'f1', label: 'Finals Round 1', values: [100], half: true, hint: 'One question per category. Wrong answers lose points. No bonuses in the Finals.' },
-			{ id: 'f2', label: 'Finals Round 2', values: [200], half: true, hint: 'Same rules as Round 1, with 200-point questions.' },
-			{ id: 'f3', label: 'Finals Round 3 (Jeopardy-style)', values: [100, 200, 300, 400, 500], half: true, hint: 'Lowest score picks first. Correct answers take control of the board. Board values are set by the packet.' },
+			{ id: 'f1', label: 'Round 1', sub: '100 points', values: [100], half: true, hint: 'One question per category. Wrong answers lose points. No bonuses in the Finals.' },
+			{ id: 'f2', label: 'Round 2', sub: '200 points', values: [200], half: true, hint: 'Same rules as Round 1, with 200-point questions.' },
+			{ id: 'f3', label: 'Round 3', sub: 'Jeopardy-style', values: [100, 200, 300, 400, 500], half: true, hint: 'Lowest score picks first. Correct answers take control of the board. Board values are set by the packet.' },
 		],
 	};
 
 	document.querySelectorAll<HTMLElement>('.qb').forEach((root) => {
 		const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
-		const stageSel = $<HTMLSelectElement>('[data-k="stage"]');
-		const roundSel = $<HTMLSelectElement>('[data-k="round"]');
-		const valueSel = $<HTMLSelectElement>('[data-k="value"]');
+		const pick = (k: string) => root.querySelector<HTMLInputElement>(`[data-k="${k}"] input:checked`)?.value ?? '';
+		const roundOpts = $<HTMLElement>('[data-k="round"] .opts');
+		const valueOpts = $<HTMLElement>('[data-k="value"] .opts');
 		const teamsEl = $<HTMLElement>('.qb-teams');
 		const hint = $<HTMLElement>('.qb-hint');
 		const log = $<HTMLElement>('.qb-log');
@@ -116,17 +115,17 @@
 		};
 		try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s?.teams?.length) { teams = s.teams; events = s.events || []; } } catch {}
 
-		const round = () => ROUNDS[stageSel.value].find((r) => r.id === roundSel.value)!;
+		const round = () => ROUNDS[pick('stage')].find((r) => r.id === pick('round')) ?? ROUNDS[pick('stage')][0];
 		const attempt = () => Number(root.querySelector<HTMLInputElement>('input[name="qb-attempt"]:checked')!.value);
-		const value = () => Number(valueSel.value);
+		const value = () => Number(pick('value')) || round().values[0];
 		const save = () => localStorage.setItem(KEY, JSON.stringify({ teams, events }));
 
 		const fillRounds = () => {
-			roundSel.innerHTML = ROUNDS[stageSel.value].map((r) => `<option value="${r.id}">${r.label}</option>`).join('');
+			roundOpts.innerHTML = ROUNDS[pick('stage')].map((r, i) => `<label><input type="radio" name="qb-round" value="${r.id}" ${i ? '' : 'checked'} /><span>${r.label}<small>${r.sub}</small></span></label>`).join('');
 			fillValues();
 		};
 		const fillValues = () => {
-			valueSel.innerHTML = round().values.map((v) => `<option value="${v}">${v}</option>`).join('');
+			valueOpts.innerHTML = round().values.map((v, i) => `<label><input type="radio" name="qb-value" value="${v}" ${i ? '' : 'checked'} /><span>${v}</span></label>`).join('');
 			bonusFor = -1; renderHint(); renderTeams();
 		};
 		const renderHint = () => {
@@ -181,10 +180,10 @@
 			const inp = e.target as HTMLInputElement;
 			if (inp.classList.contains('qb-name')) { teams[Number(inp.dataset.i)].name = inp.value.trim() || `Team ${Number(inp.dataset.i) + 1}`; renderTeams(); }
 		});
-		stageSel.addEventListener('change', fillRounds);
-		roundSel.addEventListener('change', fillValues);
-		valueSel.addEventListener('change', () => { renderHint(); renderTeams(); });
-		root.querySelectorAll('input[name="qb-attempt"]').forEach((x) => x.addEventListener('change', renderHint));
+		$('[data-k="stage"]').addEventListener('change', fillRounds);
+		roundOpts.addEventListener('change', fillValues);
+		valueOpts.addEventListener('change', () => { renderHint(); renderTeams(); });
+		$('[data-k="attempt"]').addEventListener('change', () => { renderHint(); renderTeams(); });
 		$('[data-act="add"]').addEventListener('click', () => { if (teams.length < 4) { teams.push({ name: `Team ${teams.length + 1}`, score: 0 }); renderTeams(); } });
 		$('[data-act="undo"]').addEventListener('click', () => { const e = events.pop(); if (e && teams[e.team]) teams[e.team].score -= e.delta; bonusFor = -1; renderTeams(); });
 		$('[data-act="reset"]').addEventListener('click', () => { teams.forEach((t) => (t.score = 0)); events = []; bonusFor = -1; renderTeams(); });
@@ -196,7 +195,7 @@
 		nextBtn.addEventListener('click', newQuestion);
 		document.addEventListener('keydown', (e) => {
 			if (!buzzOn || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-			if ((e.target as HTMLElement).closest('input, select, textarea, [contenteditable]')) return;
+			if ((e.target as HTMLElement).closest('input:not([type=radio]):not([type=checkbox]), textarea, [contenteditable]')) return;
 			const i = KEYS.indexOf(e.key.toLowerCase());
 			if (i >= 0 && i < teams.length) { e.preventDefault(); buzz(i); }
 		});
@@ -205,13 +204,10 @@
 </script>
 
 <style>
-	.qb-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; align-items: end; }
-	.qb-controls > label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
-	.qb-controls select { width: 100%; }
-	.qb-attempt { border: 0; padding: 0; margin: 0; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
-	.qb-attempt legend { font-weight: 600; padding: 0; margin-bottom: 0.3rem; }
-	.qb-attempt label { display: inline-flex; gap: 0.35rem; align-items: center; min-height: 44px; }
-	.qb-attempt input { accent-color: var(--sl-color-accent); width: 1.1rem; height: 1.1rem; }
+	.qb-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem 1.25rem; }
+	.qb-controls .chips { margin: 0; }
+	.qb-values .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr)); }
+	.qb-values :global(label > span) { align-items: center; font-variant-numeric: tabular-nums; }
 	.qb-hint { margin: 0.75rem 0 !important; }
 	.qb-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; }
 	.qb-teams :global(.qb-team) {

@@ -1,19 +1,27 @@
 ---
 // Knowledge Test reading plan: pages per day from today to a few review days before the tournament.
 import { BOOKS } from '../data/competitions2027';
+const uid = `rp-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <section class="mist-tool rp" aria-label="Knowledge Test reading plan">
+	<fieldset class="chips grid rp-books">
+		<legend>Book</legend>
+		<div class="opts">
+			{BOOKS.map((b, i) => (
+				<label><input type="radio" name={uid} value={b.id} data-pages={b.pages} checked={i === 0} /><span>{b.title}<small>{b.test.replace('Knowledge Test', 'Test')}, {b.pages} pages</small></span></label>
+			))}
+		</div>
+	</fieldset>
 	<div class="rp-grid">
-		<label><span>Book</span>
-			<select data-k="book">
-				{BOOKS.map((b) => <option value={b.id} data-pages={b.pages}>{b.title} ({b.test})</option>)}
-			</select>
-		</label>
-		<label><span>Pages in your copy</span><input type="number" min="1" max="2000" inputmode="numeric" data-k="pages" /></label>
-		<label><span>Page you're on</span><input type="number" min="0" max="2000" inputmode="numeric" data-k="at" value="0" /></label>
 		<label><span>Tournament date</span><input type="date" data-k="date" /></label>
-		<label><span>Review days at the end</span><input type="number" min="0" max="30" inputmode="numeric" data-k="review" value="3" /></label>
+		<div class="rp-field"><span id={`${uid}-at`}>Page you're on</span>
+			<div class="stepper"><button type="button" data-step="at:-10" aria-label="Back 10 pages">−</button><input type="number" min="0" max="2000" inputmode="numeric" data-k="at" value="0" aria-labelledby={`${uid}-at`} /><button type="button" data-step="at:10" aria-label="Forward 10 pages">+</button></div>
+		</div>
+		<div class="rp-field"><span id={`${uid}-rv`}>Review days at the end</span>
+			<div class="stepper"><button type="button" data-step="review:-1" aria-label="One fewer review day">−</button><input type="number" min="0" max="30" inputmode="numeric" data-k="review" value="3" aria-labelledby={`${uid}-rv`} /><button type="button" data-step="review:1" aria-label="One more review day">+</button></div>
+		</div>
+		<label><span>Pages in your copy</span><input type="number" min="1" max="2000" inputmode="numeric" data-k="pages" /></label>
 	</div>
 	<div class="rp-out" aria-live="polite"></div>
 </section>
@@ -27,19 +35,21 @@ import { BOOKS } from '../data/competitions2027';
 	const fmt = (d: Date) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 
 	document.querySelectorAll<HTMLElement>('.rp').forEach((root) => {
-		const f = (k: string) => root.querySelector<HTMLInputElement & HTMLSelectElement>(`[data-k="${k}"]`)!;
+		const f = (k: string) => root.querySelector<HTMLInputElement>(`[data-k="${k}"]`)!;
+		const books = [...root.querySelectorAll<HTMLInputElement>('.rp-books input')];
+		const book = () => books.find((b) => b.checked) ?? books[0];
 		const out = root.querySelector<HTMLElement>('.rp-out')!;
 		let saved: Record<string, string> = {};
 		try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
-		if (saved.book) f('book').value = saved.book;
-		const defaultPages = () => f('book').selectedOptions[0].dataset.pages!;
+		if (saved.book) books.forEach((b) => (b.checked = b.value === saved.book));
+		const defaultPages = () => book().dataset.pages!;
 		f('pages').value = saved.pages || defaultPages();
 		f('at').value = saved.at || '0';
 		f('review').value = saved.review ?? '3';
 		f('date').value = localStorage.getItem(DATE_KEY) || '';
 
 		const render = () => {
-			localStorage.setItem(KEY, JSON.stringify({ book: f('book').value, pages: f('pages').value, at: f('at').value, review: f('review').value }));
+			localStorage.setItem(KEY, JSON.stringify({ book: book().value, pages: f('pages').value, at: f('at').value, review: f('review').value }));
 			if (f('date').value) localStorage.setItem(DATE_KEY, f('date').value);
 			const pages = Number(f('pages').value);
 			const at = Math.min(Number(f('at').value) || 0, pages);
@@ -65,7 +75,15 @@ import { BOOKS } from '../data/competitions2027';
 				<ol class="rp-weeks">${weeks.join('')}</ol>`;
 		};
 
-		f('book').addEventListener('change', () => { f('pages').value = defaultPages(); f('at').value = '0'; render(); });
+		books.forEach((b) => b.addEventListener('change', () => { f('pages').value = defaultPages(); f('at').value = '0'; render(); }));
+		root.addEventListener('click', (e) => {
+			const s = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-step]'); if (!s) return;
+			const [k, d] = s.dataset.step!.split(':');
+			const el = f(k);
+			const max = k === 'at' ? Number(f('pages').value) || 2000 : Number(el.max);
+			el.value = String(Math.max(0, Math.min(max, (Number(el.value) || 0) + Number(d))));
+			render();
+		});
 		root.addEventListener('input', render);
 		render();
 	});
@@ -73,9 +91,8 @@ import { BOOKS } from '../data/competitions2027';
 
 <style>
 	.rp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; }
-	.rp-grid label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
-	.rp-grid label:first-child { grid-column: 1 / -1; }
-	.rp-grid select { width: 100%; }
+	.rp-grid > * { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; margin: 0; }
+	.rp-grid > label input { width: 100%; }
 	.rp-grid input {
 		font: inherit; min-height: 44px; padding: 0 0.6rem;
 		border: 1px solid var(--sl-color-gray-4); border-radius: 0.4rem;

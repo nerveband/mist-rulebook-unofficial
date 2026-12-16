@@ -2,33 +2,38 @@
 // Practice timer with presets taken from the 2027 MIST rulebook.
 // sec = time limit, grace = grace period after the limit, min = minimum time for a window (e.g. 5 to 7 minutes).
 const PRESETS = [
-	{ id: 'es-prep', label: 'Extemp Speaking: prep', sec: 1800 },
-	{ id: 'es', label: 'Extemp Speaking: speech', sec: 420, grace: 30 },
+	{ id: 'es-prep', label: 'Extemp prep', sec: 1800 },
+	{ id: 'es', label: 'Extemp speech', sec: 420, grace: 30 },
 	{ id: 'oo', label: 'Original Oratory', sec: 420, grace: 30 },
 	{ id: 'sw', label: 'Spoken Word', sec: 360 },
 	{ id: 'ee', label: 'Extemp Essay', sec: 3600 },
 	{ id: 'kt', label: 'Knowledge Test', sec: 5400 },
-	{ id: 'mo-pre', label: 'Math Olympics: pretest', sec: 3600 },
-	{ id: 'mo-ciph', label: 'Math Olympics: ciphering question', sec: 120 },
+	{ id: 'mo-pre', label: 'Math pretest', sec: 3600 },
+	{ id: 'mo-ciph', label: 'Math ciphering', sec: 120 },
 	{ id: 'nr', label: 'Nasheed/Rap', sec: 300 },
-	{ id: 'bv', label: 'Business Venture (5 to 7 min, incl. 2 min Q&A)', sec: 420, min: 300 },
-	{ id: 'stem', label: 'STEM Symposium talk (5 to 7 min)', sec: 420, min: 300 },
+	{ id: 'bv', label: 'Business Venture', sub: '5:00 to 7:00, with Q&A', sec: 420, min: 300 },
+	{ id: 'stem', label: 'STEM talk', sub: '5:00 to 7:00', sec: 420, min: 300 },
 	{ id: 'int', label: 'Arts or Social Media interview', sec: 300 },
 ];
+const tfmt = (s: number) => (s >= 3600 ? `${Math.floor(s / 3600)}:${String((s % 3600) / 60).padStart(2, '0')}:00` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+const uid = `pt-${Math.random().toString(36).slice(2, 8)}`;
 interface Props { preset?: string; lock?: boolean; }
 const { preset = 'es', lock = false } = Astro.props;
 const only = lock ? PRESETS.filter((p) => p.id === preset) : PRESETS;
 ---
 
-<section class="mist-tool p-timer" aria-label={lock ? `Practice timer: ${only[0]?.label}` : 'Practice timer'} data-presets={JSON.stringify(PRESETS)} data-preset={preset}>
+<section class:list={['mist-tool p-timer', { 'has-side': !lock }]} aria-label={lock ? `Practice timer: ${only[0]?.label}` : 'Practice timer'} data-presets={JSON.stringify(PRESETS)} data-preset={preset}>
 	{!lock && (
-		<label class="p-pick">
-			<span>Competition</span>
-			<select>
-				{PRESETS.map((p) => <option value={p.id} selected={p.id === preset}>{p.label}</option>)}
-			</select>
-		</label>
+		<fieldset class="chips side">
+			<legend>Competition</legend>
+			<div class="opts">
+				{PRESETS.map((p) => (
+					<label><input type="radio" name={uid} value={p.id} checked={p.id === preset} /><span>{p.label}<small>{p.sub ?? `${tfmt(p.sec)}${p.grace ? ` + ${p.grace}s grace` : ''}`}</small></span></label>
+				))}
+			</div>
+		</fieldset>
 	)}
+	<div class="side-main">
 	<div class="clock">0:00</div>
 	<div class="bar"><span></span></div>
 	<p class="p-phase status" role="status"></p>
@@ -36,6 +41,7 @@ const only = lock ? PRESETS.filter((p) => p.id === preset) : PRESETS;
 		<button type="button" class="primary" data-act="toggle">Start</button>
 		<button type="button" data-act="reset">Reset</button>
 		<label class="p-up"><input type="checkbox" /> Count up</label>
+	</div>
 	</div>
 </section>
 
@@ -48,13 +54,13 @@ const only = lock ? PRESETS.filter((p) => p.id === preset) : PRESETS;
 	};
 	document.querySelectorAll<HTMLElement>('.p-timer').forEach((root) => {
 		const presets: P[] = JSON.parse(root.dataset.presets!);
-		const sel = root.querySelector('select');
+		const radios = [...root.querySelectorAll<HTMLInputElement>('.chips input')];
 		const up = root.querySelector<HTMLInputElement>('.p-up input')!;
 		const clock = root.querySelector<HTMLElement>('.clock')!;
 		const bar = root.querySelector<HTMLElement>('.bar > span')!;
 		const phase = root.querySelector<HTMLElement>('.p-phase')!;
 		const btn = root.querySelector<HTMLButtonElement>('[data-act="toggle"]')!;
-		let p = presets.find((x) => x.id === (sel?.value ?? root.dataset.preset))!;
+		let p = presets.find((x) => x.id === (radios.find((r) => r.checked)?.value ?? root.dataset.preset))!;
 		let elapsed = 0, running = false, last = 0, raf = 0;
 
 		const paint = () => {
@@ -84,14 +90,12 @@ const only = lock ? PRESETS.filter((p) => p.id === preset) : PRESETS;
 		});
 		root.querySelector('[data-act="reset"]')!.addEventListener('click', () => { stop(); elapsed = 0; paint(); });
 		up.addEventListener('change', paint);
-		sel?.addEventListener('change', () => { stop(); elapsed = 0; p = presets.find((x) => x.id === sel.value)!; paint(); });
+		radios.forEach((r) => r.addEventListener('change', () => { stop(); elapsed = 0; p = presets.find((x) => x.id === r.value)!; paint(); }));
 		paint();
 	});
 </script>
 
 <style>
-	.p-pick { display: flex; flex-direction: column; gap: 0.3rem; max-width: 26rem; font-weight: 600; }
-	.p-pick select { width: 100%; }
 	.p-up { display: inline-flex; gap: 0.4rem; align-items: center; min-height: 44px; padding: 0 0.25rem; }
 	.p-up input { width: 1.1rem; height: 1.1rem; accent-color: var(--sl-color-accent); }
 </style>

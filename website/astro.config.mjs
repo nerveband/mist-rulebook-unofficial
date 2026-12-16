@@ -54,7 +54,18 @@ export default defineConfig({
 					link: '/changes/2027/',
 				},
 				{ label: 'Eligibility, Dress Code & Nationals', link: '/participate/' },
-				{ label: 'Practice Tools', link: '/tools/' },
+				{
+					label: 'Practice Tools',
+					collapsed: true,
+					items: [
+						{ label: 'All Tools', link: '/tools/' },
+						{ label: 'Word-Count Checker', link: '/tools/word-count/' },
+						{ label: 'Reading Plan', link: '/tools/reading-plan/' },
+						{ label: 'Practice Timer', link: '/tools/timer/' },
+						{ label: 'Public Forum Practice', link: '/tools/debate/' },
+						{ label: 'Quiz Bowl Scorer', link: '/tools/quiz-bowl/' },
+					],
+				},
 				{
 					label: 'Quick Start Guides',
 					items: [

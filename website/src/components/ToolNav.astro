@@ -1,0 +1,12 @@
+---
+// Pill links between the practice tools.
+const TOOLS = [['word-count', 'Word count'], ['reading-plan', 'Reading plan'], ['timer', 'Timer'], ['debate', 'Public Forum'], ['quiz-bowl', 'Quiz Bowl']];
+const here = Astro.url.pathname.replace(/\/$/, '').split('/').pop();
+---
+
+<nav class="tool-nav" aria-label="Practice tools">
+	<a href="/tools/" aria-current={here === 'tools' ? 'page' : undefined}>All tools</a>
+	{TOOLS.map(([slug, title]) => (
+		<a href={`/tools/${slug}/`} aria-current={here === slug ? 'page' : undefined}>{title}</a>
+	))}
+</nav>

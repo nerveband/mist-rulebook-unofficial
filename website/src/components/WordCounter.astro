@@ -3,36 +3,42 @@
 // Prepared Essay rule 8: 1,500 to 2,000 words, "a", "an", "the" not counted, only the first 2,000 countable words read.
 // Original Oratory rule 8: at most 150 words of quoted material; translations of non-English quotes don't count.
 const LIMITS = [
-	{ id: 'pe', label: 'Prepared Essay', min: 1500, max: 2000, skipArticles: true },
-	{ id: 'oo', label: 'Original Oratory: quoted material', max: 150, quotes: true },
-	{ id: 'po-exp', label: 'Poetry: explanation of the poem', max: 250 },
-	{ id: 'po-int', label: 'Poetry: interview answers', max: 500 },
-	{ id: 'art', label: 'Arts: written statement (2D, 3D, Digital Art, Photography)', max: 500 },
-	{ id: 'fd', label: 'Fashion Design: philosophy', max: 500 },
-	{ id: 'film', label: 'Short Film: written statement', max: 500 },
-	{ id: 'sm', label: 'Social Media: written explanation', max: 1000 },
+	{ id: 'pe', label: 'Prepared Essay', sub: '1,500 to 2,000', min: 1500, max: 2000, skipArticles: true },
+	{ id: 'oo', label: 'Oratory quotes', sub: '150 max', max: 150, quotes: true },
+	{ id: 'po-exp', label: 'Poetry explanation', sub: '250 max', max: 250 },
+	{ id: 'po-int', label: 'Poetry interview', sub: '500 max', max: 500 },
+	{ id: 'art', label: 'Art statement', sub: '500 max', max: 500 },
+	{ id: 'fd', label: 'Fashion philosophy', sub: '500 max', max: 500 },
+	{ id: 'film', label: 'Short Film statement', sub: '500 max', max: 500 },
+	{ id: 'sm', label: 'Social Media explanation', sub: '1,000 max', max: 1000 },
 ];
 interface Props { preset?: string; lock?: boolean; presets?: string[]; }
 const { preset = 'pe', lock = false, presets } = Astro.props;
+const uid = `wc-${Math.random().toString(36).slice(2, 8)}`;
 const only = presets ? LIMITS.filter((l) => presets.includes(l.id)) : lock ? LIMITS.filter((l) => l.id === preset) : LIMITS;
 ---
 
-<section class="mist-tool wc" aria-label="Word-count checker" data-limits={JSON.stringify(LIMITS)} data-preset={preset}>
-	{!lock && (
-		<label class="wc-pick"><span>Competition</span>
-			<select>
-				{only.map((l) => <option value={l.id} selected={l.id === preset}>{l.label}</option>)}
-			</select>
-		</label>
+<section class:list={['mist-tool wc', { 'has-side': only.length > 1 }]} aria-label="Word-count checker" data-limits={JSON.stringify(LIMITS)} data-preset={preset}>
+	{only.length > 1 && (
+		<fieldset class="chips side">
+			<legend>Competition</legend>
+			<div class="opts">
+				{only.map((l) => (
+					<label><input type="radio" name={uid} value={l.id} checked={l.id === preset} /><span>{l.label}<small>{l.sub} words</small></span></label>
+				))}
+			</div>
+		</fieldset>
 	)}
-	<label class="wc-text"><span class="sr-only">Your text</span>
-		<textarea rows="9" placeholder="Paste your text here"></textarea>
-	</label>
-	<div class="wc-out" aria-live="polite">
-		<div class="wc-num"><b>0</b><span class="wc-of"></span></div>
-		<div class="bar"><span></span></div>
-		<p class="wc-msg status"></p>
-		<p class="wc-note"></p>
+	<div class="side-main">
+		<label class="wc-text"><span class="sr-only">Your text</span>
+			<textarea rows="9" placeholder="Paste your text here"></textarea>
+		</label>
+		<div class="wc-out" aria-live="polite">
+			<div class="wc-num"><b>0</b><span class="wc-of"></span></div>
+			<div class="bar"><span></span></div>
+			<p class="wc-msg status"></p>
+			<p class="wc-note"></p>
+		</div>
 	</div>
 </section>
 
@@ -44,7 +50,8 @@ const only = presets ? LIMITS.filter((l) => presets.includes(l.id)) : lock ? LIM
 
 	document.querySelectorAll<HTMLElement>('.wc').forEach((root) => {
 		const limits: L[] = JSON.parse(root.dataset.limits!);
-		const sel = root.querySelector('select');
+		const radios = [...root.querySelectorAll<HTMLInputElement>('.chips input')];
+		const picked = () => radios.find((r) => r.checked)?.value;
 		const ta = root.querySelector('textarea')!;
 		const num = root.querySelector<HTMLElement>('.wc-num b')!;
 		const of = root.querySelector<HTMLElement>('.wc-of')!;
@@ -54,7 +61,7 @@ const only = presets ? LIMITS.filter((l) => presets.includes(l.id)) : lock ? LIM
 		const KEY = 'mist-2027-wc';
 		try { ta.value = JSON.parse(localStorage.getItem(KEY) || '{}')[root.dataset.preset!] ?? ''; } catch {}
 
-		const current = () => limits.find((l) => l.id === (sel?.value ?? root.dataset.preset))!;
+		const current = () => limits.find((l) => l.id === (picked() ?? root.dataset.preset))!;
 		const render = () => {
 			const l = current();
 			const all = words(ta.value);
@@ -86,15 +93,13 @@ const only = presets ? LIMITS.filter((l) => presets.includes(l.id)) : lock ? LIM
 			try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s[root.dataset.preset!] = ta.value; localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
 		};
 		ta.addEventListener('input', render);
-		sel?.addEventListener('change', () => { root.dataset.preset = sel.value; try { ta.value = JSON.parse(localStorage.getItem(KEY) || '{}')[sel.value] ?? ta.value; } catch {} render(); });
+		radios.forEach((r) => r.addEventListener('change', () => { root.dataset.preset = r.value; try { ta.value = JSON.parse(localStorage.getItem(KEY) || '{}')[r.value] ?? ta.value; } catch {} render(); }));
 		render();
 	});
 </script>
 
 <style>
-	.wc-pick { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; max-width: 32rem; }
-	.wc-pick select { width: 100%; }
-	.wc-text { display: block; margin-top: 0.75rem; }
+	.wc-text { display: block; }
 	.wc textarea {
 		width: 100%;
 		font: inherit;
