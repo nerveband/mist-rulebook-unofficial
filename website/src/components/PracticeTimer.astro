@@ -66,15 +66,16 @@ const only = lock ? PRESETS.filter((p) => p.id === preset) : PRESETS;
 		let elapsed = 0, running = false, last = 0, raf = 0, lastSave = 0;
 		const scope = radios.length ? 'tools' : `lock-${root.dataset.preset}`;
 		const readAll = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
-		const save = () => { const all = readAll(); all[scope] = { sel: p.id, elapsed, up: up.checked }; localStorage.setItem(KEY, JSON.stringify(all)); };
+		const save = () => { if (clearing) return; const all = readAll(); all[scope] = { sel: p.id, elapsed, up: up.checked }; localStorage.setItem(KEY, JSON.stringify(all)); };
 		const saved = readAll()[scope];
-		addEventListener('pagehide', () => save());
+		let clearing = false;
+		addEventListener('pagehide', () => { if (!clearing) save(); });
 		if (saved) {
 			const sp = presets.find((x) => x.id === saved.sel);
 			if (sp && radios.length) { p = sp; radios.forEach((r) => (r.checked = r.value === sp.id)); }
 			elapsed = Number(saved.elapsed) || 0; up.checked = !!saved.up;
 		}
-		root.querySelector('[data-act="clear"]')!.addEventListener('click', () => { const all = readAll(); delete all[scope]; localStorage.setItem(KEY, JSON.stringify(all)); location.reload(); });
+		root.querySelector('[data-act="clear"]')!.addEventListener('click', () => { clearing = true; stop(); const all = readAll(); delete all[scope]; localStorage.setItem(KEY, JSON.stringify(all)); location.reload(); });
 
 		const paint = () => {
 			const left = p.sec - elapsed;
