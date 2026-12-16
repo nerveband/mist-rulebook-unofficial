@@ -503,7 +503,6 @@ site-search button[data-open-modal] {
 /* ---------- Interactive tools (planner, timers, scorekeeper) ---------- */
 .mist-tool {
 	border: 1px solid var(--sl-color-gray-5);
-	border-top: 4px solid var(--mist-coral);
 	border-radius: 0.75rem;
 	background: var(--sl-color-black);
 	padding: 1.25rem;
