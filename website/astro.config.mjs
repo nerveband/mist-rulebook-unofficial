@@ -75,6 +75,7 @@ export default defineConfig({
 						{ label: 'Debate Topics', link: '/debate-topics/' },
 						{ label: 'Glossary', link: '/glossary/' },
 						{ label: 'PDFs & Official Links', link: '/resources/' },
+						{ label: 'About This Site', link: '/about/' },
 					],
 				},
 				{

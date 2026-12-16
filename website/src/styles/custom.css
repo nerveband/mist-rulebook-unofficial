@@ -594,10 +594,14 @@ body.has-banner {
 body.has-banner .scroll-to-top-button {
 	bottom: calc(var(--mist-banner-h, 3rem) + 1rem) !important;
 }
-body.has-banner .sidebar-pane,
-body.has-banner starlight-toc nav,
-body.has-banner .right-sidebar {
+body.has-banner .sidebar-pane {
 	padding-bottom: var(--mist-banner-h, 3rem);
+}
+/* The right sidebar is only a fixed, scrollable column on wide screens */
+@media (min-width: 72rem) {
+	body.has-banner .right-sidebar {
+		padding-bottom: var(--mist-banner-h, 3rem);
+	}
 }
 
 /* Touch-friendly navigation on phones and tablets */
@@ -640,4 +644,23 @@ body.has-banner .right-sidebar {
 }
 @media (max-width: 50rem) {
 	.sl-link-button, .sl-link-button p { font-size: 0.9375rem !important; }
+}
+
+/* About page portrait */
+.about-portrait {
+	margin: 1.5rem 0;
+	max-width: 13rem;
+}
+.about-portrait img {
+	width: 100%;
+	height: auto;
+	border-radius: 0.75rem;
+	box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.45);
+}
+@media (min-width: 50rem) {
+	.about-portrait {
+		float: right;
+		margin: 0 0 1rem 2rem;
+		max-width: 15rem;
+	}
 }

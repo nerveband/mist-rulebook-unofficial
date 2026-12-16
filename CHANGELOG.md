@@ -7,6 +7,8 @@
 - Nationals wording: the 2027 rulebook covers regionals and Nationals; anything not changed stays the same.
 - Upgraded Astro 5 → 7 and Starlight 0.37 → 0.43, plus plugins. Astro 7 keeps the `unified` Markdown processor so the mermaid plugin runs. Sidebar autogenerate groups use the new `items` form. Removed `starlight-sidebar-swipe` (its 0.4 CSS left the closed mobile menu drawn behind the page). Node 24 pinned via `.nvmrc`.
 - Sticky banner now reserves its exact height, so it never covers page content, the footer, the scroll-to-top button, or the mobile menu. Mobile banner is a single compact row.
+- About page (`/about/`) with Ashraf Ali's portrait, MIST background, and why the site exists. Linked from the sidebar and the home page footer line.
+- Fixed a 72px gap above page titles on phones (banner padding was applied to the hidden right sidebar).
 - Mobile touch targets of at least 44px (menu button, sidebar and on-page links), small text raised to 15px.
 
 ## 2026-12-16: MIST 2027 update (review branch `mist-2027-rulebook`)
