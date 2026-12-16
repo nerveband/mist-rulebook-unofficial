@@ -45,7 +45,7 @@
 
 	const ROUNDS: Record<string, { id: string; label: string; values: number[]; bonus?: (v: number) => number; half: boolean; hint: string }[]> = {
 		prelim: [
-			{ id: 'r1', label: 'Round 1 (two topics)', values: [30, 60, 90, 120, 150], bonus: (v) => v / 3, half: true, hint: 'Wrong answers lose the same amount. Bonus is one-third of the toss-up, no penalty.' },
+			{ id: 'r1', label: 'Round 1 (two topics)', values: [30, 60, 90, 120, 150], bonus: (v) => v / 3, half: true, hint: 'Bonus is one-third of the toss-up, no penalty.' },
 			{ id: 'r2', label: 'Round 2 (two topics)', values: [30, 60, 90, 120, 150], bonus: (v) => v / 3, half: true, hint: 'Same as Round 1. Current Events is not used.' },
 			{ id: 'r3', label: 'Round 3 (Current Events)', values: [200, 100], bonus: () => 50, half: false, hint: 'Pick 200 for a buzz during part one, 100 for part two or later. Bonus is 50, no penalty.' },
 		],

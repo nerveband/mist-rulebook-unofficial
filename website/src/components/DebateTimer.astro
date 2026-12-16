@@ -35,10 +35,10 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 		</div>
 
 		<div class="pf-prep">
-			<p class="prep-title">Prep time (3:00 each, only between speeches)</p>
+			<p class="prep-title">Prep time, 3:00 per team</p>
 			<div class="prep-row">
-				<button type="button" class="prep" data-team="A"><span>Team A prep</span><b>{fmt(PREP)}</b></button>
-				<button type="button" class="prep" data-team="B"><span>Team B prep</span><b>{fmt(PREP)}</b></button>
+				<button type="button" class="prep" data-team="A"><span>Team A</span><b>{fmt(PREP)}</b></button>
+				<button type="button" class="prep" data-team="B"><span>Team B</span><b>{fmt(PREP)}</b></button>
 			</div>
 		</div>
 	</div>

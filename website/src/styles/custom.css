@@ -668,3 +668,9 @@ body.has-banner .sidebar-pane {
 	color: var(--sl-color-gray-3);
 	font-size: 0.9375rem;
 }
+
+/* Starlight adds margin-top to every sibling in page content. Inside tool rows
+   and grids that pushes later items down, so alignment comes from gap instead. */
+.mist-tool :is(.row, .pf-main, .prep-row, .qb-controls, .qb-attempt, .qb-btns, .qb-team, .qb-foot) > * {
+	margin-top: 0;
+}
