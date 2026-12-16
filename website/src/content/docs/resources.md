@@ -48,7 +48,7 @@ The 2026 documents are kept for reference only, in the [2026 archive](/archive/2
 ## Helpful Links
 
 ### Registration & Submissions
-- **MyMIST Portal** - For registration and early submissions (access through getmistified.com)
+- **MyMIST Portal:** For registration and early submissions (access through getmistified.com)
 
 ### Knowledge Test Books
 - See [Knowledge Test Books](/knowledge-test-books/) for the 2027 list.

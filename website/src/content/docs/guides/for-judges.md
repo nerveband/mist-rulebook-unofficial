@@ -5,8 +5,6 @@ sidebar:
   order: 3
 ---
 
-Quick reference guide for MIST competition judges.
-
 ## Judging Standards
 
 ### Impartiality
@@ -113,26 +111,26 @@ Most competitions use a **100-point scale** with sections:
 ## Conduct Standards
 
 ### Do's
-- ✅ Use the rubric consistently
-- ✅ Take notes for feedback
-- ✅ Provide constructive comments
-- ✅ Be encouraging while honest
-- ✅ Report any concerns to organizers
+- Use the rubric consistently
+- Take notes for feedback
+- Provide constructive comments
+- Be encouraging while honest
+- Report any concerns to organizers
 
 ### Don'ts
-- ❌ Don't discuss scores with competitors or audience
-- ❌ Don't allow audience to influence judging
-- ❌ Don't communicate with competitors during competition
-- ❌ Don't use phones during rounds
-- ❌ Don't share rubric details not meant for competitors
+- Don't discuss scores with competitors or audience
+- Don't allow audience to influence judging
+- Don't communicate with competitors during competition
+- Don't use phones during rounds
+- Don't share rubric details not meant for competitors
 
 ## Common Mistakes to Avoid
 
-1. **Inconsistent scoring** - Use the same standards for all competitors
-2. **Not following the rubric** - Score based on criteria, not overall impression
-3. **Harsh or unhelpful feedback** - Be constructive and specific
-4. **Missing overtime** - Track time carefully
-5. **Discussing scores publicly** - Keep scoring confidential
+1. **Inconsistent scoring:** Use the same standards for all competitors
+2. **Not following the rubric:** Score based on criteria, not overall impression
+3. **Harsh or unhelpful feedback:** Be constructive and specific
+4. **Missing overtime:** Track time carefully
+5. **Discussing scores publicly:** Keep scoring confidential
 
 ## Handling Issues
 
@@ -147,13 +145,13 @@ Most competitions use a **100-point scale** with sections:
 ## Feedback Tips
 
 Good feedback is:
-- **Specific** - Point to exact moments or elements
-- **Balanced** - Include strengths and areas for growth
-- **Actionable** - Give suggestions they can apply
-- **Encouraging** - Recognize effort and potential
+- **Specific:** Point to exact moments or elements
+- **Balanced:** Include strengths and areas for growth
+- **Actionable:** Give suggestions they can apply
+- **Encouraging:** Recognize effort and potential
 
 Example:
-> "Your thesis was clear and your examples were compelling. For future presentations, try varying your pace more - slowing down on key points would add impact. Strong connection to the theme throughout!"
+> "Your thesis was clear and your examples were compelling. For future presentations, try varying your pace. Slowing down on key points would add impact. Strong connection to the theme throughout!"
 
 ---
 

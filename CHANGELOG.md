@@ -9,6 +9,7 @@
 - Sticky banner now reserves its exact height, so it never covers page content, the footer, the scroll-to-top button, or the mobile menu. Mobile banner is a single compact row.
 - About page (`/about/`) with Ashraf Ali's portrait, MIST background, and why the site exists. Linked from the sidebar and the home page footer line.
 - Fixed a 72px gap above page titles on phones (banner padding was applied to the hidden right sidebar).
+- Copy and UI cleanup against the LLM UI smells checklist: plain one-line competition intros instead of hype blurbs, specific callout titles instead of "Important"/"Note"/"Pro Tip", no emoji, no pep-talk closers, no spaced-hyphen dashes, home page cards replaced with scannable lists, redundant sidebar badges and default "In-Person" badges removed, tool headings no longer repeat the page headings.
 - Mobile touch targets of at least 44px (menu button, sidebar and on-page links), small text raised to 15px.
 
 ## 2026-12-16: MIST 2027 update (review branch `mist-2027-rulebook`)

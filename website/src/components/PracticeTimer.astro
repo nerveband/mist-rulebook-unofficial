@@ -20,9 +20,7 @@ const { preset = 'es', lock = false } = Astro.props;
 const only = lock ? PRESETS.filter((p) => p.id === preset) : PRESETS;
 ---
 
-<section class="mist-tool p-timer" data-presets={JSON.stringify(PRESETS)} data-preset={preset}>
-	<h3>{lock ? `Practice timer: ${only[0]?.label}` : 'Practice timer'}</h3>
-	<p class="tool-sub">Times come from the 2027 rulebook. On the day, the judge or timekeeper's signals are what count.</p>
+<section class="mist-tool p-timer" aria-label={lock ? `Practice timer: ${only[0]?.label}` : 'Practice timer'} data-presets={JSON.stringify(PRESETS)} data-preset={preset}>
 	{!lock && (
 		<label class="p-pick">
 			<span>Competition</span>

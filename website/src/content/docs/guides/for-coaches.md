@@ -1,11 +1,9 @@
 ---
 title: Guide for Coaches
-description: Essential information for MIST coaches - registration, supervision requirements, and day-of responsibilities
+description: "Registration, supervision rules, and day-of duties for MIST coaches."
 sidebar:
   order: 2
 ---
-
-Everything you need to know as a MIST team coach.
 
 ## 2027 Updates for Coaches
 
@@ -71,18 +69,18 @@ Students wanting to leave early must:
 ## Team Management Tips
 
 ### Preparing Your Team
-1. **Hold pre-tournament meetings** - Review rules and expectations
-2. **Create a schedule** - Help students know when/where to be
-3. **Assign responsibilities** - Especially for group projects
-4. **Practice run-throughs** - For presentations and performances
-5. **Review dress code** - Professional and formal attire required
+1. **Hold pre-tournament meetings:** Review rules and expectations
+2. **Create a schedule:** Help students know when/where to be
+3. **Assign responsibilities:** Especially for group projects
+4. **Practice run-throughs:** For presentations and performances
+5. **Review dress code:** Professional and formal attire required
 
 ### Tournament Day Tips
-1. **Arrive early** - Build in buffer time
-2. **Have a meeting point** - Where to gather if separated
-3. **Collect phone numbers** - For emergency contact
-4. **Bring supplies** - Snacks, water, first aid basics
-5. **Stay positive** - Your energy affects the team
+1. **Arrive early:** Build in buffer time
+2. **Have a meeting point:** Where to gather if separated
+3. **Collect phone numbers:** For emergency contact
+4. **Bring supplies:** Snacks, water, first aid basics
+5. **Stay positive:** Your energy affects the team
 
 ## What Judges Need From You
 
@@ -106,7 +104,6 @@ Students wanting to leave early must:
 - [ ] Remind students of upcoming competitions
 - [ ] Ensure workshop attendance (for spirit points)
 - [ ] Handle any issues that arise
-- [ ] Keep spirits high!
 
 ### End of Day
 - [ ] Account for all team members
@@ -134,6 +131,3 @@ Keep handy:
 
 ---
 
-:::tip[Coach's Role]
-You're not just a supervisor - you're a mentor and role model. Your attitude and support can make a huge difference in your students' MIST experience.
-:::

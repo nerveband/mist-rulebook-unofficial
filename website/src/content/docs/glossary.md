@@ -62,7 +62,7 @@ Short vowel marks in Arabic (fat'ha, dhamma, kasra). Changing these constitutes 
 Prolongation/elongation of certain vowel sounds in Quran recitation.
 
 ### Makhraj
-The point of articulation for Arabic letters - where in the mouth/throat each letter is produced.
+The point of articulation for Arabic letters: where in the mouth or throat each letter is produced.
 
 ### Qalqala
 A bouncing or echoing sound produced when pronouncing certain Arabic letters with sukoon.

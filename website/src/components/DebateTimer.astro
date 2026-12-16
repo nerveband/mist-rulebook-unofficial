@@ -17,9 +17,8 @@ const PREP = 180;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 ---
 
-<section class="mist-tool pf-timer" aria-labelledby="pf-title" data-speeches={JSON.stringify(SPEECHES)} data-prep={PREP}>
-	<h3 id="pf-title">Public Forum round timer</h3>
-	<p class="tool-sub">For practice rounds. Team A speaks first, as decided by the coin toss. Press Space to start or pause.</p>
+<section class="mist-tool pf-timer" aria-label="Public Forum round timer" data-speeches={JSON.stringify(SPEECHES)} data-prep={PREP}>
+	<p class="tool-sub">Team A is the team that speaks first after the coin toss. Space starts and pauses.</p>
 
 	<div class="pf-main">
 		<div class="pf-now">
@@ -137,7 +136,7 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 
 		toggleBtn.addEventListener('click', () => (running ? stop() : start()));
 		root.querySelector('[data-act="next"]')!.addEventListener('click', () => {
-			if (idx === speeches.length - 1 && mode === 'speech') { stop(); status.textContent = 'Round complete. Judges, fill in your ballots.'; return; }
+			if (idx === speeches.length - 1 && mode === 'speech') { stop(); status.textContent = 'Round complete.'; return; }
 			go(mode === 'speech' ? idx + 1 : idx);
 		});
 		root.querySelector('[data-act="prev"]')!.addEventListener('click', () => go(idx - 1));

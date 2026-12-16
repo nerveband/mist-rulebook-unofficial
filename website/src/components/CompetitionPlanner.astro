@@ -2,9 +2,7 @@
 import { CATEGORIES } from '../data/competitions2027';
 ---
 
-<section class="mist-tool planner" aria-labelledby="planner-title">
-	<h3 id="planner-title">Plan your 2027 competitions</h3>
-	<p class="tool-sub">Pick up to one competition in each category. The checklist below updates as you go and is saved on this device.</p>
+<section class="mist-tool planner" aria-label="Competition planner">
 
 	<div class="planner-grid">
 		{CATEGORIES.map((cat) => (
@@ -29,7 +27,7 @@ import { CATEGORIES } from '../data/competitions2027';
 	</div>
 
 	<div class="planner-out" aria-live="polite">
-		<h4>Your plan</h4>
+		<h3>Your plan</h3>
 		<ul class="picks"></ul>
 		<div class="alerts"></div>
 		<div class="early"></div>
@@ -40,7 +38,7 @@ import { CATEGORIES } from '../data/competitions2027';
 			<span class="status" role="status"></span>
 		</div>
 	</div>
-	<p class="planner-src">Rules from the 2027 rulebook: one competition per category, sports need a non-sport competition too, and early submissions are due two weeks before your tournament. Your Regional HQ sets the exact dates.</p>
+	<p class="planner-src">Your Regional HQ sets the exact dates.</p>
 </section>
 
 <script>
@@ -167,7 +165,7 @@ import { CATEGORIES } from '../data/competitions2027';
 		border-radius: 0.6rem;
 		background: var(--sl-color-gray-6);
 	}
-	.planner-out h4 { margin: 0 0 0.5rem; }
+	.planner-out h3 { margin: 0 0 0.5rem; font-size: 1.125rem; }
 	.picks { margin: 0 0 0.75rem; padding-left: 1.1rem; }
 	.picks :global(.pc) { color: var(--sl-color-gray-3); font-size: 0.85rem; margin-right: 0.25rem; }
 	.picks :global(.pc)::after { content: ':'; }

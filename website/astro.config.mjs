@@ -52,10 +52,9 @@ export default defineConfig({
 				{
 					label: "What's New in 2027",
 					link: '/changes/2027/',
-					badge: { text: 'New', variant: 'tip' },
 				},
 				{ label: 'Eligibility, Dress Code & Nationals', link: '/participate/' },
-				{ label: 'Practice Tools', link: '/tools/', badge: { text: 'New', variant: 'success' } },
+				{ label: 'Practice Tools', link: '/tools/' },
 				{
 					label: 'Quick Start Guides',
 					items: [
@@ -115,7 +114,6 @@ export default defineConfig({
 				{
 					label: '2026 Archive',
 					collapsed: true,
-					badge: { text: 'Old', variant: 'caution' },
 					items: [
 						{ label: 'Archive guide', link: '/archive/2026/' },
 						{ label: 'Rulebook 2026', link: '/archive/2026/rulebook/theme-honor-code/' },

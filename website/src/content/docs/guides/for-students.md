@@ -1,11 +1,9 @@
 ---
 title: Guide for Students
-description: Essential information for MIST competitors - eligibility, deadlines, what to bring, and common mistakes to avoid
+description: "Eligibility, deadlines, what to bring, and common mistakes for MIST competitors."
 sidebar:
   order: 1
 ---
-
-Everything you need to know as a MIST competitor.
 
 ## Eligibility
 
@@ -76,16 +74,16 @@ Humanitarian Service registration is closed in 2027 until MIST confirms a charit
 
 ## Top 10 Rules Competitors Break
 
-1. **Putting your name on submissions** - Use MIST ID only!
-2. **Missing early submission deadlines** - Results in point deductions
-3. **Not bringing hard copies** - Many competitions require 3 copies
-4. **Using AI** - Grounds for disqualification in all competitions. Monitored devices are allowed for Extemp prep and Debate, but AI is not.
-5. **Annotating books/Qurans** - No highlighting, post-its, or margin notes
-6. **Going overtime** - Results in being ranked last
-7. **Not attending registered competitions** - 5-point deduction per competition + sports disqualification
-8. **Leaving workshops early** - Must stay until the end for spirit points
-9. **Leaving tournament early without permission** - Request 7+ days in advance
-10. **Not checking for updates** - Failure to read communications is on you
+1. **Putting your name on submissions:** Use your MIST ID only.
+2. **Missing early submission deadlines:** Results in point deductions
+3. **Not bringing hard copies:** Many competitions require 3 copies
+4. **Using AI:** Grounds for disqualification in all competitions. Monitored devices are allowed for Extemp prep and Debate, but AI is not.
+5. **Annotating books/Qurans:** No highlighting, post-its, or margin notes
+6. **Going overtime:** Results in being ranked last
+7. **Not attending registered competitions:** 5-point deduction per competition + sports disqualification
+8. **Leaving workshops early:** Must stay until the end for spirit points
+9. **Leaving tournament early without permission:** Request 7+ days in advance
+10. **Not checking for updates:** Failure to read communications is on you
 
 ## Submission Format Guidelines
 
@@ -103,7 +101,7 @@ All written submissions should be:
 - [ ] Confirm your competition times
 - [ ] Pack all required materials
 - [ ] Review rules for your competitions
-- [ ] Get a good night's sleep!
+- [ ] Get a good night's sleep
 
 ### At the Tournament
 - [ ] Arrive on time for registration
@@ -115,12 +113,12 @@ All written submissions should be:
 
 ## Tips for Success
 
-1. **Read the rules** - Know exactly what's expected
-2. **Practice** - Rehearse presentations and performances
-3. **Prepare early** - Don't wait until the last minute
-4. **Ask questions** - If you don't know, ASK!
-5. **Support your team** - Attend others' competitions when allowed
-6. **Have fun** - Make connections and enjoy the experience
+1. **Read the rules:** Know exactly what's expected
+2. **Practice:** Rehearse presentations and performances
+3. **Prepare early:** Don't wait until the last minute
+4. **Ask questions:** If you don't know, ask.
+5. **Support your team:** Attend others' competitions when allowed
+6. **Have fun:** Make connections and enjoy the experience
 
 ## Getting Help
 
@@ -130,6 +128,3 @@ All written submissions should be:
 
 ---
 
-:::tip[Remember]
-MIST is about more than competition - it's about building community, developing skills, and growing in your faith. Enjoy the experience!
-:::

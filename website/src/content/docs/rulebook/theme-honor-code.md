@@ -75,7 +75,7 @@ Students are expected to submit original work for MIST competitions each year. A
 
 1. Reading, obtaining, or sharing a copy of any test materials before or after the competition without authorization.
 
-2. Consulting or obtaining assistance - prior to or during competitions - from sources that have not been pre-approved.
+2. Consulting or obtaining assistance (before or during competitions) from sources that have not been pre-approved.
    - This includes copying another person's answers or referring to any aids.
 
 3. Submitting work prepared entirely or partially by another individual, or otherwise misappropriating works or intellectual property belonging to another individual and presenting it as one's own, without providing proper citation and acknowledgment. This includes:

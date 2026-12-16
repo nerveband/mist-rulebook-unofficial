@@ -663,3 +663,8 @@ body.has-banner .sidebar-pane {
 		max-width: 15rem;
 	}
 }
+
+.home-foot {
+	color: var(--sl-color-gray-3);
+	font-size: 0.9375rem;
+}
